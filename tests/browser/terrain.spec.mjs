@@ -3,7 +3,7 @@ test('author wave responds to pointer and scroll, pauses, and recovers context',
  const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--disable-gpu','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try {
   const page = await browser.newPage({reducedMotion:'no-preference'});
-  await page.goto('http://127.0.0.1:4381/a-study-in-small-caps/');
+  await page.goto(String(test.info().project.use.baseURL));
   const canvas=page.locator('#particle-terrain'), section=page.locator('.ef-pwave__sec').first();
   await expect(canvas).toBeVisible();
   await expect(page.locator('#motion-toggle')).toBeVisible();
@@ -111,7 +111,7 @@ test('wave follows explicit and system themes without replacing its paused WebGL
  const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--disable-gpu','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
  try {
   const page=await browser.newPage({colorScheme:'light'});
-  await page.goto('http://127.0.0.1:4381/a-study-in-small-caps/');
+  await page.goto(String(test.info().project.use.baseURL));
   const canvas=page.locator('#particle-terrain');
   const state=()=>canvas.evaluate(c=>{
    const gl=c.getContext('webgl');

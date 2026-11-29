@@ -53,7 +53,7 @@ test('mobile sticky figure stays contained and reduced motion restores normal re
  await expect(page.locator('#research [data-scroll-toggle]')).toBeDisabled();
 });
 test('without JavaScript the complete figures and all reading steps remain available',async({browser})=>{
- const context=await browser.newContext({javaScriptEnabled:false});try{const page=await context.newPage();await page.goto('http://127.0.0.1:4381/a-study-in-small-caps/');
+ const context=await browser.newContext({javaScriptEnabled:false});try{const page=await context.newPage();await page.goto(String(test.info().project.use.baseURL));
  await expect(page.locator('#home-return-chart')).toBeVisible();await expect(page.locator('#home-drawdown-chart svg')).toBeVisible();
  await expect(page.locator('[data-scroll-step]')).toHaveCount(9);await expect(page.locator('[data-scroll-toggle]').first()).toBeHidden();
  expect(await page.locator('#research .scroll-figure').evaluate(el=>getComputedStyle(el).position)).toBe('static');
