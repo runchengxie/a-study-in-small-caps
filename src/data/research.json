@@ -3994,9 +3994,9 @@
         "en": "Small-cap research task registry",
         "zh": "小微盘研究任务登记"
       },
-      "url": "https://github.com/runchengxie/quant-market-research/blob/108582f69b90a8bf026aa5b6a5ec8a1500d549a6/studies/smallcap_investability/task-registry.json",
+      "url": "https://github.com/runchengxie/quant-market-research/blob/4bf9fc83380d2f582584632c9d364ef4f8d895fc/studies/smallcap_investability/task-registry.json",
       "reviewedOn": "2026-11-29",
-      "sha256": "a61c8b5ee9714aaa2ecf09f30ec4326311688c8453a4fad09ca3584a14c9f82a",
+      "sha256": "7bfceaff9d2fbb626f4d13f7cdaa0723900a919c23d84c3442d2661adb8fa13e",
       "kind": "review",
       "scope": {
         "en": "Thirty tasks, deliverable states, evidence gates and a dependency graph; the public file is an exact source copy. Status does not certify investment validity.",
@@ -4031,6 +4031,21 @@
       "scope": {
         "en": "137 formations, 816 interval groups. Aggregate status, endpoints and financial vintage coverage; no historical certification or executable returns.",
         "zh": "137个形成日、816个区间组；仅汇总资格、端点与财务版本覆盖，不认证历史资格或可成交收益。"
+      }
+    },
+    {
+      "id": "SRC-TARGET-LIQUIDITY",
+      "title": {
+        "en": "Matched target breadth and lagged liquidity",
+        "zh": "配对目标广度与滞后流动性"
+      },
+      "url": "https://github.com/runchengxie/quant-market-research/blob/4bf9fc83380d2f582584632c9d364ef4f8d895fc/studies/smallcap_investability/target-liquidity-reviewed.json",
+      "reviewedOn": "2026-11-29",
+      "sha256": "25f8423a2f3ced11b97f3e2b80d12a85ca936c341d40c61a8f5fa8d9981bae9c",
+      "kind": "review",
+      "scope": {
+        "en": "134 common formations; 84 specifications. Targets and known-position funding proxies only; no returns, fills or capacity certification.",
+        "zh": "134个共同形成日、84种规格；仅目标及已知持仓资金预算代理，不计算收益、成交或认证容量。"
       }
     }
   ],
