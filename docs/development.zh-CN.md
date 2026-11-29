@@ -16,6 +16,8 @@ npm run test:e2e
 
 开发服务器会显示包含 `/a-study-in-small-caps/` 的完整地址。执行 `npm run build` 后，可以用 `npm run preview` 查看生产构建。浏览器测试会自行在 4381 端口启动预览，请保持该端口空闲。如果已有 Chromium，可以通过 `PLAYWRIGHT_EXECUTABLE_PATH` 指定程序位置。
 
+浏览器失败时，Playwright 会将 trace 和截图保留在 `RESEARCH_ARTIFACT_ROOT` 指定的目录中。未设置时，使用按进程区分的临时目录。两项软件 WebGL terrain 检查使用受管 page，在浏览器清理前采集失败现场。CI 将失败证据保存七天，可用 `npx playwright show-trace /path/to/trace.zip` 打开。诊断保留原有断言和30秒测试上限。重跑通过仍不足以确认先前超时的原因。
+
 ## 配置放在哪里
 
 - `configs/astro.config.mjs` 设置网站地址、项目路径和 React 集成，npm 脚本明确指定该文件。

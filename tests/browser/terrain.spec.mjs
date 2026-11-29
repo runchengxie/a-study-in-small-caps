@@ -1,8 +1,9 @@
-import { test, expect, chromium } from '@playwright/test';
-test('author wave responds to pointer and scroll, pauses, and recovers context', async () => {
- const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--disable-gpu','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
- try {
-  const page = await browser.newPage({reducedMotion:'no-preference'});
+import { test, expect } from '@playwright/test';
+const softwareWebGL={executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--disable-gpu','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']};
+test.use({launchOptions:softwareWebGL});
+test.describe('software WebGL pointer and context checks',()=>{
+ test.use({reducedMotion:'no-preference'});
+ test('author wave responds to pointer and scroll, pauses, and recovers context', async ({page}) => {
   await page.goto(String(test.info().project.use.baseURL));
   const canvas=page.locator('#particle-terrain'), section=page.locator('.ef-pwave__sec').first();
   await expect(canvas).toBeVisible();
@@ -62,7 +63,7 @@ test('author wave responds to pointer and scroll, pauses, and recovers context',
   await page.evaluate(()=>window.waveContextExtension.restoreContext());
   await expect(canvas).toBeVisible();
   await expect(page.locator('#motion-toggle')).toBeVisible();
- } finally {await browser.close();}
+ });
 });
 
 test('cover occupies the first screen and switches the publication identity', async ({page}) => {
@@ -107,10 +108,9 @@ for (const viewport of [{width:1366,height:768},{width:375,height:667}]) {
  });
 }
 
-test('wave follows explicit and system themes without replacing its paused WebGL context', async () => {
- const browser = await chromium.launch({executablePath:process.env.PLAYWRIGHT_EXECUTABLE_PATH,args:['--disable-gpu','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
- try {
-  const page=await browser.newPage({colorScheme:'light'});
+test.describe('software WebGL theme checks',()=>{
+ test.use({colorScheme:'light'});
+ test('wave follows explicit and system themes without replacing its paused WebGL context', async ({page}) => {
   await page.goto(String(test.info().project.use.baseURL));
   const canvas=page.locator('#particle-terrain');
   const state=()=>canvas.evaluate(c=>{
@@ -138,5 +138,5 @@ test('wave follows explicit and system themes without replacing its paused WebGL
   await expect(canvas).toBeHidden();await expect(page.locator('.ef-pwave')).toHaveCSS('background-color','rgb(245, 242, 234)');
   await page.evaluate(()=>window.waveContextExtension.restoreContext());await expect(canvas).toBeVisible();
   await expect.poll(async()=> (await state()).blend).toBe(771);
- }finally{await browser.close();}
+ });
 });

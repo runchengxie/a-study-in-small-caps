@@ -16,6 +16,8 @@ npm run test:e2e
 
 The development server prints the complete URL, including `/a-study-in-small-caps/`. `npm run preview` serves the production build after `npm run build`. Browser tests start their own preview on port 4381; keep that port free. Set `PLAYWRIGHT_EXECUTABLE_PATH` to use an installed Chromium executable.
 
+Browser failures retain Playwright traces and screenshots under `RESEARCH_ARTIFACT_ROOT`, or a process-specific temporary directory when that variable is unset. The two software-WebGL terrain checks use managed page fixtures so failure capture runs before browser cleanup. CI uploads failure evidence for seven days. Open a trace with `npx playwright show-trace /path/to/trace.zip`. These diagnostics keep the existing assertions and 30-second test limit. A passing rerun does not establish the cause of an earlier timeout.
+
 ## Configuration
 
 - `configs/astro.config.mjs` sets the public URL, project path and React integration. npm scripts pass its location explicitly.
