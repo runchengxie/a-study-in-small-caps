@@ -1,0 +1,114 @@
+{
+  "title": {
+    "en": "Explore the styles selected by low turnover",
+    "zh": "低换手究竟选出了哪些风格？"
+  },
+  "intro": {
+    "en": "Compare raw low turnover with its controlled residual. Every selection uses the same fixed axis; positive exposure means more of a characteristic, not higher profit.",
+    "zh": "并排比较原始低换手与控制后的残差。所有选择使用固定坐标范围；正暴露表示特征更多，不表示收益更高。"
+  },
+  "scope": {
+    "en": "Archive cohort",
+    "zh": "归档股票范围"
+  },
+  "all": {
+    "en": "Full archive",
+    "zh": "全归档股票池"
+  },
+  "smallest_20pct": {
+    "en": "Smallest 20%",
+    "zh": "市值最小20%"
+  },
+  "k": {
+    "en": "Number selected (K)",
+    "zh": "入选数量（K）"
+  },
+  "gamma": {
+    "en": "Weighting",
+    "zh": "权重方式"
+  },
+  "equal": {
+    "en": "Equal weight",
+    "zh": "等权"
+  },
+  "rank": {
+    "en": "Square-root rank weights",
+    "zh": "排名平方根加权"
+  },
+  "benchmark": {
+    "en": "Exposure relative to",
+    "zh": "暴露参照"
+  },
+  "local": {
+    "en": "Selected cohort mean",
+    "zh": "所选股票范围均值"
+  },
+  "raw": {
+    "en": "Raw low turnover",
+    "zh": "原始低换手"
+  },
+  "residual": {
+    "en": "Controlled residual",
+    "zh": "控制后残差"
+  },
+  "factor": {
+    "en": "Characteristic",
+    "zh": "特征"
+  },
+  "exposure": {
+    "en": "Exposure (SD)",
+    "zh": "暴露（标准差）"
+  },
+  "coverage": {
+    "en": "Mean selected-weight coverage",
+    "zh": "入选权重平均覆盖率"
+  },
+  "dates": {
+    "en": "Valid dates / 134",
+    "zh": "有效日期 / 134"
+  },
+  "effective": {
+    "en": "Effective holdings",
+    "zh": "有效持股数"
+  },
+  "industry": {
+    "en": "Unknown-industry weight",
+    "zh": "行业缺失权重"
+  },
+  "shortfall": {
+    "en": "Mean count shortfall",
+    "zh": "平均持股数量缺口"
+  },
+  "download": {
+    "en": "Download reviewed aggregate JSON",
+    "zh": "下载已核对的汇总JSON"
+  },
+  "size_score": {
+    "en": "Size",
+    "zh": "市值"
+  },
+  "lowvol_score": {
+    "en": "Low volatility",
+    "zh": "低波动"
+  },
+  "activity_20d_score": {
+    "en": "Trading activity (20d)",
+    "zh": "成交活跃度（20日）"
+  },
+  "illiquidity_20d_score": {
+    "en": "Illiquidity (20d)",
+    "zh": "非流动性（20日）"
+  },
+  "momentum_126_21d_score": {
+    "en": "Momentum (126–21d)",
+    "zh": "动量（126—21日）"
+  },
+  "reversal_21d_score": {
+    "en": "Reversal (21d)",
+    "zh": "反转（21日）"
+  },
+  "boundary": {
+    "en": "134 shared formation dates, June 2015–July 2026, do not imply identical security support: each signal drops its own missing scores. These original archive cohorts have no later observed-eligibility mask. Both benchmarks use full-cross-section population SD units; local means subtract the cohort mean without rescaling. Exposure means use only complete-descriptor dates; missing values remain unknown. This is neither return attribution, a risk forecast, point-in-time certification nor a commercial Barra replica.",
+    "zh": "2015年6月至2026年7月共134个共同形成日，不代表证券样本完全一致：各信号分别剔除自身缺失评分。这是原始归档分组，未套用后续观察资格掩码。两种参照均使用全截面总体标准差；本地参照只减去分组均值，不重新缩放。暴露均值只使用描述符完整的日期；缺失仍记为未知。这不是收益归因、风险预测、时点合规认证或商业Barra复刻。"
+  }
+}
