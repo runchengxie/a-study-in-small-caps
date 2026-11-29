@@ -1,13 +1,14 @@
 import {test,expect} from '@playwright/test';
 test('roadmap filters preserve task evidence, dependencies and target-only progress',async({page})=>{
  await page.goto('roadmap/');await expect(page.locator('[data-task]:visible')).toHaveCount(30);
- await page.locator('#task-status').selectOption('waiting');await expect(page.locator('[data-task]:visible')).toHaveCount(10);
+ await page.locator('#task-status').selectOption('waiting');await expect(page.locator('[data-task]:visible')).toHaveCount(9);
  await page.locator('#task-priority').selectOption('P0');await expect(page.locator('[data-task]:visible')).toHaveCount(0);
  await page.locator('#task-search').fill('no-such-task-zz');await expect(page.locator('#task-empty')).toBeVisible();
  await page.locator('#task-reset').click();await page.locator('#task-search').fill('共同份额');await expect(page.locator('[data-task]:visible')).toHaveCount(1);
  await page.goto('roadmap/#SC-009');await expect(page.locator('#SC-009')).toHaveAttribute('open','');await expect(page.locator('#SC-009')).toContainText('certified matched full-history account');
  await page.locator('#SC-009 a[href="#SC-008"]').click();await expect(page.locator('#SC-008')).toHaveAttribute('open','');
  await page.locator('#locale-toggle').click();await expect(page.locator('h1 .lang-zh')).toHaveText('研究清单与证据地图');await expect(page.locator('#target-support')).toContainText('不是实际换手或成本');
+ await expect(page.locator('#target-liquidity')).toContainText('24.51%');
  await expect(page.locator('#input-readiness')).toContainText('16.58%');
  await expect(page.locator('#input-readiness')).toContainText('98.59%');
  await expect(page.locator('#target-support table')).toContainText('25.84%');

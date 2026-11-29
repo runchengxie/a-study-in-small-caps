@@ -1226,5 +1226,45 @@
   "readinessBoundary": {
     "en": "Complete required raw/adjusted endpoints: 69 original and 115 filtered groups out of 816 intervals. Endpoint completeness does not establish intraperiod valuation, corporate-action entitlements or execution. Reconstructed status is not revision-safe; no historical membership or raw-share ledger is certified.",
     "zh": "816个区间组中，原目标69组、过滤后115组具备全部所需原始及复权端点。端点完整不证明区间估值、公司行动权益或成交完整；状态重构不具版本安全性，本轮不认证历史成员或原始股数账本。"
+  },
+  "targetLiquidityTitle": {
+    "en": "Breadth and holding buffers: matched targets",
+    "zh": "持股广度与持有缓冲：配对目标"
+  },
+  "targetLiquidityIntro": {
+    "en": "134 common monthly formations, June 2015–July 2026;133 transitions per specification. Both signals use the same observed eligible support in the original smallest-market-cap 20% cohort. All 84 K, rank-weight and buffer specifications are retained.",
+    "zh": "2015年6月至2026年7月134个共同形成日，每种规格133次目标变化。两种信号使用原最小市值20%组内相同的观测合格支持集，保留全部84种K、排名权重和缓冲规格。"
+  },
+  "targetLiquiditySignal": {
+    "en": "Signal · equal-weight K",
+    "zh": "信号 · 等权K"
+  },
+  "targetLiquidityRaw": {
+    "en": "Raw low turnover",
+    "zh": "原始低换手"
+  },
+  "targetLiquidityResidual": {
+    "en": "Controlled residual",
+    "zh": "完整控制后残差"
+  },
+  "targetLiquidityPlain": {
+    "en": "No-buffer target half-L1",
+    "zh": "无缓冲目标半L1"
+  },
+  "targetLiquidityBuffer": {
+    "en": "1.5K-buffer target half-L1",
+    "zh": "1.5K缓冲目标半L1"
+  },
+  "targetLiquidityFinding": {
+    "en": "Holding buffers reduce target changes. Residual targets change much more than raw targets; a more controlled signal is not automatically easier to implement. These are target changes, excluding drift, cash, fees, orders and returns. K=400 sometimes falls short and averages 397.7 names.",
+    "zh": "持有缓冲降低目标变化，残差目标的变化明显更大；控制更多因素不等于更容易实施。这些变化不含价格漂移、现金、费用、订单或收益。K400有时选不满，平均397.7只。"
+  },
+  "targetLiquidityVolume": {
+    "en": "ADV uses exactly 20 official sessions before formation; unknown observations stay in targets. Top 50 equal-weight/no-buffer known-ADV weight coverage averages 98.81% raw and 95.99% residual. At 10m CNY / 1% participation, mean datewise maximum known position-budget ratios are 18.65 and 1.83. These full-position funding proxies are not execution costs, fill times or capacity; unknown ADV may hide larger requirements.",
+    "zh": "ADV严格取形成日前20个官方交易日，未知观测仍保留在目标中。Top50等权无缓冲的已知ADV权重平均覆盖原始98.81%、残差95.99%；1000万元／1%参与率下，逐日已知最大头寸预算比率均值为18.65和1.83。这些完整头寸资金代理不是执行成本、成交天数或容量，未知ADV可能掩盖更高需求。"
+  },
+  "targetLiquidityDownload": {
+    "en": "Download all 84 reviewed specifications",
+    "zh": "下载全部84种审核后规格"
   }
 }

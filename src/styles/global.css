@@ -60,3 +60,10 @@
 .chapter-list-item .card-meta{grid-column:2;justify-content:flex-start;gap:24px;margin-top:.4rem}
 @media(min-width:1200px){.article-nav{position:absolute;right:calc(100% + 2.5rem);top:0;width:10.5rem;flex-direction:column;gap:16px}}
 @media(max-width:560px){.chapter-list-item{grid-template-columns:1fr;padding:1.6rem 0}.chapter-list-item .eyebrow{grid-column:1;grid-row:auto;flex-direction:row;align-items:center;padding:0;margin-bottom:.8rem}.chapter-list-item h2,.chapter-list-item p,.chapter-list-item .card-meta{grid-column:1}.chapter-intro h1{font-size:2.15rem}.prose{font-size:1.03rem}}
+
+/* Shared finite chart motion; no hidden initial state or geometry-changing hover. */
+svg[data-chart-motion] { isolation:isolate; }
+svg[data-chart-motion] :is(path,rect,circle,polyline) { transition:filter 120ms ease; }
+svg[data-chart-motion][data-chart-hover="true"] :is(path,rect,circle,polyline):not(defs *) { filter:brightness(1.12); }
+svg[data-chart-motion] :is(path,rect,circle,polyline):hover:not(defs *) { filter:brightness(1.25) drop-shadow(0 0 2px color-mix(in srgb,currentColor 18%,transparent)); }
+@media (prefers-reduced-motion:reduce) { svg[data-chart-motion] :is(path,rect,circle,polyline) { transition:none; } }
