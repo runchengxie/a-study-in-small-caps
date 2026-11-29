@@ -3994,9 +3994,9 @@
         "en": "Small-cap research task registry",
         "zh": "小微盘研究任务登记"
       },
-      "url": "https://github.com/runchengxie/quant-market-research/blob/8700d713df32f249f7f9624d50ae5687af642c98/studies/smallcap_investability/task-registry.json",
+      "url": "https://github.com/runchengxie/quant-market-research/blob/108582f69b90a8bf026aa5b6a5ec8a1500d549a6/studies/smallcap_investability/task-registry.json",
       "reviewedOn": "2026-11-29",
-      "sha256": "a64798a86f8b287346da1fe7aff78e20c79e7329716e47f5ad76c1a24765aafd",
+      "sha256": "a61c8b5ee9714aaa2ecf09f30ec4326311688c8453a4fad09ca3584a14c9f82a",
       "kind": "review",
       "scope": {
         "en": "Thirty tasks, deliverable states, evidence gates and a dependency graph; the public file is an exact source copy. Status does not certify investment validity.",
@@ -4016,6 +4016,21 @@
       "scope": {
         "en": "137 supported dates, March 2015–July 2026; 822 normalized target groups and 816 target transitions independently reconciled. No PIT certification, prices, returns, orders, fills or risk forecasts.",
         "zh": "2015年3月至2026年7月137个支持日期；独立核对822组目标及816次目标变化。没有认证时点资格，也未计算价格、收益、订单、成交或风险预测。"
+      }
+    },
+    {
+      "id": "SRC-INPUT-READINESS",
+      "title": {
+        "en": "Reviewed input admission diagnostics",
+        "zh": "输入准入诊断汇总"
+      },
+      "url": "https://github.com/runchengxie/quant-market-research/blob/108582f69b90a8bf026aa5b6a5ec8a1500d549a6/studies/smallcap_investability/input-readiness-reviewed.json",
+      "reviewedOn": "2026-11-29",
+      "sha256": "af9ed8fadb3c2e3de074c4a8cdce5dc690a5dced90b46f33d6a5cf97f3596a7e",
+      "kind": "review",
+      "scope": {
+        "en": "137 formations, 816 interval groups. Aggregate status, endpoints and financial vintage coverage; no historical certification or executable returns.",
+        "zh": "137个形成日、816个区间组；仅汇总资格、端点与财务版本覆盖，不认证历史资格或可成交收益。"
       }
     }
   ],

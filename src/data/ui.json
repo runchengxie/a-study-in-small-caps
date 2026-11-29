@@ -1194,5 +1194,37 @@
   "roadmapNextNote": {
     "en": "These tasks have completed recorded prerequisites. Continue their stated next actions while preserving the acceptance and evidence gates.",
     "zh": "这些任务记录的前置交付已完成，可按下一步继续推进，仍须遵守各自验收与证据门槛。"
+  },
+  "readinessTitle": {
+    "en": "Input admission: what changed",
+    "zh": "输入准入：本轮推进"
+  },
+  "readinessIntro": {
+    "en": "All 822 frozen target groups were audited. Formation means use 137 dates per arm; exit-gap means use 136 intervals. The final six groups are censored. The table shows the original smallest-market-cap 20% cohort.",
+    "zh": "已审计全部822组冻结目标。形成日均值按每组137日计算，退出缺口均值按136个区间计算；最后六组右删失。 下表仅展示原最小市值20%分组。"
+  },
+  "readinessST": {
+    "en": "Original observed ST weight",
+    "zh": "原目标观测ST权重"
+  },
+  "readinessExit": {
+    "en": "Original missing exit weight",
+    "zh": "原目标退出缺口权重"
+  },
+  "readinessNewExit": {
+    "en": "Filtered missing exit weight",
+    "zh": "资格过滤后退出缺口权重"
+  },
+  "readinessFinding": {
+    "en": "In the smallest-20% low-turnover arm, observed formation filtering reduces average names from 160.3 to 145.7. All filtered arms have zero observed ST weight by construction; future price gaps remain in the targets. This does not isolate a causal return effect.",
+    "zh": "最小市值20%低换手组按形成日观测资格过滤后，平均持股数从160.3降至145.7。各过滤组的观测ST权重按构造为零，未来价格缺口仍保留；这不能识别单一因素的收益因果效应。"
+  },
+  "readinessFinance": {
+    "en": "Disclosure-only matching within 550 calendar days covers 98.59% of low-turnover small-stock weight with finite ROE. But the retained local versions were observed on 14 August 2026, after the final formation: observed-vintage historical coverage is zero. This does not mean financial reports did not exist then.",
+    "zh": "仅按披露日匹配近550个自然日内有限ROE，小盘低换手目标平均覆盖98.59%；但保留版本于2026年8月14日才被本地观测，晚于最后形成日，因此按本地版本已观测口径，历史覆盖为零。这不代表当时没有财报。"
+  },
+  "readinessBoundary": {
+    "en": "Complete required raw/adjusted endpoints: 69 original and 115 filtered groups out of 816 intervals. Endpoint completeness does not establish intraperiod valuation, corporate-action entitlements or execution. Reconstructed status is not revision-safe; no historical membership or raw-share ledger is certified.",
+    "zh": "816个区间组中，原目标69组、过滤后115组具备全部所需原始及复权端点。端点完整不证明区间估值、公司行动权益或成交完整；状态重构不具版本安全性，本轮不认证历史成员或原始股数账本。"
   }
 }

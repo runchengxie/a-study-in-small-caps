@@ -4,7 +4,7 @@ const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const agenda=()=>read('public/evidence/research-roadmap.json');
 test('task map admits the exact source-pinned bilingual agenda and bounded target diagnostic',()=>{
  const r=read('src/data/research.json');assert.equal(validateRoadmap(agenda()),true);assert.equal(agenda().tasks.length,30);
- for(const [file,id] of [['research-roadmap.json','SRC-SMALLCAP-ROADMAP'],['target-support-roadmap.json','SRC-TARGET-SUPPORT-ROADMAP']]){
+ for(const [file,id] of [['research-roadmap.json','SRC-SMALLCAP-ROADMAP'],['target-support-roadmap.json','SRC-TARGET-SUPPORT-ROADMAP'],['input-readiness.json','SRC-INPUT-READINESS']]){
   const hash=crypto.createHash('sha256').update(fs.readFileSync('public/evidence/'+file)).digest('hex');assert.equal(hash,r.sources.find(s=>s.id===id).sha256);
  }
  const p=read('public/evidence/target-support-roadmap.json');assert.equal(p.formations.supported,137);assert.equal(p.formations.unsupported,1);assert.equal(p.verified_target_groups,822);assert.equal(p.verified_transitions,816);
@@ -14,6 +14,10 @@ test('task map admits the exact source-pinned bilingual agenda and bounded targe
 test('task map rejects cycles, unsupported completion and missing evidence gates',()=>{
  let r=agenda();r.tasks[0].dependsOn=['SC-002'];assert.throws(()=>validateRoadmap(r),/cycle/);
  r=agenda();r.tasks[1].status='done';r.tasks[1].evidence=[];assert.throws(()=>validateRoadmap(r),/evidence/);
- r=agenda();r.tasks[2].gap=null;assert.throws(()=>validateRoadmap(r),/gate/);
+ r=agenda();r.tasks.find(t=>t.status==='waiting').gap=null;assert.throws(()=>validateRoadmap(r),/gate/);
  r=agenda();r.tasks[8].status='ready';assert.throws(()=>validateRoadmap(r),/prerequisite/);
+});
+
+test('input admission retains sample denominators and certification boundaries',()=>{
+ const r=read('public/evidence/input-readiness.json');assert.equal(r.groups,822);assert.equal(r.intervalGroups,816);assert.equal(r.censoredGroups,6);assert.equal(r.formationWeightDenominator,137);assert.equal(r.intervalWeightDenominator,136);assert.equal(r.historicalEligibilityCertified,false);assert.equal(r.rawShareLedgerAdmitted,false);assert.equal(r.sourceRevisionSafe,false);assert.equal(r.originalCompleteEndpointGroups,69);assert.equal(r.reconstructedCompleteEndpointGroups,115);assert.equal(r.independentReview.missing_future_prices_retained,true);for(const row of r.financial)assert.equal(row.observed_vintage_weight,0);assert.equal(agenda().tasks.filter(t=>t.status==='partial').length,14);
 });
