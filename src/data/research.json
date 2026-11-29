@@ -4044,7 +4044,7 @@
       "sha256": "25f8423a2f3ced11b97f3e2b80d12a85ca936c341d40c61a8f5fa8d9981bae9c",
       "kind": "review",
       "scope": {
-        "en": "134common formations;84specifications. Targets and known-position funding proxies only; no returns, fills or capacity certification.",
+        "en": "134 common formations; 84 specifications. Targets and known-position funding proxies only; no returns, fills or capacity certification.",
         "zh": "134个共同形成日、84种规格；仅目标及已知持仓资金预算代理，不计算收益、成交或认证容量。"
       }
     }

@@ -1232,7 +1232,7 @@
     "zh": "持股广度与持有缓冲：配对目标"
   },
   "targetLiquidityIntro": {
-    "en": "134 common monthly formations, June 2015–July 2026;133 transitions per specification. Both signals use the same observed eligible support in the original smallest-market-cap 20% cohort. All 84 K, rank-weight and buffer specifications are retained.",
+    "en": "134 common monthly formations, June 2015–July 2026;133 transitions per specification. Both signals use the same observed eligible support in the original smallest-market-cap 20% cohort. All 84 combinations of K, rank weighting and holding buffers are retained.",
     "zh": "2015年6月至2026年7月134个共同形成日，每种规格133次目标变化。两种信号使用原最小市值20%组内相同的观测合格支持集，保留全部84种K、排名权重和缓冲规格。"
   },
   "targetLiquiditySignal": {
