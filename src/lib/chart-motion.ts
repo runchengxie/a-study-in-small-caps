@@ -1,18 +1,21 @@
+import {startGrowth} from './chart-growth';
+import {format} from './i18n';
 /** Shared, finite chart enhancement. Data geometry and existing readouts stay owned by charts. */
 export function initializeChartMotion(root: ParentNode = document) {
  if (!('IntersectionObserver' in window) || !('animate' in SVGElement.prototype)) return;
  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
- const states=new Map<SVGSVGElement,{visible:boolean;animations:Animation[]}>();
- const stop=(svg:SVGSVGElement)=>{const state=states.get(svg);state?.animations.forEach(a=>a.cancel());if(state)state.animations=[];};
+ const states=new Map<SVGSVGElement,{visible:boolean;animations:Animation[];growthStop?:()=>void}>();
+ const stop=(svg:SVGSVGElement)=>{const state=states.get(svg);state?.animations.forEach(a=>a.cancel());state?.growthStop?.();if(state){state.animations=[];state.growthStop=undefined;}};
  const observer=new IntersectionObserver(entries=>{for(const entry of entries){
   const svg=entry.target as SVGSVGElement,state=states.get(svg);if(!state)continue;
   const visible=entry.isIntersecting&&entry.intersectionRatio>=.05;
   svg.dataset.chartVisible=String(visible);
-  if(visible&&!state.visible&&!media.matches&&!document.hidden){
+  if(visible&&!state.visible&&!media.matches&&!document.hidden&&!svg.matches(':hover,:focus-within')){
    stop(svg);svg.dataset.chartReplays=String(Number(svg.dataset.chartReplays??0)+1);
+   state.growthStop=startGrowth(svg,(value,style,digits)=>format(value,{style:style as 'decimal'|'percent',maximumFractionDigits:digits}));
    state.animations.push(svg.animate([{opacity:.55,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:450,easing:'cubic-bezier(.2,.7,.3,1)'}));
    svg.querySelectorAll<SVGPathElement>('path').forEach((path,i)=>{
-    if(svg.closest('[data-scroll-chapter]')||i>=24||path.closest('defs')||getComputedStyle(path).fill!=='none'||getComputedStyle(path).stroke==='none'||path.hasAttribute('stroke-dasharray'))return;
+    if(path.dataset.growthLine||svg.closest('[data-scroll-chapter]')||i>=24||path.closest('defs')||getComputedStyle(path).fill!=='none'||getComputedStyle(path).stroke==='none'||path.hasAttribute('stroke-dasharray'))return;
     const length=path.getTotalLength();if(!Number.isFinite(length)||length<=0)return;
     state.animations.push(path.animate([{strokeDasharray:`${length} ${length}`,strokeDashoffset:length},{strokeDasharray:`${length} ${length}`,strokeDashoffset:0}],{duration:650,easing:'ease-out'}));
    });

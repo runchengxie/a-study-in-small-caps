@@ -3994,9 +3994,9 @@
         "en": "Small-cap research task registry",
         "zh": "小微盘研究任务登记"
       },
-      "url": "https://github.com/runchengxie/quant-market-research/blob/4bf9fc83380d2f582584632c9d364ef4f8d895fc/studies/smallcap_investability/task-registry.json",
+      "url": "https://github.com/runchengxie/quant-market-research/blob/c9b987fa1e4518cc75ed901c882998996a4a9814/studies/smallcap_investability/task-registry.json",
       "reviewedOn": "2026-11-29",
-      "sha256": "7bfceaff9d2fbb626f4d13f7cdaa0723900a919c23d84c3442d2661adb8fa13e",
+      "sha256": "0d281b3061603e2d4f974b6adb4a9b9ba88b021618892e7beceb78ff35695ca9",
       "kind": "review",
       "scope": {
         "en": "Thirty tasks, deliverable states, evidence gates and a dependency graph; the public file is an exact source copy. Status does not certify investment validity.",
@@ -4046,6 +4046,21 @@
       "scope": {
         "en": "134 common formations; 84 specifications. Targets and known-position funding proxies only; no returns, fills or capacity certification.",
         "zh": "134个共同形成日、84种规格；仅目标及已知持仓资金预算代理，不计算收益、成交或认证容量。"
+      }
+    },
+    {
+      "id": "SRC-ENTRY-ACCOUNTS",
+      "title": {
+        "en": "Raw-price entry-day Engine paper accounts",
+        "zh": "原始价格入场日引擎纸面账户"
+      },
+      "url": "https://github.com/runchengxie/quant-market-research/blob/c9b987fa1e4518cc75ed901c882998996a4a9814/studies/smallcap_investability/entry-accounts-reviewed.json",
+      "reviewedOn": "2026-11-29",
+      "sha256": "6aa7724173c9e4d56bc93e1245115cd78261839fea5ad7401e0ea453d0f319f4",
+      "kind": "review",
+      "scope": {
+        "en": "137 formations, three arms, two fee assumptions: 822 independent entry-day paper accounts. No continuous strategy, executable fills or calibrated costs.",
+        "zh": "137个形成日、三组目标、两档费用假设，共822个独立入场日纸面账户；没有连续策略、可成交撮合或校准成本。"
       }
     }
   ],

@@ -1266,5 +1266,33 @@
   "targetLiquidityDownload": {
     "en": "Download all 84 reviewed specifications",
     "zh": "下载全部84种审核后规格"
+  },
+  "entryAccountsTitle": {
+    "en": "Entry-day share and cash accounting",
+    "zh": "入场日股数与现金记账"
+  },
+  "entryAccountsIntro": {
+    "en": "The existing Engine owns 822 independent one-session paper accounts: 137 formations × three arms × two fee assumptions. Each starts with 10m CNY cash and ends with same-day closing marks; this is not a continuous backtest.",
+    "zh": "既有引擎负责822个独立单日纸面账户：137个形成日×三组目标×两档费用假设。每组从1000万元现金重新开始，并在同日收盘估值，不是连续回测。"
+  },
+  "entryAccountsTargets": {
+    "en": "Mean target names",
+    "zh": "平均目标数"
+  },
+  "entryAccountsHeld": {
+    "en": "Mean hypothetical holdings",
+    "zh": "平均假设持股数"
+  },
+  "entryAccountsCash": {
+    "en": "Cash retained",
+    "zh": "保留现金"
+  },
+  "entryAccountsFinding": {
+    "en": "All 822 closing projections reconcile: per-symbol quantities match supplied fills, fee differences are below 0.000000001 CNY and cash/NAV differences below 0.00000034 CNY. Failed target slots remain cash. This does not certify monthly endpoint coverage or all target prices.",
+    "zh": "822组收盘投影均完成对账：逐只股数与供给成交一致，费用差异小于0.000000001元，现金／净值差异小于0.00000034元。失败槽位保留现金；这不认证月度端点覆盖或全部目标价格。"
+  },
+  "entryAccountsBoundary": {
+    "en": "Fractional raw-open fills and 0/10bps fees are supplied assumptions. Full-day amount is ex-post; no timestamp proves 09:30 execution. No board-lot rules, spread, impact, inherited entitlements, exits or multi-day carry are admitted. The source-bound Engine integration is not installed-release or broker certification.",
+    "zh": "零股开盘供给成交和0／10基点费用均为假设。全日成交额属于事后数据，没有时间戳证明09:30可成交；尚未纳入板块手数、价差、冲击、继承权益、退出或多日滚动。来源绑定的引擎接入不认证安装发布版本或券商执行。"
   }
 }

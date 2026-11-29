@@ -38,9 +38,9 @@ const render=()=>{
  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 720 240');svg.setAttribute('role','img');svg.setAttribute('aria-label',local(ui.hurdle));
  const max=costScenario(300,5,1); // Fixed axis prevents a changed scale from hiding a smaller cost.
  days.forEach((d,i)=>{
- const y=25+i*65;
- const bar=document.createElementNS(ns,'rect');bar.setAttribute('x','100');bar.setAttribute('y',String(y));bar.setAttribute('width',String(values[i]/max*430));bar.setAttribute('height','25');bar.setAttribute('fill','var(--plot-series)');svg.append(bar);
- for(const [x,content] of [[15,String(d)],[550,percent(values[i])]] as const){const label=document.createElementNS(ns,'text');label.setAttribute('x',String(x));label.setAttribute('y',String(y+19));label.setAttribute('fill','currentColor');label.setAttribute('font-size','16');label.textContent=content;svg.append(label);}
+ const y=25+i*65;const group=document.createElementNS(ns,'g');group.dataset.growthItem='';svg.append(group);
+ const bar=document.createElementNS(ns,'rect');bar.dataset.growthZero='100';bar.setAttribute('x','100');bar.setAttribute('y',String(y));bar.setAttribute('width',String(values[i]/max*430));bar.setAttribute('height','25');bar.setAttribute('fill','var(--plot-series)');group.append(bar);
+ for(const [x,content] of [[15,String(d)],[550,percent(values[i])]] as const){const label=document.createElementNS(ns,'text');label.setAttribute('x',String(x));label.setAttribute('y',String(y+19));label.setAttribute('fill','currentColor');label.setAttribute('font-size','16');label.textContent=content;if(x===550){label.dataset.growthValue=String(values[i]);label.dataset.growthFormat='percent';label.dataset.growthDigits='2';label.setAttribute('aria-label',content);}group.append(label);}
  });
  document.querySelector('#cost-chart')!.replaceChildren(svg);
  document.querySelectorAll<HTMLTableRowElement>('#cost-rows tr').forEach((row,i)=>row.cells[1].textContent=percent(values[i]));
