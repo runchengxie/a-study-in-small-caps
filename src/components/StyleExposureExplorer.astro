@@ -1,0 +1,55 @@
+---
+import Text from './Text.astro';
+import Option from './Option.astro';
+import SourceInfo from './SourceInfo.astro';
+import ui from '../data/style-ui.json';
+import initialData from '../../public/evidence/style-exposures.json';
+import {selectStylePair as initialPair,styleBound as initialBound} from '../lib/style-exposures';
+const pair=initialPair(initialData,'all',50,0),bound=initialBound(initialData);
+const n=(v:unknown,digits=3)=>v==null?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:digits}).format(Number(v));
+const title=(f:string)=>ui[f as keyof typeof ui];
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+---
+<section data-style-explorer class="style-explorer" aria-labelledby="style-title">
+<h3 id="style-title"><Text value={ui.title}/></h3><p><Text value={ui.intro}/></p>
+<fieldset class="controls" disabled>
+<label><Text value={ui.scope}/><select data-style="scope"><Option value="all" text={ui.all}/><Option value="smallest_20pct" text={ui.smallest_20pct}/></select></label>
+<label><Text value={ui.k}/><select data-style="k">{[10,30,50,100,150,300,400].map(k=><option value={k} selected={k===50}>{k}</option>)}</select></label>
+<label><Text value={ui.gamma}/><select data-style="gamma"><Option value="0" text={ui.equal}/><Option value="0.5" text={ui.rank}/></select></label>
+<label><Text value={ui.benchmark}/><select data-style="benchmark"><Option value="all" text={ui.all}/><Option value="local" text={ui.local}/></select></label>
+</fieldset><div data-style-chart class="plot"><svg viewBox="0 0 900 500" role="img" aria-label={ui.title.en}>
+<text x="220" y="24" fill="var(--plot-series)">{ui.raw.en}</text><text x="530" y="24" fill="var(--accent)">{ui.residual.en}</text>
+{[-bound,0,bound].map(v=><g><line x1={490+v/bound*240} x2={490+v/bound*240} y1="42" y2="462" stroke="var(--line)"/><text x={478+v/bound*240} y="488" fill="currentColor">{n(v,1)}</text></g>)}
+{initialData.factors.map((f,i)=><g><text x="8" y={78+i*65} fill="currentColor">{title(f).en}</text>{pair.map((r,j)=>{const v=r[`${f}_vs_all`];if(v==null)return <text x="490" y={68+i*65+j*24}>—</text>;const x=490+Number(v)/bound*240;return <g><rect x={Math.min(490,x)} y={54+i*65+j*24} width={Math.abs(x-490)} height="17" fill={j?'var(--accent)':'var(--plot-series)'}/><text x={Number(v)>=0?x+5:x-58} y={68+i*65+j*24} fill="currentColor">{n(v)}</text></g>;})}</g>)}
+</svg></div><p data-style-summary>{pair.map((r,j)=>`${j?ui.residual.en:ui.raw.en} · ${ui.effective.en}: ${n(r.effective_holdings,1)} · ${ui.industry.en}: ${n(Number(r.industry_missing_weight)*100,1)}% · ${ui.shortfall.en}: ${n(r.shortfall,1)}`).join(' | ')}</p>
+<div class="table-scroll"><table><thead><tr><th><Text value={ui.factor}/></th><th><Text value={ui.raw}/></th><th><Text value={ui.residual}/></th><th><Text value={ui.coverage}/></th><th><Text value={ui.dates}/></th></tr></thead><tbody data-style-rows>{initialData.factors.map(f=><tr><td><Text value={title(f)}/></td>{pair.map(r=><td>{n(r[`${f}_vs_all`])}</td>)}<td>{pair.map(r=>r[`${f}_coverage`]==null?'—':n(Number(r[`${f}_coverage`])*100,1)+'%').join(' / ')}</td><td>{pair.map(r=>n(r[`${f}_vs_all_valid_dates`],0)+'/134').join(' / ')}</td></tr>)}</tbody></table></div>
+<p class="boundary-note"><Text value={ui.boundary}/></p><a href={`${base}evidence/style-exposures.json`} download><Text value={ui.download}/></a><SourceInfo ids={['SRC-STYLE-EXPOSURES','SRC-STYLE-BREADTH-20261128']}/>
+</section>
+<script>
+import data from '../../public/evidence/style-exposures.json';
+import ui from '../data/style-ui.json';
+import {selectStylePair,styleBound} from '../lib/style-exposures';
+import {local,format} from '../lib/i18n';
+import {bindBarGrowth} from '../lib/chart-growth';
+const root=document.querySelector<HTMLElement>('[data-style-explorer]');
+if(root){
+ const field=(key:string)=>root.querySelector<HTMLSelectElement>(`[data-style="${key}"]`)!;
+ const label=(key:string)=>local(ui[key as keyof typeof ui]);
+ const num=(v:unknown,digits=3)=>v==null?'—':format(Number(v),{maximumFractionDigits:digits});
+ const bound=styleBound(data),ns='http://www.w3.org/2000/svg';
+ const render=()=>{
+ const pair=selectStylePair(data,field('scope').value,Number(field('k').value),Number(field('gamma').value));const basis=field('benchmark').value;
+ const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 900 500');svg.setAttribute('role','img');svg.setAttribute('tabindex','0');svg.setAttribute('aria-label',label('title'));svg.dataset.axisBound=String(bound);
+ const text=(s:string,x:number,y:number)=>{const t=document.createElementNS(ns,'text');t.setAttribute('x',String(x));t.setAttribute('y',String(y));t.setAttribute('fill','currentColor');t.textContent=s;svg.append(t);return t;};
+ text(label('raw'),220,24).setAttribute('fill','var(--plot-series)');text(label('residual'),530,24).setAttribute('fill','var(--accent)');
+ [-bound,0,bound].forEach(v=>{const x=490+v/bound*240;const line=document.createElementNS(ns,'line');Object.entries({x1:x,x2:x,y1:42,y2:462,stroke:'var(--line)'}).forEach(([k,v])=>line.setAttribute(k,String(v)));svg.append(line);text(num(v,1),x-12,488);});
+ const table=data.factors.map((f,i)=>{text(label(f),8,78+i*65);const cells=[label(f)];
+ pair.forEach((r,j)=>{const value=r[`${f}_vs_${basis}`],valid=r[`${f}_vs_${basis}_valid_dates`];const y=54+i*65+j*24;
+ if(value!=null){const v=Number(value),x=490+v/bound*240;const bar=document.createElementNS(ns,'rect');Object.entries({x:Math.min(490,x),y,width:Math.abs(x-490),height:17,fill:j?'var(--accent)':'var(--plot-series)'}).forEach(([k,v])=>bar.setAttribute(k,String(v)));bar.setAttribute('aria-label',`${label(f)} · ${label(j?'residual':'raw')}: ${num(value)}; ${num(valid,0)}/134`);svg.append(bar);const t=text(num(value),v>=0?x+5:x-58,y+14);bindBarGrowth(bar,{value:v,zero:490,label:t,format:{maximumFractionDigits:3}});}else text('—',490,y+14);cells.push(num(value));});
+ cells.push(pair.map(r=>r[`${f}_coverage`]==null?'—':format(Number(r[`${f}_coverage`]),{style:'percent',maximumFractionDigits:1})).join(' / '));cells.push(pair.map(r=>num(r[`${f}_vs_${basis}_valid_dates`],0)+'/134').join(' / '));const tr=document.createElement('tr');cells.forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.append(td);});return tr;});
+ root.querySelector('[data-style-chart]')!.replaceChildren(svg);root.querySelector('[data-style-rows]')!.replaceChildren(...table);
+ root.querySelector('[data-style-summary]')!.textContent=pair.map((r,j)=>`${label(j?'residual':'raw')} · ${label('effective')}: ${num(r.effective_holdings,1)} · ${label('industry')}: ${format(Number(r.industry_missing_weight),{style:'percent',maximumFractionDigits:1})} · ${label('shortfall')}: ${num(r.shortfall,1)}`).join(' | ');
+ };root.querySelector<HTMLFieldSetElement>('fieldset')!.disabled=false;root.querySelectorAll('select').forEach(s=>s.addEventListener('change',render));document.addEventListener('research:locale',render);render();
+}
+</script>
+<style>.style-explorer{border:1px solid var(--line);padding:1.5rem;margin:2rem 0;background:var(--panel)}.controls{border:0;padding:0;display:flex;flex-wrap:wrap;gap:1rem;margin:1.5rem 0}.controls label{display:grid;gap:.5rem;font:14px/1.5 system-ui}.plot{overflow-x:auto}.plot :global(svg){width:100%;min-width:720px;display:block;font:13px system-ui}.style-explorer table{width:100%;min-width:650px;font-size:13px}@media(max-width:600px){.style-explorer{padding:1rem}}</style>

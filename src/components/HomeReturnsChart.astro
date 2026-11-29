@@ -30,6 +30,8 @@ const path=rows.map((r,i)=>`${i?'L':'M'}${x(r.date).toFixed(2)} ${y(logs[i]).toF
  </div></div>
 </section>
 <script>
+import {bindLineGrowth} from '../lib/chart-growth';
+import {settleChart,replayChart} from '../lib/chart-motion';
 import evidence from '../data/evidence.json';
 import ui from '../data/home-story-ui.json';
 import {local,format} from '../lib/i18n';
@@ -37,12 +39,18 @@ const rows=evidence.microcap.series[0].rows;
 const svg=document.querySelector<SVGSVGElement>('#home-return-chart')!;
 const first=Date.parse(rows[0].date),last=Date.parse(rows.at(-1)!.date);
 let index=rows.length-1;
-const reveal=document.querySelector('#return-reveal-width')!;
+const reveal=document.querySelector<SVGRectElement>('#return-reveal-width')!;
+let currentEnd=rows.length-1;
+const logs=rows.map(r=>Math.log10(r.nav/rows[0].nav)),low=Math.min(-.05,Math.min(...logs)-.08),high=Math.max(...logs)+.12;
+let points=makePoints();
+function makePoints(){return rows.map((row,i)=>({x:70+(Date.parse(row.date)-first)/(last-first)*880,y:270-(logs[i]-low)/(high-low)*240,label:`${row.date} · ${local(ui.nav)} ${format(row.nav/rows[0].nav,{maximumFractionDigits:2})}×`}));}
+function bind(){bindLineGrowth(svg,svg.querySelector('path')!,points.slice(0,currentEnd+1),70,points[currentEnd].x-70,{clip:reveal,cursor:svg.querySelector<SVGLineElement>('#return-cursor')!,readout:document.querySelector<HTMLElement>('#home-return-readout')!,onIndex:i=>{index=i;}});}
 function show(){const row=rows[index];document.querySelector('#home-return-readout')!.textContent=`${row.date} · ${local(ui.nav)} ${format(row.nav/rows[0].nav,{maximumFractionDigits:2})}×`;const x=70+(Date.parse(row.date)-first)/(last-first)*880;const cursor=document.querySelector('#return-cursor')!;cursor.setAttribute('x1',String(x));cursor.setAttribute('x2',String(x));document.querySelector('#return-chart-title')!.textContent=local(ui.nav);document.querySelector('#return-chart-desc')!.textContent=local(ui.scale);}
 svg.addEventListener('pointermove',event=>{if(event.pointerType==='touch')return;const rect=svg.getBoundingClientRect();const time=first+Math.max(0,Math.min(1,((event.clientX-rect.left)/rect.width*1000-70)/880))*(last-first);index=rows.reduce((best,row,i)=>Math.abs(Date.parse(row.date)-time)<Math.abs(Date.parse(rows[best].date)-time)?i:best,0);show();});
 svg.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();index=Math.max(0,Math.min(rows.length-1,index+(event.key==='ArrowRight'?1:-1)));show();}});
-document.addEventListener('research:story-step',event=>{const detail=(event as CustomEvent).detail;if(detail.chapter!=='returns')return;index=detail.value==='all'?rows.length-1:rows.findLastIndex(row=>row.date<=`${detail.value}-12-31`);index=Math.max(0,index);reveal.setAttribute('width',String((Date.parse(rows[index].date)-first)/(last-first)*880));show();});
-document.addEventListener('research:story-mode',event=>{if(!(event as CustomEvent).detail.follow)reveal.setAttribute('width','880');});
-document.addEventListener('research:locale',show);show();
+document.addEventListener('research:story-step',event=>{const detail=(event as CustomEvent).detail;if(detail.chapter!=='returns')return;settleChart(svg);index=detail.value==='all'?rows.length-1:rows.findLastIndex(row=>row.date<=`${detail.value}-12-31`);index=Math.max(0,index);currentEnd=index;reveal.setAttribute('width',String(points[currentEnd].x-70));show();bind();replayChart(svg);});
+document.addEventListener('research:story-mode',event=>{if(!(event as CustomEvent).detail.follow){const manualIndex=index;settleChart(svg);currentEnd=rows.length-1;reveal.setAttribute('width','880');bind();index=manualIndex;show();}});
+document.addEventListener('research:story-static',()=>{settleChart(svg);currentEnd=index=rows.length-1;reveal.setAttribute('width','880');bind();show();});
+document.addEventListener('research:locale',()=>{const selected=index;settleChart(svg);points=makePoints();bind();index=selected;show();});bind();show();
 </script>
 <style>svg{display:block;width:100%;color:var(--muted)}svg text{fill:currentColor;font:14px system-ui}#home-return-readout{min-height:1.6em;font-variant-numeric:tabular-nums}</style>

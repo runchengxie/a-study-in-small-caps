@@ -2123,7 +2123,7 @@
         "robustness"
       ],
       "stage": "diagnostic",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "claimIds": [],
       "literatureIds": [
         "LIT-021",
@@ -2134,7 +2134,8 @@
       "sourceIds": [
         "SRC-STYLE-BREADTH-20261128",
         "SRC-MSCI-CNE5",
-        "SRC-PAPER-021"
+        "SRC-PAPER-021",
+        "SRC-STYLE-EXPOSURES"
       ],
       "opening": [
         {
@@ -2187,7 +2188,8 @@
               "en": "Linear residualization over a broad cross-section is not a constraint on selected extreme scores. Nonlinear dependence, changing variance and missingness may matter. The archive’s full-universe Top-50 industry-unknown weight is 14.2% for raw scores and 15.6% for residuals, limiting industry interpretation. Missing descriptors remain unknown; they are not filled with zero.",
               "zh": "全截面线性残差化不是对极端高分持仓的约束。非线性、方差变化和缺失选择都可能有关。全池原始与残差Top 50的行业未知权重分别为14.2%和15.6%，限制行业解释。缺失描述符保持未知，不填成零。"
             }
-          ]
+          ],
+          "instrument": "style-exposures"
         },
         {
           "id": "turnover-and-factor-tests",
@@ -4061,6 +4063,21 @@
       "scope": {
         "en": "137 formations, three arms, two fee assumptions: 822 independent entry-day paper accounts. No continuous strategy, executable fills or calibrated costs.",
         "zh": "137个形成日、三组目标、两档费用假设，共822个独立入场日纸面账户；没有连续策略、可成交撮合或校准成本。"
+      }
+    },
+    {
+      "id": "SRC-STYLE-EXPOSURES",
+      "title": {
+        "en": "Reviewed archived style-exposure grid",
+        "zh": "已核对的归档风格暴露网格"
+      },
+      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/ca33716bdf48810a9d3059bb0c6668467c536159/public/evidence/style-exposures.json",
+      "reviewedOn": "2026-11-29",
+      "sha256": "2abc50826843d81df36e348f807c331dc5f5b0db2a0f3719c1921daf421ba1a9",
+      "kind": "review",
+      "scope": {
+        "en": "56 aggregate rows, 134 shared formation dates; exposure diagnostics only. Signal-specific finite-score support; no later eligibility mask, returns or risk forecast.",
+        "zh": "56行汇总、134个共同形成日，仅作暴露诊断。各信号使用自身有效评分样本；不含后续资格掩码、收益或风险预测。"
       }
     }
   ],

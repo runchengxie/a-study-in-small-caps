@@ -6,22 +6,20 @@ export function initializeChartMotion(root: ParentNode = document) {
  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
  const states=new Map<SVGSVGElement,{visible:boolean;animations:Animation[];growthStop?:()=>void}>();
  const stop=(svg:SVGSVGElement)=>{const state=states.get(svg);state?.animations.forEach(a=>a.cancel());state?.growthStop?.();if(state){state.animations=[];state.growthStop=undefined;}};
- const observer=new IntersectionObserver(entries=>{for(const entry of entries){
-  const svg=entry.target as SVGSVGElement,state=states.get(svg);if(!state)continue;
-  const visible=entry.isIntersecting&&entry.intersectionRatio>=.05;
-  svg.dataset.chartVisible=String(visible);
-  if(visible&&!state.visible&&!media.matches&&!document.hidden&&!svg.matches(':hover,:focus-within')){
+ const begin=(svg:SVGSVGElement)=>{
+  const state=states.get(svg);if(!state?.visible||media.matches||document.hidden||svg.matches(':hover,:focus-within'))return;
    stop(svg);svg.dataset.chartReplays=String(Number(svg.dataset.chartReplays??0)+1);
-   state.growthStop=startGrowth(svg,(value,style,digits)=>format(value,{style:style as 'decimal'|'percent',maximumFractionDigits:digits}));
+   state.growthStop=startGrowth(svg,format);
    state.animations.push(svg.animate([{opacity:.55,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:450,easing:'cubic-bezier(.2,.7,.3,1)'}));
    svg.querySelectorAll<SVGPathElement>('path').forEach((path,i)=>{
     if(path.dataset.growthLine||svg.closest('[data-scroll-chapter]')||i>=24||path.closest('defs')||getComputedStyle(path).fill!=='none'||getComputedStyle(path).stroke==='none'||path.hasAttribute('stroke-dasharray'))return;
     const length=path.getTotalLength();if(!Number.isFinite(length)||length<=0)return;
     state.animations.push(path.animate([{strokeDasharray:`${length} ${length}`,strokeDashoffset:length},{strokeDasharray:`${length} ${length}`,strokeDashoffset:0}],{duration:650,easing:'ease-out'}));
    });
-  }
-  if(!visible)stop(svg);state.visible=visible;
- }},{threshold:[0,.05]});
+ };
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries){const svg=entry.target as SVGSVGElement,state=states.get(svg);if(!state)continue;const visible=entry.isIntersecting&&entry.intersectionRatio>=.05;const entering=visible&&!state.visible;state.visible=visible;svg.dataset.chartVisible=String(visible);if(entering)begin(svg);if(!visible)stop(svg);}},{threshold:[0,.05]});
+ const command=(event:Event)=>{const {svg,play}=(event as CustomEvent).detail;if(!states.has(svg))return;stop(svg);if(play)begin(svg);};
+ document.addEventListener('research:chart-command',command);
  const enroll=(svg:SVGSVGElement)=>{
   if(states.has(svg)||!svg.matches('main svg[role="img"]'))return;
   states.set(svg,{visible:false,animations:[]});
@@ -44,5 +42,8 @@ export function initializeChartMotion(root: ParentNode = document) {
  media.addEventListener('change',reduced);
  const hidden=()=>{if(document.hidden)for(const svg of states.keys())stop(svg);};
  document.addEventListener('visibilitychange',hidden);
- return ()=>{observer.disconnect();mutations.disconnect();media.removeEventListener('change',reduced);document.removeEventListener('visibilitychange',hidden);root.removeEventListener('pointerover',over);root.removeEventListener('pointerout',out);root.removeEventListener('focusin',over);root.removeEventListener('focusout',out);for(const svg of states.keys()){stop(svg);delete svg.dataset.chartMotion;delete svg.dataset.chartHover;delete svg.dataset.chartVisible;delete svg.dataset.chartReplays;}states.clear();};
+ return ()=>{document.removeEventListener('research:chart-command',command);observer.disconnect();mutations.disconnect();media.removeEventListener('change',reduced);document.removeEventListener('visibilitychange',hidden);root.removeEventListener('pointerover',over);root.removeEventListener('pointerout',out);root.removeEventListener('focusin',over);root.removeEventListener('focusout',out);for(const svg of states.keys()){stop(svg);delete svg.dataset.chartMotion;delete svg.dataset.chartHover;delete svg.dataset.chartVisible;delete svg.dataset.chartReplays;}states.clear();};
 }
+
+export function settleChart(svg:SVGSVGElement){document.dispatchEvent(new CustomEvent('research:chart-command',{detail:{svg,play:false}}));}
+export function replayChart(svg:SVGSVGElement){document.dispatchEvent(new CustomEvent('research:chart-command',{detail:{svg,play:true}}));}

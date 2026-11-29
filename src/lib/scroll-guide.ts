@@ -18,10 +18,10 @@ export function initializeScrollGuide() {
   for(const chapter of chapters){
    const figure=chapter.querySelector<HTMLElement>('.scroll-figure')!;
    const fits=!reduced.matches&&figure.offsetHeight<=innerHeight*.78;
-   if(chapter.dataset.sticky!==String(fits))selected.delete(chapter);
+   const changed=chapter.dataset.sticky!==String(fits);if(changed)selected.delete(chapter);
    chapter.dataset.scrollEnhanced=String(fits);
    chapter.dataset.sticky=String(fits);
-   if(!fits&&chapter.dataset.scrollChapter==='returns')document.querySelector('#return-reveal-width')?.setAttribute('width','880');
+   if(!fits&&chapter.dataset.scrollChapter==='returns'){document.querySelector('#return-reveal-width')?.setAttribute('width','880');if(changed)document.dispatchEvent(new CustomEvent('research:story-static'));}
   }
   updateControls();
  };

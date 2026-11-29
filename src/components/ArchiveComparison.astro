@@ -23,6 +23,7 @@ const label=(k:string)=>ui[k as keyof typeof ui];
 </section>
 <script>
 import data from '../data/archive-comparisons.json';
+import {bindBarGrowth} from '../lib/chart-growth';
 import ui from '../data/archive-comparison-ui.json';
 import {local,format} from '../lib/i18n';
 const label=(key:string)=>local(ui[key as keyof typeof ui]);
@@ -39,7 +40,7 @@ for(const root of document.querySelectorAll<HTMLElement>('[data-archive-comparis
   const lo=Math.min(0,...values),hi=Math.max(0,...values);const scale=(n:number)=>180+(n-lo)/(hi-lo||1)*460;const zero=scale(0);
   const el=(tag:string,attrs:Record<string,string>,text?:string)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;svg.append(n);return n;};
   el('line',{x1:String(zero),x2:String(zero),y1:'10',y2:String(height-30),stroke:'currentColor','stroke-opacity':'.4'});
-  rows.forEach((row,i)=>{const value=values[i],y=15+i*48;const name=kind==='capital'?format(Number(row.capital)):label(String(row.definition));el('text',{x:'5',y:String(y+20),fill:'currentColor','font-size':'13'},name);el('rect',{x:String(Math.min(zero,scale(value))),y:String(y+3),width:String(Math.abs(scale(value)-zero)),height:'26',fill:value<0?'var(--plot-negative)':'var(--plot-series)'});el('text',{x:'670',y:String(y+20),fill:'currentColor','font-size':'13'},format(value,{maximumFractionDigits:2}));});
+  rows.forEach((row,i)=>{const value=values[i],y=15+i*48;const name=kind==='capital'?format(Number(row.capital)):label(String(row.definition));el('text',{x:'5',y:String(y+20),fill:'currentColor','font-size':'13'},name);const bar=el('rect',{x:String(Math.min(zero,scale(value))),y:String(y+3),width:String(Math.abs(scale(value)-zero)),height:'26',fill:value<0?'var(--plot-negative)':'var(--plot-series)'});const valueLabel=el('text',{x:'670',y:String(y+20),fill:'currentColor','font-size':'13'},format(value,{maximumFractionDigits:2}));bindBarGrowth(bar as SVGRectElement,{value,zero,label:valueLabel as SVGTextElement,format:{maximumFractionDigits:2}});});
   root.querySelector('.comparison-chart')!.replaceChildren(svg);
   const tbody=root.querySelector('tbody')!;tbody.replaceChildren(...rows.map(row=>{const tr=document.createElement('tr');for(const col of columns){const td=document.createElement('td');td.textContent=col==='definition'?label(String(row[col])):format(Number(row[col]),{maximumFractionDigits:col==='sharpe'?3:2});tr.append(td);}return tr;}));
  };
