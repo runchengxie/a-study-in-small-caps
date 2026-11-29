@@ -378,7 +378,8 @@
         "SRC-LIQ",
         "SRC-REL",
         "SRC-EXEC",
-        "SRC-CLAIMS"
+        "SRC-CLAIMS",
+        "SRC-EXECUTION-COSTS"
       ],
       "sections": [
         {
@@ -470,6 +471,20 @@
               "zh": "事件级章节会明确这些假设。短窗口情景与跨市场活跃度图属于不同分辨率的互补描述，单独任何一项，都没有确定策略可以可靠进出的资金规模。"
             }
           ]
+        },
+        {
+          "id": "reviewed-execution-costs",
+          "title": {
+            "en": "Inspect the retained book-cost evidence",
+            "zh": "查看已核对的盘口成本"
+          },
+          "paragraphs": [
+            {
+              "en": "The comparison below uses selected China A-share books and a separate snapshot-path scenario. Read costs alongside depth coverage and uncompleted orders. These samples do not map measured costs to the homepage NAV holdings.",
+              "zh": "下方使用选定的中国A股盘口，以及另一组快照成交情景。成本需要连同挂单覆盖率和未完成订单一起阅读。当前样本与首页净值持仓尚未逐项匹配。"
+            }
+          ],
+          "instrument": "execution-cost-evidence"
         }
       ],
       "limitations": [
@@ -1071,7 +1086,8 @@
       "sourceIds": [
         "SRC-BMLL-FOLLOWUP",
         "SRC-SEC-API",
-        "SRC-NAV"
+        "SRC-NAV",
+        "SRC-EXECUTION-COSTS"
       ],
       "sections": [
         {
@@ -1231,6 +1247,20 @@
               "zh": "早期归档记录了一段通过显式卖出数量与现金检查的有限账户。新的美股 NBBO 情景研究另一个市场和问题。没有共同持仓与执行约定时，不能把美股成本直接扣到该账户或中国 A 股净值上。"
             }
           ]
+        },
+        {
+          "id": "reviewed-execution-costs",
+          "title": {
+            "en": "Inspect the retained book-cost evidence",
+            "zh": "查看已核对的盘口成本"
+          },
+          "paragraphs": [
+            {
+              "en": "The comparison below uses selected China A-share books and a separate snapshot-path scenario. Read costs alongside depth coverage and uncompleted orders. These samples do not map measured costs to the homepage NAV holdings.",
+              "zh": "下方使用选定的中国A股盘口，以及另一组快照成交情景。成本需要连同挂单覆盖率和未完成订单一起阅读。当前样本与首页净值持仓尚未逐项匹配。"
+            }
+          ],
+          "instrument": "execution-cost-evidence"
         }
       ],
       "limitations": [
@@ -4108,6 +4138,22 @@
       "scope": {
         "en": "56 aggregate rows, 134 shared formation dates; exposure diagnostics only. Signal-specific finite-score support; no later eligibility mask, returns or risk forecast.",
         "zh": "56行汇总、134个共同形成日，仅作暴露诊断。各信号使用自身有效评分样本。不含后续资格掩码、收益或风险预测。"
+      }
+    },
+    {
+      "id": "SRC-EXECUTION-COSTS",
+      "title": {
+        "en": "Reviewed static-book and snapshot execution costs",
+        "zh": "已核对的静态盘口与快照成交成本"
+      },
+      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/88a9e30dacb43484738cdf5714a95a3a8abb80ca/public/evidence/execution-costs.json",
+      "reviewedOn": "2026-11-29",
+      "dataCutoff": "2026-07-20",
+      "kind": "review",
+      "sha256": "14e557c16dd819214576a01a9d09155aca612d1f02ebb25cbf9ddc1897a4e917",
+      "scope": {
+        "en": "Whitelist projection of two public QMR aggregates. Ten selected dates and 306,483 valid security-minute books; a separate 12-security, 300-second snapshot scenario on 2021-01-04. Conditional statistics, zero event fees, no actual-order or causal-impact calibration. Exact upstream editions and hashes are embedded.",
+        "zh": "从两份公开QMR汇总中选取指定字段。静态样本含十个选定日期和306,483条有效证券分钟盘口，另有2021年1月4日12只股票的300秒快照情景。数值为条件统计，事件情景未计费用。真实订单和自身冲击尚未校准，文件内保留上游版本与哈希。"
       }
     }
   ],

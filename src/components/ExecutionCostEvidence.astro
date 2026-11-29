@@ -1,0 +1,61 @@
+---
+import Text from './Text.astro';
+import Option from './Option.astro';
+import SourceInfo from './SourceInfo.astro';
+import data from '../../public/evidence/execution-costs.json';
+import ui from '../data/execution-cost-ui.json';
+import {selectCostEvidence,costAxisBound} from '../lib/execution-cost-evidence';
+interface Props {heading?:'h2'|'h3';}
+const Heading=Astro.props.heading??'h2';
+const selected=selectCostEvidence(data,'buy'),bound=costAxisBound(data);
+const n=(value:number|null,digits=3)=>value===null?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:digits}).format(value);
+const percent=(value:number)=>new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(value);
+const obs=(row:typeof selected.events[number],key:string,divisor=1)=>{const metric=row.costs[key];return ui.observation.en.replace('{value}',n(metric.conditional_p50===null?null:metric.conditional_p50/divisor)).replace('{count}',n(metric.observed_paths,0));};
+const mode=(value:string)=>ui[value as 'market'|'twap'|'limit_wait'];
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+const upstream='https://github.com/runchengxie/quant-market-research/blob/4daf84e8a3f830e527a9119d5d8d823e9fe770a1/docs/';
+---
+<section id="historical-execution-costs" class="execution-evidence section" data-execution-cost-evidence aria-labelledby="execution-evidence-title">
+<Heading id="execution-evidence-title"><Text value={ui.title}/></Heading><p><Text value={ui.intro}/></p>
+<fieldset disabled class="cost-evidence-controls"><label><Text value={ui.side}/><select data-cost-evidence="side"><Option value="buy" text={ui.buy}/><Option value="sell" text={ui.sell}/></select></label><label><Text value={ui.quantile}/><select data-cost-evidence="quantile">{(['p50','p90','p95'] as const).map(q=><Option value={q} text={ui[q]}/>)}</select></label></fieldset>
+<p class="small muted"><Text value={ui.sample}/></p>
+<div data-book-chart class="cost-evidence-plot"><svg viewBox="0 0 960 255" role="img" aria-label={ui.cost.en} data-axis-bound={bound}>
+<line x1="180" x2="180" y1="30" y2="240" stroke="var(--line)"/>
+<text x="10" y="20" fill="currentColor">{ui.notionalAxis.en}</text><text x="590" y="20" fill="currentColor">{ui.costAxis.en} · P50</text><text x="760" y="20" fill="currentColor">{ui.coverageAxis.en}</text>
+{selected.static.map((row,i)=><g><text x="10" y={65+i*50} fill="currentColor">{n(row.notionalCNY,0)}</text><rect x="180" y={45+i*50} width={Number(row.cost.p50??0)/bound*400} height="25" fill="var(--plot-series)"/><text x="600" y={65+i*50} fill="currentColor">{n(row.cost.p50)}</text><text x="760" y={65+i*50} fill="currentColor">{percent(row.coverage)}</text></g>)}
+</svg></div>
+<div class="table-scroll"><table><thead><tr><th><Text value={ui.notional}/></th><th><Text value={ui.cost}/></th><th><Text value={ui.coverage}/></th><th><Text value={ui.count}/></th></tr></thead><tbody data-book-rows>{selected.static.map(row=><tr><td>{n(row.notionalCNY,0)}</td><td>{n(row.cost.p50)}</td><td>{percent(row.coverage)}</td><td>{n(row.cost.count,0)} / {n(data.static.books,0)}</td></tr>)}</tbody></table></div>
+<p class="boundary-note"><Text value={ui.staticLimit}/></p>
+<details data-event-costs><summary><Text value={ui.eventsTitle}/></summary><p><Text value={ui.eventScope}/></p><div class="table-scroll"><table class="event-cost-table"><thead><tr><th><Text value={ui.mode}/></th><th><Text value={ui.full}/></th><th><Text value={ui.execution}/></th><th><Text value={ui.opportunity}/></th><th><Text value={ui.total}/></th><th><Text value={ui.duration}/></th></tr></thead><tbody data-event-rows>{selected.events.map(row=><tr><td><Text value={mode(row.mode)}/></td><td>{row.full_fill_paths}/{row.paths}</td><td>{obs(row,'execution_cost_cny')}</td><td>{obs(row,'opportunity_cost_cny')}</td><td>{obs(row,'total_shortfall_bp')}</td><td>{obs(row,'completion_duration_ms',1000)}</td></tr>)}</tbody></table></div><p class="boundary-note"><Text value={ui.medians}/></p></details>
+<p><Text value={ui.costExplanation}/></p><p class="cost-evidence-links"><a href={`${base}evidence/execution-costs.json`} download><Text value={ui.download}/></a><a href={`${upstream}execution-minute-study.md`}><Text value={ui.minute}/></a><a href={`${upstream}studies/execution-cost-calibration.md`}><Text value={ui.calibration}/></a></p><SourceInfo ids={['SRC-EXECUTION-COSTS']}/>
+</section>
+<script>
+import data from '../../public/evidence/execution-costs.json';
+import ui from '../data/execution-cost-ui.json';
+import {selectCostEvidence,costAxisBound} from '../lib/execution-cost-evidence';
+import {local,format} from '../lib/i18n';
+import {bindBarGrowth} from '../lib/chart-growth';
+const root=document.querySelector<HTMLElement>('[data-execution-cost-evidence]');
+if(root){
+ const field=(key:string)=>root.querySelector<HTMLSelectElement>(`[data-cost-evidence="${key}"]`)!;
+ const n=(value:number|null,digits=3)=>value===null?'—':format(value,{maximumFractionDigits:digits});
+ const percent=(value:number)=>format(value,{style:'percent',maximumFractionDigits:2});
+ const cells=(values:string[])=>{const row=document.createElement('tr');values.forEach(value=>{const cell=document.createElement('td');cell.textContent=value;row.append(cell);});return row;};
+ const bound=costAxisBound(data),ns='http://www.w3.org/2000/svg';
+ const render=()=>{
+  const selected=selectCostEvidence(data,field('side').value),q=field('quantile').value as 'p50'|'p90'|'p95';
+  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 960 255');svg.setAttribute('role','img');svg.setAttribute('tabindex','0');svg.setAttribute('aria-label',local(ui.cost));svg.dataset.axisBound=String(bound);
+  const text=(value:string,x:number,y:number)=>{const el=document.createElementNS(ns,'text');el.setAttribute('x',String(x));el.setAttribute('y',String(y));el.setAttribute('fill','currentColor');el.textContent=value;svg.append(el);return el;};
+  text(local(ui.notionalAxis),10,20);text(local(ui.costAxis)+' · '+q.toUpperCase(),590,20);text(local(ui.coverageAxis),760,20);
+  const line=document.createElementNS(ns,'line');Object.entries({x1:180,x2:180,y1:30,y2:240,stroke:'var(--line)'}).forEach(([key,value])=>line.setAttribute(key,String(value)));svg.append(line);
+  selected.static.forEach((row,i)=>{text(n(row.notionalCNY,0),10,65+i*50);const value=row.cost[q];if(value!==null){const bar=document.createElementNS(ns,'rect');Object.entries({x:180,y:45+i*50,width:value/bound*400,height:25,fill:'var(--plot-series)'}).forEach(([key,v])=>bar.setAttribute(key,String(v)));const title=document.createElementNS(ns,'title');title.textContent=`${n(row.notionalCNY,0)} · ${n(value)} · ${percent(row.coverage)}`;bar.append(title);svg.append(bar);const label=text(n(value),600,65+i*50);bindBarGrowth(bar,{value,zero:180,label,format:{maximumFractionDigits:3}});}else text('—',600,65+i*50);text(percent(row.coverage),760,65+i*50);});
+  root.querySelector('[data-book-chart]')!.replaceChildren(svg);
+  root.querySelector('[data-book-rows]')!.replaceChildren(...selected.static.map(row=>cells([n(row.notionalCNY,0),n(row.cost[q]),percent(row.coverage),`${n(row.cost.count,0)} / ${n(data.static.books,0)}`])));
+  root.querySelector('[data-event-rows]')!.replaceChildren(...selected.events.map(row=>{
+   const obs=(key:string,divisor=1)=>{const m=row.costs[key];return local(ui.observation).replace('{value}',n(m.conditional_p50===null?null:m.conditional_p50/divisor)).replace('{count}',n(m.observed_paths,0));};
+   return cells([local(ui[row.mode as 'market'|'twap'|'limit_wait']),`${row.full_fill_paths}/${row.paths}`,obs('execution_cost_cny'),obs('opportunity_cost_cny'),obs('total_shortfall_bp'),obs('completion_duration_ms',1000)]);
+  }));
+ };root.querySelectorAll('select').forEach(field=>field.addEventListener('change',render));document.addEventListener('research:locale',render);render();root.querySelector<HTMLFieldSetElement>('fieldset')!.disabled=false;
+}
+</script>
+<style>.execution-evidence{border-top:1px solid var(--line)}.execution-evidence>p{max-width:75ch}.cost-evidence-controls{display:flex;flex-wrap:wrap;gap:1rem 2rem;padding:0;border:0;margin:1.5rem 0}.cost-evidence-controls label{display:grid;gap:.5rem}.cost-evidence-plot{overflow-x:auto}.cost-evidence-plot :global(svg){display:block;width:100%;min-width:850px;font:13px system-ui}.execution-evidence table{min-width:650px;width:100%;font-size:13px}.execution-evidence .event-cost-table{min-width:1050px}.cost-evidence-links{display:flex;flex-wrap:wrap;gap:1rem 2rem}.execution-evidence details{margin:2rem 0}.execution-evidence summary{cursor:pointer}</style>
