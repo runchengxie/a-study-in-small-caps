@@ -5,7 +5,7 @@
     "unit": "NAV; first published observation retained without rebasing",
     "caveat": {
       "en": "Only the 400-name published NAV is available here. A rule reconstruction, not an official index or executable account: no costs, limit handling or calibrated capacity. Its 2015-onward period differs from the early risk summaries.",
-      "zh": "这里只提供已有的400只净值。它是规则重建，不是官方指数或可成交账户，未计成本、涨跌停处理及校准容量。2015年后的曲线与早期风险汇总区间不同。"
+      "zh": "这里只展示已发布的400只股票规则重建净值，统计口径与官方指数分开。可成交账户仍待核验。序列未计成本，也未处理涨跌停或校准容量。2015年后的曲线与早期风险汇总采用不同区间。"
     },
     "series": [
       {
@@ -11409,7 +11409,7 @@
     "relativeSourceId": "SRC-REL",
     "caveat": {
       "en": "USD median of lagged 20-session mean traded value. Historical buckets pool security-days; observations differ from unique stocks. Common dates do not equal common universes. A-share covers Shanghai/Shenzhen only; JP historical shares are incomplete and exploratory. 2026 lacks US and ends in April on common support. Not order-book depth, execution cost or capacity.",
-      "zh": "美元计价的滞后20日平均成交额之中位数。历史分组汇集证券日，观测数不同于股票数。共同日期不等于共同股票池。A股仅沪深；日股历史股数不完整，属探索比较。2026年不含美股，共同日期止于四月。该指标不是盘口深度、执行成本或容量。"
+      "zh": "指标先计算滞后20日平均成交额，再取分组中位数，以美元计价。历史分组汇集证券与日期的组合观测，观测数和股票数分别统计。各市场共享日期，股票池仍有差别。A股仅覆盖沪深交易所。日股历史股数不完整，暂作探索比较。2026年共同日期止于四月，缺少美股。盘口深度、执行成本和容量仍需单独测量。"
     },
     "buckets": {
       "absolute": [
