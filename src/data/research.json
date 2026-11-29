@@ -67,7 +67,7 @@
             },
             {
               "en": "A fixed-N portfolio also changes its coverage as the listed universe expands. The bottom 400 in a smaller historical universe need not resemble the bottom 400 years later. A historical test should preserve the number of eligible names on each formation date, rather than applying today’s universe backwards.",
-              "zh": "固定数量组合的覆盖比例会随上市公司数量变化。较小历史股票池中的末400只，未必像多年后的末400只。历史检验应保存每个形成日的合格股票数量，不能把今天的股票池倒推回去。"
+              "zh": "固定数量组合会随上市公司增多而缩小覆盖比例。早期股票池中最小的400只，可能与多年后的400只相差很大。历史检验应保存每个形成日的合格股票数量，并使用当时的名单。"
             }
           ]
         },
@@ -88,11 +88,11 @@
             },
             {
               "en": "The absolute and relative panels are separate source projections. Changing the selector does not match the same companies one by one. In particular, a market can have no retained value in a selected group even when other groups are populated. An empty cell must stay missing rather than becoming a zero-dollar observation.",
-              "zh": "绝对规模与相对排名来自分别保留的来源投影。切换控件并没有逐只匹配同一批公司。某个市场在选定分组中可能没有保留值，即使其他组有数据。空格应继续显示缺失，不能填成零美元。"
+              "zh": "绝对市值与市场内排名分别来自两份保留的汇总文件。控件切换时，各组可能包含不同公司。某个市场在选定组内缺少数值时，页面继续显示缺失，其他组有数据也不能替它补零。"
             },
             {
               "en": "The latest retained 2026 period does not include the US. Selecting it should make that absence visible. An apparently complete market comparison can otherwise be produced simply by hiding a market whose source stopped earlier.",
-              "zh": "保留的2026年区间没有美股数据。选到这段时期时，页面应明确显示这项缺口。若把提前停止覆盖的市场藏起来，一份看似齐全的跨市场比较就可能被错误制造出来。"
+              "zh": "保留的2026年区间缺少美股数据。页面在这段时期继续显示美股缺失，读者可以据此判断比较覆盖了哪些市场。"
             }
           ],
           "figure": "liquidity",
@@ -148,7 +148,7 @@
       "opening": [
         {
           "en": "A fixed count makes a portfolio easy to describe: take the smallest 400 eligible stocks. The count alone says little about what those companies look like. Their dollar values change over time, and the same count can cover very different fractions of two markets. The definition determines which economic question the portfolio can answer.",
-          "zh": "选出合格股票中市值最小的400只，这个组合很容易描述。400这个数量本身，却没有说明这些企业有多小。它们的美元规模会随时间变化，在两个市场中也可能覆盖很不一样的比例。定义会决定这份组合能回答什么问题。"
+          "zh": "选出合格股票中市值最小的400只，很容易写成一条规则。研究还需记录它们有多小。这个组合的美元市值会随时间变化，在不同市场也会覆盖不同的上市公司比例。"
         },
         {
           "en": "The retained liquidity aggregates let us examine this difference directly. The instrument below keeps the trading-activity measure fixed while changing the size grouping. Begin with a common period and inspect the sample counts as well as the bars. A change in the grouping rule can change both the companies selected and the conclusion drawn from them.",
@@ -214,7 +214,7 @@
           "paragraphs": [
             {
               "en": "A high ending value does not tell an investor whether they could have held through the path. A drawdown measures the loss from a previous peak. An underwater duration measures the wait until that peak is recovered. A shallow but persistent decline can tie up capital differently from a sharp, quickly recovered fall.",
-              "zh": "较高的期末净值不能说明投资者能否熬过中途。回撤衡量相对前高的损失，水下期衡量等到重回前高所需时间。浅但持久的下跌，与猛烈但迅速恢复的下跌，会以不同方式占用资金。"
+              "zh": "回撤衡量净值相对前高跌了多少，水下期记录恢复用了多久。较浅的下跌可能持续很久，猛烈的下跌也可能较快恢复，投资者需要分别评估损失和资金占用时间。"
             },
             {
               "en": "The early 2008–2014 summaries report maximum drawdowns from roughly 60% to 69% across the retained 50 to 800-name rules. These are properties of the stated incomplete reconstruction, not estimates of a future loss limit. Wider portfolios did not mechanically eliminate the historical downside in this sample.",
@@ -244,7 +244,7 @@
             },
             {
               "en": "In the early source, the longest underwater duration counts completed episodes only. Every count also has one episode still underwater at the sample end. That is right censoring: the eventual recovery is unknown, so the completed maximum cannot be read as a guaranteed waiting-time bound.",
-              "zh": "早期来源的最长水下期只统计已恢复区间。每组数量另有一个截至样本末仍未恢复的区间。这类情况称为右删失，最终恢复时间仍未知。因此，已恢复区间中的最长时间只能描述已完成的恢复过程，未来等待可能更久。"
+              "zh": "早期汇总只在已经恢复的区间中统计最长水下期。各持股数量还分别有一段截至样本末仍未恢复的区间。这类记录称为右删失，最终恢复时间未知。表中最长水下期因此只覆盖已完成的恢复过程。"
             },
             {
               "en": "The early chart shows retained summary values rather than reconstructed daily paths. The 400-name early summary includes a 506-observation recovery interval; this is not 506 calendar days. A larger count does not automatically remove the common market exposure that can affect many holdings together.",
@@ -325,7 +325,7 @@
       "opening": [
         {
           "en": "A high ending NAV compresses years of very different experiences into one number. The retained microcap reconstruction makes those experiences visible. It contains sharp falls and long periods below a previous peak, so the first task is to describe the path before attributing its return to a premium.",
-          "zh": "很高的期末净值，会把多年中很不一样的经历压成一个数字。保留的微盘重建让这些过程重新可见。曲线里有急跌，也有长时间低于此前高点的阶段，因此先要描述路径，再讨论收益能否归于某种溢价。"
+          "zh": "这条微盘重建曲线经历过急跌，也曾长期低于此前高点。期末净值只记录起点和终点的差别。本篇沿着中间的日期查看损失，再讨论收益能否归于某种溢价。"
         },
         {
           "en": "This investigation keeps two source periods separate. Early risk summaries compare several portfolio sizes, while the later interactive path contains only the published 400-name series. The difference is visible in the figures and remains part of every conclusion drawn below.",
@@ -411,7 +411,7 @@
           "id": "section-2",
           "title": {
             "en": "Dates and market names are not coverage guarantees",
-            "zh": "日期与市场名不等于覆盖保证"
+            "zh": "比较市场时还要核对覆盖范围"
           },
           "paragraphs": [
             {
@@ -463,7 +463,7 @@
             },
             {
               "en": "For an order larger than the displayed top level, retain the remainder. A low cost on the small modeled part does not price the rest of the order. Assuming that a later copy of the same quote is fresh liquidity can repeatedly spend a quantity that was only displayed once.",
-              "zh": "订单超过最优档显示数量时，应保留余量。已模拟的小部分成本很低，并没有给剩下的订单定价。若把后来重复出现的相同报价都当作新流动性，就可能反复使用只展示过一次的数量。"
+              "zh": "订单超过最优档显示数量时，模型应保留未成交部分，并单独报告这部分数量。后续再次出现相同报价时，也应核对挂单是否增加，以免重复使用同一笔流动性。"
             },
             {
               "en": "The event-level chapter makes these assumptions explicit. Its short-window scenarios and the cross-market activity chart are complementary descriptions with different resolutions. Neither alone establishes a fund size that can reliably enter and exit the strategy.",
@@ -487,7 +487,7 @@
       "opening": [
         {
           "en": "Buying a small stock and selling a large position in it are different demands on the market. Average daily traded value gives a useful first view, but the order arrives at a particular time and meets the quotes then available. This investigation moves from that coarse activity measure to the quantities an execution study must retain.",
-          "zh": "买入一只小股票，与卖出它的一笔大持仓，对市场提出的要求不同。日均成交额可以提供第一层观察，订单却会在具体时刻到达，面对当时的报价。本篇从较粗的成交活跃度，走到执行研究需要保留的数量。"
+          "zh": "投资者买入少量小股票后，可能在卖出大额持仓时遇到困难。日均成交额适合初步筛选。具体订单能成交多少，还要看它到达时的报价和挂单量。"
         },
         {
           "en": "Start with the cross-market instrument below. The same dollar-size group can contain very different traded-value distributions across markets. The dates and group counts matter as much as the level of the bars, especially where coverage is absent.",
@@ -565,7 +565,7 @@
           "paragraphs": [
             {
               "en": "The reviewed China manuscript excludes the smallest 30% by lagged size before constructing its factors. Its 2000–2016 setting therefore differs from a portfolio devoted to that tail. The exclusion can motivate a matched sensitivity test, but the paper’s shell-value interpretation cannot simply be assigned to every later microcap return. The literature record retains the construction references on pages 4–5, 12 and 25–28.",
-              "zh": "所读中国研究先按滞后市值排除最小30%，再构造因子。它的2000至2016年设定，与专门投资最小一端的组合不同。排除规则可以启发同口径敏感性检验，但论文的壳价值解释不能直接赋予之后所有微盘收益。文献记录保留了第4至5、12、25至28页的构造依据。"
+              "zh": "所读中国研究先按滞后市值排除最小30%的股票，再构造因子，样本覆盖2000至2016年。我们专门研究最小市值一端，两者的股票池不同。可以借用这项排除规则检验结果是否敏感，壳价值解释还需本地证据。构造依据见论文第4至5、12、25至28页。"
             },
             {
               "en": "Our exclusion panel removes fractions of eligible stock counts and rebuilds signals. A positive result after exclusion would describe that reconstructed candidate. Establishing the underlying mechanism would additionally require dated corporate events and a design that distinguishes shell exposure from correlated characteristics.",
@@ -619,7 +619,7 @@
             },
             {
               "en": "A useful replication starts with a mapping from the paper’s quantities to our fields. If the paper uses a long-short factor, the comparison should retain both legs. If it requires a lagged characteristic, the field’s availability date must be checked rather than inferred from the period it describes.",
-              "zh": "有用的复现应先把论文中的量映射到我们的字段。论文使用多空因子时，对照要保留两条腿。要求滞后特征时，应核对字段何时可获取，不能根据它描述的报告期推定可用时间。"
+              "zh": "复现时，先逐项核对论文字段和本地字段。论文使用多空因子，就同时保留多头与空头结果。使用滞后特征时，要核对字段何时可获取，报告期只能说明它描述了哪段经营活动。"
             },
             {
               "en": "A result that does not reproduce is part of the record. The window study’s archived and rerun values illustrate why source identity and the minimum-observation rule matter. Changing a threshold after seeing the discrepancy creates a sensitivity result; it does not recover the original run by itself.",
@@ -645,7 +645,7 @@
       "opening": [
         {
           "en": "A paper can change the research question before it changes a trading rule. The three editions read here point to different problems: the historical universe used to construct size factors, the measurement of illiquidity, and the effect of holding buffers on costs. Keeping those questions separate makes the comparison with our own evidence more useful.",
-          "zh": "论文可以先改变研究问题，再影响交易规则。这里读过的三个版本分别指向不同问题，涉及规模因子的历史股票池、非流动性的度量，以及持有缓冲怎样影响成本。把问题分清，才更容易与我们的证据对照。"
+          "zh": "本篇读过三份论文版本，分别讨论规模因子的股票池、非流动性指标和持有缓冲。下文逐篇说明它们检验了什么，再查看本地数据能支持哪项对照。"
         },
         {
           "en": "The notes below retain the actual editions and page references. Their conclusions guide specific tests rather than becoming labels attached to any attractive small-cap curve. The inline comparison shows how a control changes an archived spread while preserving its uncertainty.",
@@ -786,7 +786,7 @@
             },
             {
               "en": "A buyer also needs an exit rule that could have been specified before the trough was known. Choosing the best historical exit after viewing the curve would answer a different question. The next step is to join dated decisions to positions and unfinished orders, then measure the resulting account.",
-              "zh": "买入者还需要一条在知道谷底之前就能规定的退出规则。看过曲线后挑最好的历史退出点，回答的是另一个问题。下一步应把带日期的决策接到持仓和未完成订单，再测量对应账户。"
+              "zh": "退出规则要在知道谷底之前定好。下一步应记录决策日期，并接入当时的持仓和未完成订单，计算账户结果。事后挑选最佳退出点，只能用来描述历史机会。"
             }
           ]
         }
@@ -810,7 +810,7 @@
         },
         {
           "en": "In the retained series, 84.7% of observations lie below a previous peak. This is a description of the whole path, not the probability that a future buyer loses money. The rolling-window instrument below asks a narrower question: what happened after each retained historical starting point over a specified number of observations?",
-          "zh": "保留序列中，84.7%的观测低于此前峰值。这个比例统计整段历史路径，未来买入者的亏损概率仍待估计。下方滚动窗口互动问的是更具体的问题，从每个保留的历史起点出发，经过指定数量观测后发生了什么。"
+          "zh": "保留序列中，84.7%的观测低于此前峰值。这个比例描述整段历史。下方互动图从每个历史起点出发，查看经过指定数量观测后的收益，未来买入者的亏损概率仍需另外估计。"
         }
       ]
     },
@@ -879,7 +879,7 @@
           "paragraphs": [
             {
               "en": "The 400-stock reconstruction shows a sharp loss early in 2024. We recomputed its dated NAV ratios and checked the original CSRC announcements alongside the path. The 242 observations in 2024 describe this retained rule reconstruction, rather than an exchange-published microcap index or an investor account. Its constituents and daily_return fields are empty, so adjacent NAV ratios are the available return measure.",
-              "zh": "400只股票重建净值在2024年初出现急跌。我们重新计算了带日期净值的比值，并核对同期证监会原始公告。2024年的242个观测只描述这项保留规则的重建结果。交易所发布的微盘指数和投资者账户各有自己的口径，需要另行核对。原文件的constituents与daily_return字段为空，因此这里用相邻净值比值计算收益。"
+              "zh": "我们用相邻净值比值重算了2024年的收益，并核对同期证监会公告。样本共有242个观测，来自400只股票规则重建。原文件的constituents与daily_return字段为空。交易所指数和投资者账户使用各自口径，需要另行核对。"
             },
             {
               "en": "This sample establishes the depth and duration of the recorded loss. It contains no stock-level orders, holdings transitions, margin positions or fund subscriptions and redemptions. Historical eligibility, corporate-action accounting and execution costs remain limitations of the source reconstruction.",
@@ -896,7 +896,7 @@
           "paragraphs": [
             {
               "en": "The NAV peaked on 3 January 2024 and reached its episode trough on 6 February, falling 37.9416% across 24 observation steps. It first regained the January peak on 30 September, 179 steps after the peak. Steps count adjacent retained observations, not calendar days. The trough-to-recovery return is measured from a different denominator than the preceding loss.",
-              "zh": "净值在2024年1月3日达到高点，到2月6日跌至这一轮回撤的谷底，24个观测间隔内下跌37.9416%。9月30日才首次重回1月高点，距高点179个观测间隔。间隔按保留观测之间的步数计算，自然日需另行统计。谷底之后的涨幅以谷底净值为分母，与此前跌幅的分母不同。"
+              "zh": "净值在2024年1月3日达到高点，2月6日跌至本轮谷底，24个观测间隔内下跌37.9416%。9月30日首次重回1月高点，距高点179个观测间隔。这里按相邻观测计数，日历天数需另算。反弹涨幅以谷底为分母，前期跌幅以前高为分母。"
             },
             {
               "en": "The next two recorded returns were +6.07% on 7 February and +5.31% on 8 February. Those rebounds left the earlier peak unrecovered. The interactive path lets readers inspect the daily series and change the interval; the February trough is selected retrospectively after observing the full episode.",
@@ -957,7 +957,7 @@
             },
             {
               "en": "A useful next design would freeze historical stock eligibility and compare microcap groups with larger stocks on matched dates, while controlling for liquidity and the timing of interventions. It would reconcile shares and cash before estimating executable losses. Until those inputs are available, this investigation supports a descriptive stress episode with a verified policy chronology; causal attribution and tradable capacity remain open.",
-              "zh": "下一步可以先固定历史股票资格，在相同日期比较微盘组与较大市值股票，并控制流动性及政策发生时点。估计实际可实现的损失前，还需核对股份与现金账户。目前能够确认的是这条重建路径上的压力过程，以及已经核实的政策日期。因果归属与可交易容量仍待研究。"
+              "zh": "下一步先固定历史入选资格，在相同日期比较微盘组与较大市值股票，并控制流动性及政策时点。实际损失还需用股数和现金账本核对。当前证据已记录下跌与恢复日期，因果归属和可交易资金规模仍待研究。"
             }
           ]
         },
@@ -1024,11 +1024,11 @@
       "opening": [
         {
           "en": "The retained reconstruction earns a positive return for 2024, but the route to that ending value includes a 37.94% drawdown and a recovery spanning 179 observation intervals. This investigation follows that route at its actual retained dates, then places verified policy announcements beside it.",
-          "zh": "保留重建在2024年取得正收益，走向这个年末值的过程，却包含37.94%的回撤和跨179个观测间隔的恢复。本篇沿着实际保留日期追踪路径，再把已核实的政策公告放在旁边。"
+          "zh": "400只股票重建净值在2024年上涨，年内曾从高点下跌37.94%，经历179个观测间隔才恢复。本篇沿实际日期查看这段过程，同时列出已经核实的政策公告。"
         },
         {
           "en": "The timeline can establish sequence at daily resolution. It cannot determine which investor sold a stock or how a different policy path would have changed prices. That distinction matters most near the trough, where a memorable narrative is easy to form after the outcome is visible.",
-          "zh": "时间线可以在日频分辨率下明确先后，却不能确定哪类投资者卖出了股票，也不能给出另一条政策路径下的价格。谷底附近尤其需要保留这个区别，结果已知后，很容易形成一套令人印象深刻的解释。"
+          "zh": "这份日度时间线能排出日期先后。文件缺少逐股订单和投资者仓位，尚不能确定谁在卖出，也无法估计另一种政策安排下的价格路径。解释谷底附近的反弹需要补齐这些观测。"
         }
       ]
     },
@@ -1260,7 +1260,7 @@
         },
         {
           "en": "The evidence comes in different resolutions. Cross-market traded-value aggregates describe activity, short US event windows support quote scenarios, and the retained A-share account reviews test specific bookkeeping rules. Reading their scopes together prevents a number from one layer being presented as the answer to another.",
-          "zh": "现有证据的分辨率不同。跨市场成交额汇总描述活跃度，美股短事件窗口支持报价情景，保留的中国 A 股账户复查则检验具体核算规则。把范围放在一起读，可以避免用一层的数字代答另一层的问题。"
+          "zh": "跨市场成交额汇总描述交易活跃度。美股短事件窗口用于模拟报价情景，中国A股账户复查则检查股数和现金核算。阅读时需要保留各自的市场、日期与测量单位。"
         }
       ]
     },
@@ -1294,7 +1294,7 @@
         "trading_costs"
       ],
       "stage": "methods",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "claimIds": [
         "MC-C03",
         "MC-C05"
@@ -1316,9 +1316,39 @@
         "SRC-PAPER-009",
         "SRC-PAPER-010",
         "SRC-BMLL-COVERAGE",
-        "SRC-ARCHIVE"
+        "SRC-ARCHIVE",
+        "SRC-ENTRY-ACCOUNTS",
+        "SRC-SMALLCAP-ROADMAP",
+        "SRC-TARGET-LIQUIDITY",
+        "SRC-INPUT-READINESS",
+        "SRC-STYLE-EXPOSURES"
       ],
       "sections": [
+        {
+          "id": "current-priorities",
+          "title": {
+            "en": "Which tests should come next?",
+            "zh": "接下来先做哪些检验？"
+          },
+          "paragraphs": [
+            {
+              "en": "Start with a short continuous shares-and-cash ledger. The current 822 paper accounts each restart from cash and mark only their entry day. Choose an interval with reconcilable inputs, carry inventory forward and record exits, corporate actions and settlement. This is the next prerequisite for matched net-return comparisons.",
+              "zh": "先核对一段短期连续股数与现金账本。现有822个纸面账户各自从现金重新开始，只计算入场日。下一步选取输入能核对的区间，把持仓带到次日，补齐退出、公司行动和结算记录。配对净收益比较需要先完成这一步。"
+            },
+            {
+              "en": "Then compare low-turnover portfolios on the same eligible securities and dates. Hold the account size and construction rules fixed while comparing a baseline, a high-turnover exclusion and a low-turnover tilt. Report the holdings that fail to trade and the resulting cash. Archived long-short spreads remain development evidence until those long-only accounts are checked.",
+              "zh": "账本通过核对后，再在相同合格股票和日期上比较低换手。固定资金与组合规则，分别计算基准、剔除高换手组和偏向低换手组。未成交持仓及由此留下的现金都要保留。归档多空收益差可用于开发，纯多头净账户仍需单独检验。"
+            },
+            {
+              "en": "The existing exposure and target grids provide a starting point for breadth research. Compare a small preregistered subset, such as equal-weight K50 and K150, before expanding it. Keep the forecast signal fixed and measure net returns alongside concentration and turnover. A stress-exit test should freeze holdings before its event and report unsold inventory with cost; historical dates provide retrospective evidence.",
+              "zh": "持股数量研究已有暴露和目标名单网格，可以先登记少量对照，例如等权K50与K150。保持预测信号不变，同时查看净收益、集中度和换手，再决定是否扩展参数。压力退出检验需要在事件前固定持仓，把未售数量与成本一起报告。已看过的历史日期继续标为回顾检验。"
+            },
+            {
+              "en": "Factor attribution follows once lagged descriptors, historical industries and account intervals align. Compare models with and without turnover, then check whether their contributions reconcile to account returns. Covariance forecasting needs a separate later-outcome test. The current financial coverage audit should precede adding quality or valuation factors.",
+              "zh": "因子归因要等滞后特征、历史行业和账户区间对齐后再做。比较含换手与不含换手的模型，检查各项贡献能否与账户收益核对。协方差预测需要另外检验后续风险。加入质量或估值因子前，先完成财务数据覆盖核查。"
+            }
+          ]
+        },
         {
           "id": "identity",
           "title": {
@@ -1403,7 +1433,7 @@
             },
             {
               "en": "Keep the original and repaired results next to each other, then explain what changed. Accepting a result should depend on its source and checks rather than whether its annual return is attractive. The same rule applies when a repair reduces an earlier estimate.",
-              "zh": "把原结果与修复结果并列，再说明改变了什么。接受一个结果，应依据来源和检查，而非年化收益是否吸引人。修复降低了原估计时，也应遵循同一标准。"
+              "zh": "原结果与修复结果应并列保存，说明输入或规则改了哪里。验收时使用同一套来源和核算标准，修复后收益降低也照实保留。"
             }
           ],
           "instrument": "windows"
@@ -1454,7 +1484,7 @@
       "opening": [
         {
           "en": "The next study should be chosen by the uncertainty it can resolve. More securities or a longer price history can add observations without fixing the missing link between a trading rule and an account. The retained work now makes several of those links explicit enough to test in order.",
-          "zh": "下一项研究，应根据它能解决哪项不确定性来选择。增加股票或延长价格历史，可能增加观测，却没有补上交易规则到账户之间的缺口。已有工作已经把其中一些连接写得足够明确，可以按顺序检验。"
+          "zh": "下一轮优先补齐历史名单和账户记录。现有价格与目标权重已经能支持部分诊断，连续持仓怎样变化、未成交订单怎样处理，还缺可核对的记录。"
         },
         {
           "en": "This chapter sets out that order and the evidence each step must leave behind. It is a research protocol, not a new performance result. The window-rerun comparison later in the article provides a concrete example of how a seemingly minor input rule can change the accepted conclusion.",
@@ -1537,7 +1567,7 @@
             },
             {
               "en": "A separate corrected control study uses 86 common months from May 2019 through June 2026. Its sample is not interchangeable with this 136-date exercise or the older 133-formation decomposition. Read each comparison with its own universe and missing-return count.",
-              "zh": "另一项修正后的控制研究使用2019年5月至2026年6月的86个共同月份。它不能与这里的136期对照或更早的133次形成分解混用。每项比较都要保留自己的股票池和未来收益缺失数量。"
+              "zh": "另一项控制研究覆盖2019年5月至2026年6月，共86个共同月份。它与136期对照、更早133次形成分解分别使用各自样本。比较时要同时列出股票池和未来收益缺失数量。"
             }
           ]
         },
@@ -1759,7 +1789,7 @@
             },
             {
               "en": "The review matches 57 non-code inputs and four captured artifacts to the earlier attempt. Calendar, target definitions and source identities match, so the improvement can be assessed within the same bounded setup. These fills are constructed account records rather than observed broker executions.",
-              "zh": "复查把57项非代码输入和4份捕获制品与先前尝试核对一致。日历、目标定义和来源身份匹配，因此可以在同一有限设定下判断检查发生了什么变化。这些成交属于构造账户记录，未观察到券商真实执行。"
+              "zh": "复查核对了57项数据与配置输入，以及4份当时保存的文件，均与前次尝试一致。日历、目标定义和来源版本匹配，可以在同一有限设定下比较修复效果。成交来自构造账户，券商真实执行仍待验证。"
             }
           ]
         },
@@ -1960,7 +1990,7 @@
             },
             {
               "en": "Within-tail tests have few observations per formation and returns overlap across dates. Use paired date-level differences, time-block resampling or a suitable HAC estimator. Specify the tail and horizon before evaluation and report uncertainty. A high full-universe IC alone cannot establish a reliable Top 10 ranking.",
-              "zh": "头部区间每次形成的股票数较少，不同日期的未来收益还可能重叠。采用按日期配对的收益差、时间分块重采样或适当的HAC估计。在评价前明确头部定义和预测周期，并报告不确定性。全股票池IC较高仍不足以确立前10名的排序可靠性。"
+              "zh": "每期头部区间包含的股票较少，不同日期的未来收益又可能重叠。可以按日期配对收益差，再用时间分块重采样或HAC方法估计不确定性。评价前应固定头部范围和预测周期，前10名能否可靠排序仍须单独检验。"
             }
           ]
         },
@@ -1977,7 +2007,7 @@
             },
             {
               "en": "Measure incremental predictive value against a baseline using only training information to choose models and transformations. Test each added factor or factor family with ablation or nested comparisons and monitor correlation among factor scores and residual returns. A factor that improves an in-sample IC may fail to improve the cost-adjusted long-only portfolio.",
-              "zh": "以基线模型衡量因子的增量预测价值，模型及变换方法只使用训练信息选择。通过剔除实验或嵌套比较检验新增因子及因子组，并监控评分与残差收益的相关性。样本内IC改善的因子，仍可能无法改善扣除成本后的多头组合。"
+              "zh": "先固定基线模型，再逐组加入或剔除候选因子，比较新增信息。模型和变换方法都只用训练数据选择。样本内IC提高后，还要检验扣除成本的多头收益，并检查评分及残差收益是否高度相关。"
             }
           ]
         },
@@ -2049,7 +2079,7 @@
             },
             {
               "en": "Define rank weights explicitly: for descending signal rank r = 1, …, K, set q_r = (K + 1 - r)/K and w_r = q_r^gamma / sum(q_j^gamma). Gamma = 0 gives equal weights; larger gamma rewards higher ranks. This is a rank-based control, not a power transform of raw scores. For calibrated score weights, specify the training-only transformation, treatment of negative or zero scores, cap and renormalization rule before evaluation. When fewer than K names are eligible, record the shortfall and apply a predeclared cash or resizing policy.",
-              "zh": "明确排名权重的定义：按信号从高到低排序，名次r取1至K，令q_r = (K + 1 - r)/K，w_r = q_r^gamma / sum(q_j^gamma)。gamma为0时等权，越大越偏重高排名。这是排名加权对照，与直接对原始分数取幂不同。校准信号加权须在评价前规定仅用训练数据确定的变换、负分或零分处理、权重上限及重新归一化规则。可投资股票不足K只时，记录缺额，并执行预先规定的留现金或调整仓位规则。"
+              "zh": "明确排名权重的定义。按信号从高到低排序，名次r取1至K，令q_r = (K + 1 - r)/K，w_r = q_r^gamma / sum(q_j^gamma)。gamma为0时等权，越大越偏重高排名。这是排名加权对照，与直接对原始分数取幂不同。校准信号加权须在评价前规定仅用训练数据确定的变换、负分或零分处理、权重上限及重新归一化规则。可投资股票不足K只时，记录缺额，并执行预先规定的留现金或调整仓位规则。"
             },
             {
               "en": "For each K and weighting rule, retain gross and net active return, tracking error, information ratio, maximum drawdown, turnover, effective holdings, factor exposure, residual risk and order/cash diagnostics. Repeat at predefined capital sizes. Plot marginal rank-band alpha, risk, net IR, costs and capacity against K rather than selecting a historical maximum in a single table.",
@@ -2100,7 +2130,7 @@
       },
       "summary": {
         "en": "Archived-panel diagnostics connect low turnover, holdings breadth and style exposures; execution and risk forecasting need separate evidence.",
-        "zh": "归档面板诊断把低换手、持仓广度和风格暴露连接起来；执行与风险预测仍需独立证据。"
+        "zh": "归档诊断已比较低换手信号在不同持股数量下的风格暴露。实际交易成本和风险预测仍需独立检验。"
       },
       "question": {
         "en": "Can public style decomposition distinguish shared exposures from candidate stock-selection information?",
@@ -2108,7 +2138,7 @@
       },
       "conclusion": {
         "en": "Style decomposition is worth building, but signal residualization does not neutralize Top K holdings. The archived residual tail reverses its low-volatility tilt; neither its net alpha nor a commercial Barra replication is established.",
-        "zh": "值得建立风格拆解，但信号残差化不保证Top K持仓中性。归档残差信号的头部低波动暴露改变了方向；其净Alpha和商业Barra复刻均未确立。"
+        "zh": "持仓需要单独检查风格。归档残差信号选出的头部股票，低波动暴露由正转负。净Alpha仍待验证，公开模型与商业Barra模型的等价性也尚未确立。"
       },
       "markets": [
         "A-share"
@@ -2157,11 +2187,11 @@
           "paragraphs": [
             {
               "en": "Exposure measures a holding’s characteristics relative to a declared benchmark. Realized attribution uses prior exposures and interval-aligned factor returns. Risk prediction additionally needs past-only factor covariance and specific risk, validated against later outcomes. Sorted factor returns answer a different question.",
-              "zh": "暴露衡量持仓相对明确基准的特征；已实现归因使用事前暴露与时间对齐的因子收益；风险预测还需要仅用过去估计的协方差、特质风险，并在未来检验。排序因子组合回答的是另一类问题。"
+              "zh": "风格暴露描述持仓相对基准偏向哪些特征。计算已实现收益归因时，要将事前暴露与同一收益区间的因子收益配对。风险预测还需要用过去数据估计协方差和特质风险，再检查后续实际损失。排序因子组合提供的是分组收益证据。"
             },
             {
               "en": "The earlier market-research work has a descriptor dictionary and risk-input adapter. Numerical estimation already belongs to quant-platform. Reuse that provider; a public model should disclose its own definitions and limitations rather than claim commercial Barra equivalence.",
-              "zh": "此前市场研究已有描述符字典和风险输入适配器，数值估计由quant-platform负责。应复用提供方，公开自己的定义与限制，不把同名因子称为商业Barra复刻。"
+              "zh": "此前市场研究已有特征变量字典和风险数据接口，quant-platform负责数值估计。后续可复用这些计算，公开说明变量定义与限制。商业Barra模型仍有各自的数据和实现。"
             }
           ]
         },
@@ -2174,11 +2204,11 @@
           "paragraphs": [
             {
               "en": "The retained panel contains 566,283 security/formation records on 138 dates. Comparing both archived signals and both scopes on common dates leaves 134 formations from June 2015 to July 2026. The smallest 20% is a relative archive cohort, not an absolute microcap definition. No future-return filter is used.",
-              "zh": "保留面板有566,283条股票—形成日记录、138个日期。两种归档信号、两个股票池取共同日期后，保留2015年6月至2026年7月134期。最小20%是相对归档分组，不是绝对微盘定义；没有依据未来收益筛选。"
+              "zh": "保留面板含566,283条股票与形成日的组合记录，覆盖138个日期。两种信号、两个股票池取共同日期后，剩下2015年6月至2026年7月的134期。最小20%按归档股票池内市值排名划分，筛选未使用未来收益。"
             },
             {
-              "en": "At equal-weight Top 50 in the full archived universe, raw low turnover has mean low-volatility exposure +0.908 and size exposure +0.699. The controlled residual has −1.337 and +0.025. Within the smallest fifth, the corresponding low-volatility exposures are +0.697 and −0.922; broad-universe size exposures remain −1.176 and −1.183.",
-              "zh": "全归档股票池等权Top 50中，原始低换手的平均低波动暴露为+0.908、市值暴露为+0.699；控制后残差分别为−1.337、+0.025。在最小20%内，低波动暴露分别为+0.697、−0.922，而相对全池的市值暴露仍为−1.176、−1.183。"
+              "en": "In the full archived universe, equal-weight Top 50 has mean low-volatility exposure +0.908 and size exposure +0.699 for raw low turnover; the controlled residual has −1.337 and +0.025. Within the smallest fifth, low-volatility exposures relative to that cohort mean are +0.697 and −0.922. Size exposures relative to the full archive remain −1.176 and −1.183.",
+              "zh": "全归档股票池等权Top 50中，原始低换手的平均低波动暴露为+0.908，市值暴露为+0.699。控制后残差分别为−1.337和+0.025。最小20%内，相对该组均值的低波动暴露分别为+0.697和−0.922，相对全池的市值暴露为−1.176和−1.183。"
             },
             {
               "en": "Units are each full archived cross-section’s descriptor standard deviations, averaged equally across common dates. Low-volatility and size coverage is complete for these rows. Increasing K to 150 within the smallest fifth changes low-volatility exposures to +0.590 and −0.455, while size remains about −1.18. Breadth does not eliminate shared size risk.",
@@ -2186,7 +2216,7 @@
             },
             {
               "en": "Linear residualization over a broad cross-section is not a constraint on selected extreme scores. Nonlinear dependence, changing variance and missingness may matter. The archive’s full-universe Top-50 industry-unknown weight is 14.2% for raw scores and 15.6% for residuals, limiting industry interpretation. Missing descriptors remain unknown; they are not filled with zero.",
-              "zh": "全截面线性残差化不是对极端高分持仓的约束。非线性、方差变化和缺失选择都可能有关。全池原始与残差Top 50的行业未知权重分别为14.2%和15.6%，限制行业解释。缺失描述符保持未知，不填成零。"
+              "zh": "全截面线性残差化后，入选的极端高分股票仍可能带有风格暴露。非线性、方差变化和缺失样本都可能影响结果。全池原始与残差Top 50的行业未知权重分别为14.2%和15.6%，行业解释因此受限。缺失特征继续保留为未知。"
             }
           ],
           "instrument": "style-exposures"
@@ -2195,7 +2225,7 @@
           "id": "turnover-and-factor-tests",
           "title": {
             "en": "Low turnover is a candidate, not an isolated mechanism",
-            "zh": "低换手是候选信号，尚非独立机制"
+            "zh": "继续检验低换手的增量信息"
           },
           "paragraphs": [
             {
@@ -2204,11 +2234,11 @@
             },
             {
               "en": "The separately reviewed 86-period positive-PE/common-control sample has raw low-minus-high gross return 1.3821 percentage points per month and full-control/regrouped return 1.2001 points. It is not the 136-period size-group sample, the new 134-date exposure comparison, or a net long-only account. Stage differences change membership and cannot be added as factor contributions.",
-              "zh": "另行复核的86期正PE、控制变量共同样本中，原始低减高月均毛收益差为1.3821个百分点，完整控制并重新分组后为1.2001。它不是136期规模组内样本、新增134期暴露对照，也不是多头净账户。阶段间成员变化，不能相加为因子贡献。"
+              "zh": "另一项复核使用86期正PE且控制变量齐备的共同样本。原始低减高月均毛收益差为1.3821个百分点，完整控制并重新分组后为1.2001。该样本与136期规模组内对照、134期暴露对照分别保留。各阶段成员有变化，分组收益差还不能相加为因子贡献，多头净账户也待核算。"
             },
             {
               "en": "Compare the same benchmark, highest-turnover exclusion and low-turnover tilt under one ledger. Keep volatility, short reversal/medium momentum and size as initial controls. Admit profitability, value and leverage only with historical announcement vintages and matched coverage; existing quality data are restricted mainly to post-2020 top-800 stocks.",
-              "zh": "使用同一账本比较基准、剔除最高换手组与偏向低换手组。初始控制包括波动、短期反转／中期动量和市值。盈利、估值、杠杆须具备历史公告版本及可比覆盖后再加入；现有质量数据主要限于2020年后前800只股票。"
+              "zh": "使用同一账本比较基准、剔除最高换手组与偏向低换手组。初始控制包括波动、短期反转／中期动量和市值。盈利、估值、杠杆须具备历史公告版本及可比覆盖后再加入。现有质量数据主要限于2020年后前800只股票。"
             }
           ]
         },
@@ -2221,11 +2251,11 @@
           "paragraphs": [
             {
               "en": "The existing 2025-Q1 account study retains unfilled orders, but quote-based impact and participation settings remain modeled scenarios. A two-date, 106-common-security fitness review is not broker calibration or an identified market-impact law. Cost attribution needs aligned decisions, arrival quotes, fills, fees and remaining inventory.",
-              "zh": "现有2025年一季度账户研究保留了未成交订单，但报价冲击和参与率仍属模拟情景。两日期、106只共同股票的适用性检查不是券商执行校准，也不是已识别的市场冲击规律。成本归因需要对齐决策、到达报价、成交、费用及剩余库存。"
+              "zh": "2025年一季度账户研究已保留未成交订单，报价冲击和参与率采用模拟设定。另有两日期、106只共同股票的适用性检查，执行校准仍缺券商订单与实际成交。估计成本时，要对齐决策时刻和到达报价，并核对费用与剩余持仓。"
             },
             {
               "en": "In the reviewed 2024 $100m–$1bn bucket, low-activity months retain 57.6% of the normal-month ADV measure. Stress is defined by low ADV within the year, not by market crashes. Smaller buckets lack adequate qualifying months. This ratio is neither a fill probability nor a calibrated capacity reduction.",
-              "zh": "已复核的2024年1亿至10亿美元桶，低活跃月份ADV统计量约为正常月份的57.6%。压力按年内低ADV定义，不是股灾事件；更小市值桶的合格月份不足。这个比值不是成交概率，也不是校准后的容量降幅。"
+              "zh": "2024年1亿至10亿美元市值组中，低活跃月份的ADV统计量约为正常月份的57.6%。这里按年内较低ADV划分压力，更小市值组的合格月份不足。该比值描述成交活跃度变化，成交概率和容量降幅都需另行估计。"
             },
             {
               "en": "Freeze holdings before predefined drawdown events and keep suspensions, missing observations and unsold stocks. Vary capital, participation and liquidation horizon with common accounting. Daily prices cannot stand in for executable bids, and unfilled inventory must not silently disappear.",
@@ -2276,7 +2306,7 @@
         },
         {
           "en": "Run matched long-only turnover, K/weight and capital/exit comparisons once common inputs satisfy the timing and missingness contracts. Freeze specifications before genuinely new dates.",
-          "zh": "共同输入满足时点及缺失契约后，运行配对的多头换手、K／权重与资金／退出比较；在真正新日期前冻结设定。"
+          "zh": "输入通过时点与缺失检查后，再用共同账户比较多头换手、持股数量和退出成本。检验新日期前先固定设定。"
         }
       ]
     }
@@ -3237,7 +3267,7 @@
       },
       "statement": {
         "en": "Same-input support interventions are controlled diagnostics, not attribution of an unrecovered historical run.",
-        "zh": "我们在相同输入下调整观测门槛，进行了受控诊断。原历史运行仍未找回，其结果的成因仍待确认。"
+        "zh": "我们在相同输入下调整观测门槛，比较结果怎样变化。原历史运行仍未找回，原结果为何不同还待确认。"
       },
       "stage": "diagnostic",
       "investigationIds": [
@@ -3959,7 +3989,7 @@
       "kind": "review",
       "scope": {
         "en": "134 common monthly formations, June 2015–July 2026; archived-panel exposure arithmetic independently checked. No new returns, PIT certification, risk forecast or execution calibration. Input SHA-256 8dc7c10c3483163703dd1c0bf5cf03b82249d2ce471f676095ca7f2101efa3e5; breadth-summary SHA-256 bf172ed6743606234af7f9e568756bed7bee8058ba2acc2fc76d6b18a3f23b43.",
-        "zh": "2015年6月至2026年7月134个共同形成日；独立复核归档面板暴露计算。没有新增收益、点时资格认证、风险预测或执行校准。输入与汇总哈希见所链接的研究记录。"
+        "zh": "2015年6月至2026年7月134个共同形成日。独立复核归档面板暴露计算。没有新增收益、点时资格认证、风险预测或执行校准。输入与汇总哈希见所链接的研究记录。"
       }
     },
     {
@@ -3973,7 +4003,7 @@
       "kind": "paper",
       "scope": {
         "en": "Public product factsheet, consulted for model scope; no commercial descriptors, data or implementation copied.",
-        "zh": "公开产品说明，用于核对风险模型范围；未复制商业描述符、数据或实现。"
+        "zh": "公开产品说明，用于核对风险模型范围。未复制商业描述符、数据或实现。"
       }
     },
     {
@@ -3987,7 +4017,7 @@
       "kind": "paper",
       "scope": {
         "en": "Publisher abstract and sample/method snippets; Pacific-Basin Finance Journal 67 (2021), 101551. No full-text review or replication.",
-        "zh": "出版方摘要及样本／方法片段；Pacific-Basin Finance Journal 67（2021），101551。未完成全文审阅或复现。"
+        "zh": "出版方摘要及样本／方法片段。Pacific-Basin Finance Journal 67（2021），101551。未完成全文审阅或复现。"
       }
     },
     {
@@ -4002,7 +4032,7 @@
       "kind": "review",
       "scope": {
         "en": "Thirty tasks, deliverable states, evidence gates and a dependency graph; the public file is an exact source copy. Status does not certify investment validity.",
-        "zh": "30项任务、交付状态、证据门槛及依赖图；公开文件为来源的逐字节副本。状态不认证投资有效性。"
+        "zh": "30项任务、交付状态、证据门槛及依赖图。公开文件为来源的逐字节副本。状态不认证投资有效性。"
       }
     },
     {
@@ -4017,7 +4047,7 @@
       "kind": "review",
       "scope": {
         "en": "137 supported dates, March 2015–July 2026; 822 normalized target groups and 816 target transitions independently reconciled. No PIT certification, prices, returns, orders, fills or risk forecasts.",
-        "zh": "2015年3月至2026年7月137个支持日期；独立核对822组目标及816次目标变化。没有认证时点资格，也未计算价格、收益、订单、成交或风险预测。"
+        "zh": "2015年3月至2026年7月137个支持日期。独立核对822组目标及816次目标变化。没有认证时点资格，也未计算价格、收益、订单、成交或风险预测。"
       }
     },
     {
@@ -4032,7 +4062,7 @@
       "kind": "review",
       "scope": {
         "en": "137 formations, 816 interval groups. Aggregate status, endpoints and financial vintage coverage; no historical certification or executable returns.",
-        "zh": "137个形成日、816个区间组；仅汇总资格、端点与财务版本覆盖，不认证历史资格或可成交收益。"
+        "zh": "137个形成日、816个区间组。仅汇总资格、端点与财务版本覆盖，不认证历史资格或可成交收益。"
       }
     },
     {
@@ -4047,7 +4077,7 @@
       "kind": "review",
       "scope": {
         "en": "134 common formations; 84 specifications. Targets and known-position funding proxies only; no returns, fills or capacity certification.",
-        "zh": "134个共同形成日、84种规格；仅目标及已知持仓资金预算代理，不计算收益、成交或认证容量。"
+        "zh": "134个共同形成日、84种规格。仅目标及已知持仓资金预算代理，不计算收益、成交或认证容量。"
       }
     },
     {
@@ -4062,7 +4092,7 @@
       "kind": "review",
       "scope": {
         "en": "137 formations, three arms, two fee assumptions: 822 independent entry-day paper accounts. No continuous strategy, executable fills or calibrated costs.",
-        "zh": "137个形成日、三组目标、两档费用假设，共822个独立入场日纸面账户；没有连续策略、可成交撮合或校准成本。"
+        "zh": "137个形成日、三组目标、两档费用假设，共822个独立入场日纸面账户。没有连续策略、可成交撮合或校准成本。"
       }
     },
     {
@@ -4077,7 +4107,7 @@
       "kind": "review",
       "scope": {
         "en": "56 aggregate rows, 134 shared formation dates; exposure diagnostics only. Signal-specific finite-score support; no later eligibility mask, returns or risk forecast.",
-        "zh": "56行汇总、134个共同形成日，仅作暴露诊断。各信号使用自身有效评分样本；不含后续资格掩码、收益或风险预测。"
+        "zh": "56行汇总、134个共同形成日，仅作暴露诊断。各信号使用自身有效评分样本。不含后续资格掩码、收益或风险预测。"
       }
     }
   ],
@@ -4608,7 +4638,7 @@
       "status": "not_comparable",
       "reason": {
         "en": "Different signal window, sample and portfolio/account conventions; the new diagnostic estimates exposures, not this paper’s return effect.",
-        "zh": "信号窗口、样本与账户口径不同；新诊断测量暴露，并未复现论文收益效应。"
+        "zh": "信号窗口、样本与账户口径不同。新诊断测量暴露，并未复现论文收益效应。"
       }
     }
   ]

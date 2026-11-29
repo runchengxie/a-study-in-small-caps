@@ -37,7 +37,7 @@
   },
   "intro": {
     "en": "What does buying small really mean? Investigations into historical returns, long recoveries and the distance between a paper portfolio and a trade.",
-    "zh": "买入“小”究竟意味着什么？从历史收益、漫长回本，到纸面组合与真实成交之间的距离，逐个问题调查。"
+    "zh": "买入小微盘股票会经历什么？本网站查看历史收益和回本时间，再核对纸面组合能否按假设成交。"
   },
   "begin": {
     "en": "Start an investigation",
@@ -217,11 +217,11 @@
   },
   "navNote": {
     "en": "Displayed dates are period-end observations, not average NAV or interval returns.",
-    "zh": "图中使用各期末的实际观测，不是平均净值或区间收益。"
+    "zh": "图中按各期末实际观测绘制净值，区间均值和收益率另行计算。"
   },
   "liquidityTitle": {
     "en": "How small is small across markets?",
-    "zh": "不同市场的“小”有多小？"
+    "zh": "不同市场的小公司有多小？"
   },
   "period": {
     "en": "Comparison period",
@@ -281,7 +281,7 @@
   },
   "method1": {
     "en": "A historical rule, factor association, accounting replay and executable portfolio answer different questions. We preserve their separate identities.",
-    "zh": "历史规则、因子关联、账户重放与可执行组合回答不同问题，分别保留身份。"
+    "zh": "历史规则、因子关联、账户重放与可执行组合各自回答不同问题，来源版本也分别记录。"
   },
   "method2Title": {
     "en": "Keep the clock visible",
@@ -289,7 +289,7 @@
   },
   "method2": {
     "en": "Signal formation, execution, valuation, data cutoff and review date are distinct. Historical snapshots do not by themselves establish point-in-time availability.",
-    "zh": "信号形成、执行、估值、数据截止与复核日期分别记录。历史快照本身不能证明当时可得。"
+    "zh": "信号形成和执行使用各自时点，估值日、数据截止日与复核日另行记录。历史快照还需核对当时何时可得。"
   },
   "method3Title": {
     "en": "Preserve failures and corrections",
@@ -297,7 +297,7 @@
   },
   "method3": {
     "en": "Old fixed editions and MC-Cxx claims keep their source identity. A newer interpretation does not silently rewrite an old experiment.",
-    "zh": "旧固定版本和 MC-Cxx 结论保留来源身份。新的解释不会静默改写旧实验。"
+    "zh": "旧固定版本和MC-Cxx结论保留原始记录。新增解释另行注明，方便读者比较判断如何变化。"
   },
   "method4Title": {
     "en": "Publish reviewed aggregates",
@@ -569,7 +569,7 @@
   },
   "atlasIntro": {
     "en": "Explore the retained research behind the two earlier sites. Migrated charts use aggregate observations; the source register also preserves diagnostics that cannot establish an executable result.",
-    "zh": "查阅两个旧站积累的研究。迁移的图表使用汇总观测；来源登记同时保留尚不能确立可交易结果的诊断。"
+    "zh": "这里汇集两个旧站的研究，图表使用保留的汇总观测。来源记录列出各项诊断的范围，以及实际交易仍待核对的问题。"
   },
   "atlasSearch": {
     "en": "Search source records",
@@ -833,7 +833,7 @@
   },
   "atlasChartLimit": {
     "en": "Chart shows the first 24 matching rows in source order; the table contains every matching row. Narrow the filters to inspect another slice.",
-    "zh": "图表按来源顺序显示前24行；下表保留全部符合条件的行。请收窄筛选查看其他切片。"
+    "zh": "图表按来源顺序显示前24行，下表保留全部筛选结果。收窄筛选后，可以查看其他数据。"
   },
   "atlasSearchPlaceholder": {
     "en": "size / turnover / liquidity / execution",
@@ -909,7 +909,7 @@
   },
   "atlasField_positive_residual_prevalence": {
     "en": "Positive RJV share (not event frequency)",
-    "zh": "RJV 正值比例（不是事件频率）"
+    "zh": "RJV为正的观测比例"
   },
   "atlasField_eligible_stock_days": {
     "en": "Eligible stock-days",
@@ -1101,7 +1101,7 @@
   },
   "roadmapProgress": {
     "en": "New progress: three matched target arms",
-    "zh": "本轮推进：三组共同支持的目标组合"
+    "zh": "三组目标名单的核查进度"
   },
   "roadmapProgressIntro": {
     "en": "The archived panel has 138 formation dates; 137 support all three target arms. The first date has no usable raw scores and stays explicitly unsupported. On supported dates, mean score coverage in the smallest fifth is 96.28%.",
@@ -1109,7 +1109,7 @@
   },
   "roadmapProgressNote": {
     "en": "Target-weight change is half the absolute difference between consecutive source-date targets, averaged over 136 transitions per arm. It excludes price drift, orders and fills, and is not realized turnover or cost. These three arms have different breadth by design.",
-    "zh": "目标权重变化是相邻来源日期权重差绝对值之和的一半，每组均值使用136次变化。不含价格漂移、订单或成交，不是实际换手或成本。三组持仓广度按设计不同。"
+    "zh": "目标权重变化取相邻来源日期权重差绝对值之和的一半，每组均值覆盖136次变化。该指标只描述目标名单，实际换手和成本还需计入价格漂移与交易。三组持股数量按设计不同。"
   },
   "roadmapProgressFinding": {
     "en": "Selecting stocks with low stock-level turnover did not produce the most stable target list here. The shared ledger and net-return comparison remain waiting for their input gates.",
@@ -1197,11 +1197,11 @@
   },
   "readinessTitle": {
     "en": "Input admission: what changed",
-    "zh": "输入准入：本轮推进"
+    "zh": "研究输入核查进度"
   },
   "readinessIntro": {
     "en": "All 822 frozen target groups were audited. Formation means use 137 dates per arm; exit-gap means use 136 intervals. The final six groups are censored. The table shows the original smallest-market-cap 20% cohort.",
-    "zh": "已审计全部822组冻结目标。形成日均值按每组137日计算，退出缺口均值按136个区间计算；最后六组右删失。 下表仅展示原最小市值20%分组。"
+    "zh": "已检查822组冻结目标。形成日均值按每组137日计算，退出缺口按136个区间计算。最后六组截至样本末仍缺后续结果，按右删失保留。下表仅展示原最小市值20%分组。"
   },
   "readinessST": {
     "en": "Original observed ST weight",
@@ -1217,23 +1217,23 @@
   },
   "readinessFinding": {
     "en": "In the smallest-20% low-turnover arm, observed formation filtering reduces average names from 160.3 to 145.7. All filtered arms have zero observed ST weight by construction; future price gaps remain in the targets. This does not isolate a causal return effect.",
-    "zh": "最小市值20%低换手组按形成日观测资格过滤后，平均持股数从160.3降至145.7。各过滤组的观测ST权重按构造为零，未来价格缺口仍保留；这不能识别单一因素的收益因果效应。"
+    "zh": "最小市值20%的低换手组按形成日观测资格筛选后，平均持股数从160.3降至145.7。筛选后的观测ST权重均为零，未来缺价仍保留。这项比较同时改变了样本，单个因素对收益的因果影响还需另行检验。"
   },
   "readinessFinance": {
     "en": "Disclosure-only matching within 550 calendar days covers 98.59% of low-turnover small-stock weight with finite ROE. But the retained local versions were observed on 14 August 2026, after the final formation: observed-vintage historical coverage is zero. This does not mean financial reports did not exist then.",
-    "zh": "仅按披露日匹配近550个自然日内有限ROE，小盘低换手目标平均覆盖98.59%；但保留版本于2026年8月14日才被本地观测，晚于最后形成日，因此按本地版本已观测口径，历史覆盖为零。这不代表当时没有财报。"
+    "zh": "按披露日匹配此前550个自然日内的有限ROE，小盘低换手目标平均覆盖98.59%。现存财务版本的本地记录时间是2026年8月14日，晚于最后形成日。若严格要求本地当时已保存该版本，历史覆盖为零。当时是否已有公开财报，仍需查原始披露。"
   },
   "readinessBoundary": {
     "en": "Complete required raw/adjusted endpoints: 69 original and 115 filtered groups out of 816 intervals. Endpoint completeness does not establish intraperiod valuation, corporate-action entitlements or execution. Reconstructed status is not revision-safe; no historical membership or raw-share ledger is certified.",
-    "zh": "816个区间组中，原目标69组、过滤后115组具备全部所需原始及复权端点。端点完整不证明区间估值、公司行动权益或成交完整；状态重构不具版本安全性，本轮不认证历史成员或原始股数账本。"
+    "zh": "816个区间组中，原目标69组、筛选后115组具备全部所需原始及复权端点。区间估值、公司行动权益和成交还需单独核对。现有状态重建也缺少历史版本依据，历史成员和原始股数账本仍待验证。"
   },
   "targetLiquidityTitle": {
     "en": "Breadth and holding buffers: matched targets",
-    "zh": "持股广度与持有缓冲：配对目标"
+    "zh": "比较持股数量与持有缓冲"
   },
   "targetLiquidityIntro": {
     "en": "134 common monthly formations, June 2015–July 2026;133 transitions per specification. Both signals use the same observed eligible support in the original smallest-market-cap 20% cohort. All 84 combinations of K, rank weighting and holding buffers are retained.",
-    "zh": "2015年6月至2026年7月134个共同形成日，每种规格133次目标变化。两种信号使用原最小市值20%组内相同的观测合格支持集，保留全部84种K、排名权重和缓冲规格。"
+    "zh": "比较覆盖2015年6月至2026年7月134个共同形成日，每种配置有133次目标变化。两种信号均使用原最小市值20%组内相同的观测合格样本，保留84种持股数量、排名权重和缓冲配置。"
   },
   "targetLiquiditySignal": {
     "en": "Signal · equal-weight K",
@@ -1257,11 +1257,11 @@
   },
   "targetLiquidityFinding": {
     "en": "Holding buffers reduce target changes. Residual targets change much more than raw targets; a more controlled signal is not automatically easier to implement. These are target changes, excluding drift, cash, fees, orders and returns. K=400 sometimes falls short and averages 397.7 names.",
-    "zh": "持有缓冲降低目标变化，残差目标的变化明显更大；控制更多因素不等于更容易实施。这些变化不含价格漂移、现金、费用、订单或收益。K400有时选不满，平均397.7只。"
+    "zh": "持有缓冲减少了目标变化。残差信号的目标名单变化明显更大，后续需要检查实际调仓成本。这里尚未计入价格漂移、现金或交易，也未计算收益。K400有时选不满，平均397.7只。"
   },
   "targetLiquidityVolume": {
     "en": "ADV uses exactly 20 official sessions before formation; unknown observations stay in targets. Top 50 equal-weight/no-buffer known-ADV weight coverage averages 98.81% raw and 95.99% residual. At 10m CNY / 1% participation, mean datewise maximum known position-budget ratios are 18.65 and 1.83. These full-position funding proxies are not execution costs, fill times or capacity; unknown ADV may hide larger requirements.",
-    "zh": "ADV严格取形成日前20个官方交易日，未知观测仍保留在目标中。Top50等权无缓冲的已知ADV权重平均覆盖原始98.81%、残差95.99%；1000万元／1%参与率下，逐日已知最大头寸预算比率均值为18.65和1.83。这些完整头寸资金代理不是执行成本、成交天数或容量，未知ADV可能掩盖更高需求。"
+    "zh": "ADV使用形成日前20个官方交易日的平均成交额，缺失ADV的股票仍保留在目标中。Top 50等权且无缓冲时，已知ADV的平均权重覆盖率，原始信号为98.81%，残差信号为95.99%。按1000万元资金和1%参与率计算，逐日已知最大头寸预算比率的均值分别为18.65和1.83。它衡量完整目标头寸相对成交额预算的需求，实际成本、成交天数和容量仍待估计。未知ADV可能对应更高需求。"
   },
   "targetLiquidityDownload": {
     "en": "Download all 84 reviewed specifications",
@@ -1273,7 +1273,7 @@
   },
   "entryAccountsIntro": {
     "en": "The existing Engine owns 822 independent one-session paper accounts: 137 formations × three arms × two fee assumptions. Each starts with 10m CNY cash and ends with same-day closing marks; this is not a continuous backtest.",
-    "zh": "既有引擎负责822个独立单日纸面账户：137个形成日×三组目标×两档费用假设。每组从1000万元现金重新开始，并在同日收盘估值，不是连续回测。"
+    "zh": "既有引擎计算了822个独立入场日纸面账户，覆盖137个形成日、三组目标和两档费用假设。每个账户从1000万元现金重新开始，在当日收盘估值，尚未连续持仓。"
   },
   "entryAccountsTargets": {
     "en": "Mean target names",
@@ -1289,10 +1289,14 @@
   },
   "entryAccountsFinding": {
     "en": "All 822 closing projections reconcile: per-symbol quantities match supplied fills, fee differences are below 0.000000001 CNY and cash/NAV differences below 0.00000034 CNY. Failed target slots remain cash. This does not certify monthly endpoint coverage or all target prices.",
-    "zh": "822组收盘投影均完成对账：逐只股数与供给成交一致，费用差异小于0.000000001元，现金／净值差异小于0.00000034元。失败槽位保留现金；这不认证月度端点覆盖或全部目标价格。"
+    "zh": "822组收盘账户均完成对账。逐股股数与假设成交记录一致，费用差异小于0.000000001元，现金与净值差异小于0.00000034元。未能建立的仓位保留现金，月度端点和全部目标价格仍需另行核查。"
   },
   "entryAccountsBoundary": {
     "en": "Fractional raw-open fills and 0/10bps fees are supplied assumptions. Full-day amount is ex-post; no timestamp proves 09:30 execution. No board-lot rules, spread, impact, inherited entitlements, exits or multi-day carry are admitted. The source-bound Engine integration is not installed-release or broker certification.",
-    "zh": "零股开盘供给成交和0／10基点费用均为假设。全日成交额属于事后数据，没有时间戳证明09:30可成交；尚未纳入板块手数、价差、冲击、继承权益、退出或多日滚动。来源绑定的引擎接入不认证安装发布版本或券商执行。"
+    "zh": "试点允许零股按开盘价假设成交，费用分别设为0或10基点。全日成交额在收盘后才能得知，缺少能证明09时30分可成交的时间戳。板块交易单位、价差和冲击尚未纳入，继承权益、退出及多日连续持仓也待接入。固定引擎来源只限定本次计算版本，安装发布版本和券商执行仍需验证。"
+  },
+  "dateRangeTo": {
+    "en": "to",
+    "zh": "至"
   }
 }

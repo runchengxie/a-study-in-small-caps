@@ -5,7 +5,7 @@
   },
   "intro": {
     "en": "Compare raw low turnover with its controlled residual. Every selection uses the same fixed axis; positive exposure means more of a characteristic, not higher profit.",
-    "zh": "并排比较原始低换手与控制后的残差。所有选择使用固定坐标范围；正暴露表示特征更多，不表示收益更高。"
+    "zh": "并排比较原始低换手与控制后的残差。切换时坐标范围保持不变。正暴露表示持仓更偏向该特征，预期收益仍需另外检验。"
   },
   "scope": {
     "en": "Archive cohort",
@@ -101,7 +101,7 @@
   },
   "momentum_126_21d_score": {
     "en": "Momentum (126–21d)",
-    "zh": "动量（126—21日）"
+    "zh": "动量（126日至21日前）"
   },
   "reversal_21d_score": {
     "en": "Reversal (21d)",
@@ -109,6 +109,10 @@
   },
   "boundary": {
     "en": "134 shared formation dates, June 2015–July 2026, do not imply identical security support: each signal drops its own missing scores. These original archive cohorts have no later observed-eligibility mask. Both benchmarks use full-cross-section population SD units; local means subtract the cohort mean without rescaling. Exposure means use only complete-descriptor dates; missing values remain unknown. This is neither return attribution, a risk forecast, point-in-time certification nor a commercial Barra replica.",
-    "zh": "2015年6月至2026年7月共134个共同形成日，不代表证券样本完全一致：各信号分别剔除自身缺失评分。这是原始归档分组，未套用后续观察资格掩码。两种参照均使用全截面总体标准差；本地参照只减去分组均值，不重新缩放。暴露均值只使用描述符完整的日期；缺失仍记为未知。这不是收益归因、风险预测、时点合规认证或商业Barra复刻。"
+    "zh": "数据覆盖2015年6月至2026年7月的134个共同形成日。各信号分别剔除缺失评分，入选证券可能不同。这些原始归档分组未套用后续观测资格筛选。两种参照均使用全截面总体标准差，组内参照只减去分组均值。暴露均值只使用入选股票描述符完整的日期，缺失继续保留为未知。该汇总仅检验持仓暴露，收益归因和风险预测尚待开展，历史时点可得性与商业Barra等价性也待验证。"
+  },
+  "tableOrder": {
+    "en": "Coverage and valid-date pairs list raw low turnover first, then the controlled residual.",
+    "zh": "覆盖率和有效日期两列，先列原始低换手，再列控制后残差。"
   }
 }

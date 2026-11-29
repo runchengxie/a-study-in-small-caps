@@ -7,7 +7,7 @@ test('roadmap filters preserve task evidence, dependencies and target-only progr
  await page.locator('#task-reset').click();await page.locator('#task-search').fill('共同份额');await expect(page.locator('[data-task]:visible')).toHaveCount(1);
  await page.goto('roadmap/#SC-009');await expect(page.locator('#SC-009')).toHaveAttribute('open','');await expect(page.locator('#SC-009')).toContainText('certified matched full-history account');
  await page.locator('#SC-009 a[href="#SC-008"]').click();await expect(page.locator('#SC-008')).toHaveAttribute('open','');
- await page.locator('#locale-toggle').click();await expect(page.locator('h1 .lang-zh')).toHaveText('研究清单与证据地图');await expect(page.locator('#target-support')).toContainText('不是实际换手或成本');
+ await page.locator('#locale-toggle').click();await expect(page.locator('h1 .lang-zh')).toHaveText('研究清单与证据地图');await expect(page.locator('#target-support')).toContainText('实际换手和成本还需计入价格漂移与交易');
  await expect(page.locator('#entry-accounts')).toContainText('0.5404%');
  await expect(page.locator('#target-liquidity')).toContainText('24.51%');
  await expect(page.locator('#input-readiness')).toContainText('16.58%');

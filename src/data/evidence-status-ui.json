@@ -48,7 +48,7 @@
       },
       "scope": {
         "en": "Published 400-stock rule reconstruction; not an official index.",
-        "zh": "已发布的400只规则重建，不是官方指数。"
+        "zh": "已发布的400只股票规则重建，官方指数另有口径。"
       },
       "open": {
         "en": "A holdings and cash ledger tied to this exact NAV.",
@@ -63,7 +63,7 @@
       },
       "finding": {
         "en": "A separately pinned reconstruction retains security-level marks, linked contributions and a fixed-cohort cash exit scenario.",
-        "zh": "独立固定的重建已保留逐证券估值、连接式贡献和固定持仓现金退出情景。"
+        "zh": "另一份固定版本的重建保留了逐股估值、逐期连接的收益贡献和固定持仓现金退出情景。"
       },
       "stage": {
         "en": "Private audit; execution unverified",
