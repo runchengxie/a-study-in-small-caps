@@ -3994,7 +3994,7 @@
         "en": "Small-cap research task registry",
         "zh": "小微盘研究任务登记"
       },
-      "url": "https://github.com/runchengxie/quant-market-research/blob/82010f1b0d6624faaba22cc2e67c00c2f63024ce/studies/smallcap_investability/task-registry.json",
+      "url": "https://github.com/runchengxie/quant-market-research/blob/4bf9fc83380d2f582584632c9d364ef4f8d895fc/studies/smallcap_investability/task-registry.json",
       "reviewedOn": "2026-11-29",
       "sha256": "7bfceaff9d2fbb626f4d13f7cdaa0723900a919c23d84c3442d2661adb8fa13e",
       "kind": "review",
@@ -4039,7 +4039,7 @@
         "en": "Matched target breadth and lagged liquidity",
         "zh": "配对目标广度与滞后流动性"
       },
-      "url": "https://github.com/runchengxie/quant-market-research/blob/82010f1b0d6624faaba22cc2e67c00c2f63024ce/studies/smallcap_investability/target-liquidity-reviewed.json",
+      "url": "https://github.com/runchengxie/quant-market-research/blob/4bf9fc83380d2f582584632c9d364ef4f8d895fc/studies/smallcap_investability/target-liquidity-reviewed.json",
       "reviewedOn": "2026-11-29",
       "sha256": "25f8423a2f3ced11b97f3e2b80d12a85ca936c341d40c61a8f5fa8d9981bae9c",
       "kind": "review",
