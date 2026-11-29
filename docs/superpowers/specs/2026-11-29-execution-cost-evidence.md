@@ -1,0 +1,11 @@
+# Historical execution-cost evidence
+
+User wants homepage costs grounded in existing event research. The authorized continuation keeps the existing hypothetical calculator and adds a separate historical evidence panel. Use the existing Astro/SVG/i18n/growth stack. No browser backtest or provider changes.
+
+Import only reviewed public aggregates from QMR revision 4daf84e8a3f830e527a9119d5d8d823e9fe770a1. Expansion JSON SHA e68777bd001874ed56271a1b2eb3d146a25425eeba742ad2cd2c1452a459604d supplies 8 side/notional rows, 306483 valid security-minute books over ten selected dates (2021/2025/2026). Replay JSON SHA 613314598d5c00fa1144db9cfaf6009c5a6a0f357bb00e4ab8f428041b1b5212 supplies six side/mode aggregate rows for twelve selected Shenzhen securities on 2021-01-04, 10000 shares, 300 seconds. Public permission confirmed in both upstream aggregates.
+
+Homepage gets one standalone section after its cost story and before Explore. Default buy/P50 view compares CNY10k/100k/1m/10m conditional static book cost and full-depth coverage; side and P50/P90/P95 controls update chart/table with a fixed global axis. The same component is embedded in the execution investigation. Its expandable event table uses the selected side and reports each mode's execution CNY P50, opportunity CNY P50, total bp P50, observed counts, full completions and conditional completion duration. Values come directly from source; never sum component medians. No algorithm ranking or causal impact claim.
+
+Explicitly explain static cost includes spread/depth and excludes fees/latency/queues/own impact. Do not add another spread fee. Event scenario fees are zero and excluded; negative costs include market moves. Selected mixed-cap sample is not the homepage NAV holdings or a population small-cap estimate. No revised net NAV, interpolation of missing depth or annualization of these samples. Link existing minute-account/real-order protocols as further evidence, with distinct sample boundaries. Unknown values stay unknown; counts accompany conditional metrics.
+
+SSR default chart/table and disabled-until-enhanced native controls. Exact tables remain static. Shared finite growth, locale formatting, reduced motion, keyboard and mobile horizontal containment apply. Source-bound whitelist importer and provenance tests. Keep frozen existing assets and evidence stages unchanged.

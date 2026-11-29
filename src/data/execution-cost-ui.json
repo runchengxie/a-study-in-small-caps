@@ -1,0 +1,146 @@
+{
+  "title": {
+    "en": "What do selected historical books show about cost?",
+    "zh": "历史盘口显示了多少成本？"
+  },
+  "intro": {
+    "en": "Compare reviewed China A-share static costs with the proportion of books able to cover each request. These selected books span different capitalizations and do not estimate the cost of the homepage NAV holdings.",
+    "zh": "这里并排查看中国A股历史静态盘口成本，以及挂单足够的盘口比例。样本包含不同市值股票，与首页净值持仓尚未逐项匹配。"
+  },
+  "side": {
+    "en": "Order side",
+    "zh": "交易方向"
+  },
+  "buy": {
+    "en": "Buy",
+    "zh": "买入"
+  },
+  "sell": {
+    "en": "Sell",
+    "zh": "卖出"
+  },
+  "quantile": {
+    "en": "Conditional cost quantile",
+    "zh": "条件成本分位"
+  },
+  "p50": {
+    "en": "P50 · median",
+    "zh": "P50，中位数"
+  },
+  "p90": {
+    "en": "P90",
+    "zh": "P90"
+  },
+  "p95": {
+    "en": "P95",
+    "zh": "P95"
+  },
+  "notional": {
+    "en": "Reference request (CNY)",
+    "zh": "参考订单金额（元）"
+  },
+  "cost": {
+    "en": "Conditional static cost (bp)",
+    "zh": "条件静态成本（基点）"
+  },
+  "coverage": {
+    "en": "Books with full ten-level coverage",
+    "zh": "十档挂单足够的盘口比例"
+  },
+  "count": {
+    "en": "Cost observations / valid books",
+    "zh": "成本观测／有效盘口数"
+  },
+  "eventsTitle": {
+    "en": "Inspect the five-minute snapshot scenarios",
+    "zh": "查看五分钟快照成交情景"
+  },
+  "mode": {
+    "en": "Mode",
+    "zh": "下单方式"
+  },
+  "market": {
+    "en": "Immediate displayed-depth sweep",
+    "zh": "立即按显示挂单成交"
+  },
+  "twap": {
+    "en": "Five fixed-clock slices",
+    "zh": "固定时刻分五批"
+  },
+  "limit_wait": {
+    "en": "Marketable limit crossings",
+    "zh": "限价等待后直接成交"
+  },
+  "full": {
+    "en": "Fully completed / paths",
+    "zh": "全部完成／路径数"
+  },
+  "execution": {
+    "en": "Execution-price cost P50 (CNY)",
+    "zh": "执行价格成本中位数（元）"
+  },
+  "opportunity": {
+    "en": "Unfilled opportunity cost P50 (CNY)",
+    "zh": "未成交机会成本中位数（元）"
+  },
+  "total": {
+    "en": "Total shortfall P50 (bp)",
+    "zh": "总损耗中位数（基点）"
+  },
+  "duration": {
+    "en": "Completed-path duration P50 (seconds)",
+    "zh": "已完成路径耗时中位数（秒）"
+  },
+  "observed": {
+    "en": "n",
+    "zh": "样本数"
+  },
+  "download": {
+    "en": "Download reviewed aggregates",
+    "zh": "下载已核对的汇总"
+  },
+  "minute": {
+    "en": "Read the funded minute-account study",
+    "zh": "阅读分钟级股份现金账户研究"
+  },
+  "calibration": {
+    "en": "Read the actual-order calibration protocol",
+    "zh": "查看真实订单校准方法"
+  },
+  "sample": {
+    "en": "Ten selected trading dates in 2021, 2025 and 2026. The pool contains 306,483 valid security-minute books and 1,317 security-days. Securities recur across minutes. Quantiles describe this sample rather than population confidence intervals.",
+    "zh": "静态样本来自2021、2025和2026年的十个选定交易日，共306,483条有效证券分钟盘口、1,317个证券日。同一股票会在不同分钟重复出现，分位数仅描述这批样本。"
+  },
+  "staticLimit": {
+    "en": "Costs condition on the request being fully covered by the displayed ten levels and compare its VWAP with the contemporaneous midpoint. They already include spread and static depth, so a second spread charge would double count. Fees, latency, queue priority, replenishment and own impact remain unmodeled. Coverage is a book statistic; actual fills require separate evidence. Fractional share sizes are allowed; lot rules and historical eligibility are unverified.",
+    "zh": "成本只统计十档挂单足够的订单，以当时中间价为基准计算成交均价偏离，已经包含价差和静态深度。另加一份价差会重复计费。税费、延迟和排队尚未纳入，补单与自身冲击也未建模。覆盖率统计盘口能显示多少数量，实际成交仍需另外核对。 此处允许零股，交易单位和历史入选资格仍待核实。"
+  },
+  "eventScope": {
+    "en": "The snapshot scenario selects 12 Shenzhen securities on January 4, 2021. Each requests 10,000 shares over 300 seconds; buys have a CNY1m cash budget. Equal shares have different cash values. Displayed liquidity refreshes from subsequent historical snapshots under an independent counterfactual assumption.",
+    "zh": "快照情景选取2021年1月4日的12只深市股票，每条路径请求1万股，观察300秒，买入现金预算为100万元。相同股数对应不同金额。模拟假设后续历史快照按时刷新可用挂单。"
+  },
+  "medians": {
+    "en": "Each displayed median is calculated separately on its stated observations. Component medians do not add to the total median. Duration includes completed paths only. Negative shortfall can include market movement and does not establish algorithm superiority. Fees are zero and excluded; no passive queue, causal own impact or actual-order calibration is available.",
+    "zh": "各项中位数分别统计，旁边列出样本数。总损耗中位数单独计算，各分项中位数不能相加。耗时只统计全部完成的路径。负损耗也包含行情变化，单靠这些数值还不能判断算法优劣。该情景未计税费，被动排队、自身冲击和真实订单校准仍待补齐。"
+  },
+  "costExplanation": {
+    "en": "Explicit fees follow the executed order and its dated tariff. Execution-price cost measures signed price deviation from the arrival midpoint. Unfilled opportunity cost marks the remaining quantity at the fixed horizon. This panel keeps these quantities separate and does not deduct them from the reconstructed NAV or annualize them.",
+    "zh": "显性费用需要按实际成交和当期收费规则核对。执行价格成本衡量成交价相对到达中间价的有方向偏离，未成交机会成本按固定终点给剩余数量估值。这里分别展示这些量，尚未用于扣减重建净值，也未折算成年成本。"
+  },
+  "observation": {
+    "en": "{value} (n={count})",
+    "zh": "{value}（样本数{count}）"
+  },
+  "costAxis": {
+    "en": "Static cost (bp)",
+    "zh": "静态成本（基点）"
+  },
+  "coverageAxis": {
+    "en": "Full depth (%)",
+    "zh": "挂单足够（%）"
+  },
+  "notionalAxis": {
+    "en": "Request (CNY)",
+    "zh": "订单金额（元）"
+  }
+}

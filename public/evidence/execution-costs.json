@@ -1,0 +1,285 @@
+{
+  "schema": "smallcap.execution-cost-evidence.v1",
+  "reviewedOn": "2026-11-29",
+  "upstream": {
+    "expansion": {
+      "url": "https://github.com/runchengxie/quant-market-research/blob/4daf84e8a3f830e527a9119d5d8d823e9fe770a1/web/public/data/execution-costs/expansion.json",
+      "sha256": "e68777bd001874ed56271a1b2eb3d146a25425eeba742ad2cd2c1452a459604d"
+    },
+    "replay": {
+      "url": "https://github.com/runchengxie/quant-market-research/blob/4daf84e8a3f830e527a9119d5d8d823e9fe770a1/web/public/data/execution-costs/replay.json",
+      "sha256": "613314598d5c00fa1144db9cfaf6009c5a6a0f357bb00e4ab8f428041b1b5212"
+    }
+  },
+  "static": {
+    "days": [
+      20210104,
+      20210115,
+      20210129,
+      20250102,
+      20250115,
+      20250127,
+      20260407,
+      20260416,
+      20260424,
+      20260720
+    ],
+    "books": 306483,
+    "securityDays": 1317,
+    "feesIncluded": false,
+    "actualOrderCalibrated": false,
+    "causalImpactIdentified": false,
+    "rows": [
+      {
+        "side": "buy",
+        "notionalCNY": 10000,
+        "coverage": 1.0,
+        "cost": {
+          "count": 306483,
+          "p50": 6.057163020465328,
+          "p90": 15.220700152205335,
+          "p95": 19.493177387914784
+        }
+      },
+      {
+        "side": "buy",
+        "notionalCNY": 100000,
+        "coverage": 0.9968154840562119,
+        "cost": {
+          "count": 305507,
+          "p50": 9.26784059314345,
+          "p90": 26.78786473956852,
+          "p95": 36.90036900369176
+        }
+      },
+      {
+        "side": "buy",
+        "notionalCNY": 1000000,
+        "coverage": 0.6211992182274384,
+        "cost": {
+          "count": 190387,
+          "p50": 21.123236780060672,
+          "p90": 58.49166565399021,
+          "p95": 75.78611676766832
+        }
+      },
+      {
+        "side": "buy",
+        "notionalCNY": 10000000,
+        "coverage": 0.09780640361781893,
+        "cost": {
+          "count": 29976,
+          "p50": 51.42987868763882,
+          "p90": 112.51955518016388,
+          "p95": 140.62766168774334
+        }
+      },
+      {
+        "side": "sell",
+        "notionalCNY": 10000,
+        "coverage": 0.9999771602340097,
+        "cost": {
+          "count": 306476,
+          "p50": 6.0060060060052045,
+          "p90": 15.128593040845129,
+          "p95": 19.136978759201618
+        }
+      },
+      {
+        "side": "sell",
+        "notionalCNY": 100000,
+        "coverage": 0.9989395822933083,
+        "cost": {
+          "count": 306158,
+          "p50": 8.873114463175957,
+          "p90": 23.97688209084258,
+          "p95": 31.92352126673079
+        }
+      },
+      {
+        "side": "sell",
+        "notionalCNY": 1000000,
+        "coverage": 0.676758580410659,
+        "cost": {
+          "count": 207415,
+          "p50": 19.825244375683006,
+          "p90": 51.24810348540221,
+          "p95": 64.6497607738922
+        }
+      },
+      {
+        "side": "sell",
+        "notionalCNY": 10000000,
+        "coverage": 0.10284420343053285,
+        "cost": {
+          "count": 31520,
+          "p50": 43.94094856388753,
+          "p90": 93.25775743564701,
+          "p95": 112.55634445110152
+        }
+      }
+    ]
+  },
+  "events": {
+    "day": "2021-01-04",
+    "securities": 12,
+    "requestedShares": 10000,
+    "horizonSeconds": 300,
+    "buyBudgetCNY": 1000000,
+    "feesIncluded": false,
+    "actualOrderCalibrated": false,
+    "causalImpactIdentified": false,
+    "rows": [
+      {
+        "side": "buy",
+        "mode": "limit_wait",
+        "paths": 12,
+        "full_fill_paths": 7,
+        "median_fill_fraction": 1.0,
+        "costs": {
+          "execution_cost_cny": {
+            "observed_paths": 12,
+            "conditional_p50": -59.0
+          },
+          "opportunity_cost_cny": {
+            "observed_paths": 12,
+            "conditional_p50": 0.0
+          },
+          "total_shortfall_bp": {
+            "observed_paths": 12,
+            "conditional_p50": -9.443128916169824
+          },
+          "completion_duration_ms": {
+            "observed_paths": 7,
+            "conditional_p50": 120000.0
+          }
+        }
+      },
+      {
+        "side": "buy",
+        "mode": "market",
+        "paths": 12,
+        "full_fill_paths": 11,
+        "median_fill_fraction": 1.0,
+        "costs": {
+          "execution_cost_cny": {
+            "observed_paths": 12,
+            "conditional_p50": 201.99999999999454
+          },
+          "opportunity_cost_cny": {
+            "observed_paths": 12,
+            "conditional_p50": 0.0
+          },
+          "total_shortfall_bp": {
+            "observed_paths": 12,
+            "conditional_p50": 27.782021899668052
+          },
+          "completion_duration_ms": {
+            "observed_paths": 11,
+            "conditional_p50": 0.0
+          }
+        }
+      },
+      {
+        "side": "buy",
+        "mode": "twap",
+        "paths": 12,
+        "full_fill_paths": 12,
+        "median_fill_fraction": 1.0,
+        "costs": {
+          "execution_cost_cny": {
+            "observed_paths": 12,
+            "conditional_p50": -58.0
+          },
+          "opportunity_cost_cny": {
+            "observed_paths": 12,
+            "conditional_p50": 0.0
+          },
+          "total_shortfall_bp": {
+            "observed_paths": 12,
+            "conditional_p50": -7.625128288229892
+          },
+          "completion_duration_ms": {
+            "observed_paths": 12,
+            "conditional_p50": 240000.0
+          }
+        }
+      },
+      {
+        "side": "sell",
+        "mode": "limit_wait",
+        "paths": 12,
+        "full_fill_paths": 6,
+        "median_fill_fraction": 0.5,
+        "costs": {
+          "execution_cost_cny": {
+            "observed_paths": 12,
+            "conditional_p50": -25.0
+          },
+          "opportunity_cost_cny": {
+            "observed_paths": 12,
+            "conditional_p50": 99.99999999999787
+          },
+          "total_shortfall_bp": {
+            "observed_paths": 12,
+            "conditional_p50": 7.052053680109053
+          },
+          "completion_duration_ms": {
+            "observed_paths": 6,
+            "conditional_p50": 60000.0
+          }
+        }
+      },
+      {
+        "side": "sell",
+        "mode": "market",
+        "paths": 12,
+        "full_fill_paths": 12,
+        "median_fill_fraction": 1.0,
+        "costs": {
+          "execution_cost_cny": {
+            "observed_paths": 12,
+            "conditional_p50": 62.0
+          },
+          "opportunity_cost_cny": {
+            "observed_paths": 12,
+            "conditional_p50": 0.0
+          },
+          "total_shortfall_bp": {
+            "observed_paths": 12,
+            "conditional_p50": 13.637128478118775
+          },
+          "completion_duration_ms": {
+            "observed_paths": 12,
+            "conditional_p50": 0.0
+          }
+        }
+      },
+      {
+        "side": "sell",
+        "mode": "twap",
+        "paths": 12,
+        "full_fill_paths": 12,
+        "median_fill_fraction": 1.0,
+        "costs": {
+          "execution_cost_cny": {
+            "observed_paths": 12,
+            "conditional_p50": 185.0
+          },
+          "opportunity_cost_cny": {
+            "observed_paths": 12,
+            "conditional_p50": 0.0
+          },
+          "total_shortfall_bp": {
+            "observed_paths": 12,
+            "conditional_p50": 25.358197169707875
+          },
+          "completion_duration_ms": {
+            "observed_paths": 12,
+            "conditional_p50": 240000.0
+          }
+        }
+      }
+    ]
+  }
+}

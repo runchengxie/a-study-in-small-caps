@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-const enter=async(page,selector)=>{await page.mouse.move(0,0);await page.locator('footer').evaluate(el=>el.scrollIntoView());await expect(page.locator(selector)).toHaveAttribute('data-chart-visible','false');await page.locator(selector).evaluate(el=>el.scrollIntoView({block:'center'}));};
+const enter=async(page,selector)=>{await page.mouse.move(0,0);await page.locator('footer').evaluate(el=>el.scrollIntoView({behavior:'instant'}));await expect(page.locator(selector)).toHaveAttribute('data-chart-visible','false');await page.locator(selector).evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));};
 test('homepage returns and drawdown use coordinated observed-point growth',async({page})=>{
  await page.setViewportSize({width:1440,height:1000});await page.emulateMedia({reducedMotion:'no-preference'});await page.goto('./');
  await enter(page,'#home-return-chart');await expect(page.locator('#home-return-chart')).toHaveAttribute('data-growth-progress',/.+/);

@@ -1,4 +1,5 @@
 ---
+import ExecutionCostEvidence from './ExecutionCostEvidence.astro';
 import StyleExposureExplorer from './StyleExposureExplorer.astro';
 import ArchiveComparison from './ArchiveComparison.astro';
 import LiquidityComparison from './LiquidityComparison.astro';
@@ -26,3 +27,5 @@ const {kind}=Astro.props;
 {kind==='frequency-matrix'&&<ArchiveComparison kind="matrix"/>}
 
 {kind==='style-exposures'&&<StyleExposureExplorer/>}
+
+{kind==='execution-cost-evidence'&&<ExecutionCostEvidence heading="h3"/>}
