@@ -1,0 +1,110 @@
+{
+  "window": {
+    "en": "Independent research window",
+    "zh": "独立研究区间"
+  },
+  "2025": {
+    "en": "2025 · 243 sessions",
+    "zh": "2025年，243个交易日"
+  },
+  "2024h2": {
+    "en": "2024 H2 · 125 sessions",
+    "zh": "2024年下半年，125个交易日"
+  },
+  "case": {
+    "en": "Inspect a scenario",
+    "zh": "查看情景"
+  },
+  "fees_10m": {
+    "en": "Daily rebalance",
+    "zh": "每日调仓"
+  },
+  "weekly_10m": {
+    "en": "Rebalance every 5 sessions",
+    "zh": "每5个交易日调仓"
+  },
+  "buffer_10m": {
+    "en": "5-session rebalance with buffer",
+    "zh": "5日调仓并保留缓冲"
+  },
+  "short_fees_10m": {
+    "en": "Daily",
+    "zh": "每日"
+  },
+  "short_weekly_10m": {
+    "en": "5 sessions",
+    "zh": "5日"
+  },
+  "short_buffer_10m": {
+    "en": "With buffer",
+    "zh": "带缓冲"
+  },
+  "fraction": {
+    "en": "Fees / initial CNY 10m capital",
+    "zh": "费用支出／初始1000万元"
+  },
+  "fees": {
+    "en": "Modeled fees (CNY)",
+    "zh": "模拟费用（元）"
+  },
+  "completion": {
+    "en": "Target-notional completion",
+    "zh": "目标金额完成比例"
+  },
+  "shortfall": {
+    "en": "Arrival shortfall P90 (bp)",
+    "zh": "到达价损耗P90（基点）"
+  },
+  "unavailable": {
+    "en": "Orders without shortfall",
+    "zh": "损耗缺失订单数"
+  },
+  "table": {
+    "en": "View the exact account comparison",
+    "zh": "查看账户精确对照"
+  },
+  "method": {
+    "en": "Data and accounting scope",
+    "zh": "数据与核算范围"
+  },
+  "evidence": {
+    "en": "Inspect the underlying book and snapshot samples",
+    "zh": "查看盘口与五分钟情景"
+  },
+  "assumptions": {
+    "en": "Try the separate hypothetical spread calculator",
+    "zh": "另行试算假设价差"
+  },
+  "source": {
+    "en": "Reviewed minute-account source",
+    "zh": "已复核的分钟账户来源"
+  },
+  "scope": {
+    "en": "Minute-data simulation · 40 main-board stocks · CNY 10m per case. Funded, volume-constrained fills and assumed fees; broker execution unverified.",
+    "zh": "历史分钟数据模拟，40只主板股票、每组1000万元。成交受资金与交易量约束，券商执行待核验。"
+  },
+  "readout": {
+    "en": "{case} · modeled fees {fees} CNY, {fraction} of initial capital · target completion {completion}.",
+    "zh": "{case}，模拟费用{fees}元，占初始资金{fraction}，目标金额完成比例为{completion}。"
+  },
+  "limits": {
+    "en": "Fees assume 1bp commission on each side plus 5bp seller tax, with no minimum. Historical minute prices and volume drive the constrained account. The fee ratio covers only the selected window, without annualization; it is not a net-return drag. Each window starts independently in cash.",
+    "zh": "费用按买卖各1基点佣金、卖出另加5基点税费的研究设定计算，不设最低佣金。账户使用历史分钟价格和成交量。费用比率只覆盖所选区间，未年化，策略净收益的变化还需另算。两个区间各自从现金开始。"
+  },
+  "shortfallLimit": {
+    "en": "Arrival references may be raw or synthetic. Arrival-shortfall P90 includes price movement, unfilled opportunity cost and fees on its available order sample. Do not add it to period fees. Historical eligibility is not fully revision-safe, own impact is uncalibrated, and this 40-stock model does not revise the 400-stock NAV.",
+    "zh": "到达参考价可为原始或合成估计。到达价损耗P90在可用订单样本中统计，已包含价格变化、未成交机会成本与费用，不能再与区间费用相加。历史资格版本尚未完整核实，自身冲击也未校准。这份40只股票模拟未用于修正400只股票净值。"
+  },
+  "completionHelp": {
+    "en": "Completion weights cumulative quantities by each parent order’s arrival reference across both sides; it is not the share of orders that filled completely.",
+    "zh": "目标完成比例按母订单到达参考价给累计数量加权，买卖合并统计。全部成交订单的数量比例需要另行计算。"
+  },
+  "ratioHelp": {
+    "en": "Selected period only, not annualized",
+    "zh": "仅计算所选区间，未年化"
+  },
+  "chartCaption": {
+    "en": "Fees / initial capital (%) · Not annualized",
+    "zh": "费用支出／初始资金（%），未年化"
+  }
+}

@@ -45,5 +45,5 @@ const render=()=>{
  document.querySelector('#cost-chart')!.replaceChildren(svg);
  document.querySelectorAll<HTMLTableRowElement>('#cost-rows tr').forEach((row,i)=>row.cells[1].textContent=percent(values[i]));
 };
-document.addEventListener('research:story-step',event=>{const detail=(event as CustomEvent).detail;if(detail.chapter!=='cost')return;spread.value=detail.value==='base'?'50':'100';replacement.value=detail.value==='half'?'50':'100';render();});spread.addEventListener('input',render);replacement.addEventListener('input',render);document.addEventListener('research:locale',render);render();
+document.addEventListener('research:story-step',event=>{const detail=(event as CustomEvent).detail;if(detail.chapter!=='cost'||!['base','wide','half'].includes(detail.value))return;spread.value=detail.value==='base'?'50':'100';replacement.value=detail.value==='half'?'50':'100';render();});spread.addEventListener('input',render);replacement.addEventListener('input',render);document.addEventListener('research:locale',render);render();
 </script>

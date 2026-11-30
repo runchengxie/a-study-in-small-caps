@@ -4155,6 +4155,22 @@
         "en": "Whitelist projection of two public QMR aggregates. Ten selected dates and 306,483 valid security-minute books; a separate 12-security, 300-second snapshot scenario on 2021-01-04. Conditional statistics, zero event fees, no actual-order or causal-impact calibration. Exact upstream editions and hashes are embedded.",
         "zh": "从两份公开QMR汇总中选取指定字段。静态样本含十个选定日期和306,483条有效证券分钟盘口，另有2021年1月4日12只股票的300秒快照情景。数值为条件统计，事件情景未计费用。真实订单和自身冲击尚未校准，文件内保留上游版本与哈希。"
       }
+    },
+    {
+      "id": "SRC-MINUTE-EXECUTION",
+      "title": {
+        "en": "Reviewed funded minute-execution accounts",
+        "zh": "已复核的分钟级股数现金账户"
+      },
+      "url": "https://github.com/runchengxie/quant-market-research/blob/4daf84e8a3f830e527a9119d5d8d823e9fe770a1/web/src/data/execution-minute-reviewed.json",
+      "sha256": "e66ae49785ed3edb3ab191651ef6dde3f13d68a24dcef3b60fab4ecf15074f51",
+      "reviewedOn": "2026-11-30",
+      "dataCutoff": "2025-12-31",
+      "kind": "review",
+      "scope": {
+        "en": "Exact public QMR aggregate. Separate 40-main-board-stock minute-account windows cover 2024 H2 (125 sessions) and 2025 (243 sessions). The 18 modeled scenarios use fee assumptions and limited historical-reference evidence, without broker-fill or own-impact calibration. The homepage selects three CNY 10m cases. Periods are not annualized or joined to the 400-stock NAV.",
+        "zh": "QMR公开汇总的逐字节副本。40只主板股票的分钟账户分别覆盖2024年下半年125个交易日、2025年243个交易日，共18组模拟。费用采用研究设定，历史参考信息仍有限，券商成交与自身冲击尚未校准。首页选取三组1000万元情景，区间未年化，也未接入400只股票净值。"
+      }
     }
   ],
   "history": [

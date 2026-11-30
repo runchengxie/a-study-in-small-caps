@@ -52,8 +52,8 @@
     "zh": "交易要花掉多少？"
   },
   "costIntro": {
-    "en": "Adjust the spread and replacement fraction below. Shorter holding intervals repeat trading costs more often. This separate scenario illustrates a cost hurdle; it is not a net-return estimate for the curve above.",
-    "zh": "拖动下面的价差和替换比例。持有周期越短，同样的成本就会发生得越频繁。这里单独演示成本门槛，不能据此算出上方曲线的净收益。"
+    "en": "The third question follows reviewed minute-account simulations, with actual historical prices and volume but modeled fills and fees. Expand the underlying book evidence or the independent hypothetical calculator below. Neither revises the NAV above.",
+    "zh": "第三问使用已复核的分钟账户模拟，历史价格和成交量来自数据，成交与费用仍按研究设定计算。下方可展开盘口证据，或另行试算假设价差，均未用于修正上方净值。"
   },
   "continue": {
     "en": "Continue exploring",
@@ -144,28 +144,28 @@
     "zh": "图表重新展示完整样本，可以把2024年与此前的回撤放在一起看。重建净值后来创出新高，也不能证明当时每只持仓都能卖出。"
   },
   "costBaseTitle": {
-    "en": "Begin with a hypothetical spread",
-    "zh": "先设一个假想价差"
+    "en": "Begin with daily rebalancing",
+    "zh": "先看每日调仓"
   },
   "costBaseBody": {
-    "en": "At a 50-basis-point spread and 100% replacement, trading every 21 sessions implies a 6% annual arithmetic cost hurdle. The bars also show 5- and 63-session intervals.",
-    "zh": "假设完整价差为50基点，每轮替换全部持仓，每21个交易日买卖一轮，年度算术成本门槛为6%。图中也列出5天和63天的间隔。"
+    "en": "Each case starts with CNY 10m and selects 40 main-board stocks. The daily scenario reports funded modeled trades and fee expenditure in the chosen window. Use the table to inspect target completion and arrival shortfall alongside fees.",
+    "zh": "每组从1000万元开始，研究40只主板股票。每日调仓情景记录所选区间的模拟成交和费用，表格同时保留目标完成比例与到达价损耗。"
   },
   "costWideTitle": {
-    "en": "Double that spread",
-    "zh": "把价差扩大一倍"
+    "en": "Rebalance every five sessions",
+    "zh": "改为每五个交易日调仓"
   },
   "costWideBody": {
-    "en": "The spread rises to 100 basis points. With the same replacement fraction and interval, the 21-session hurdle rises to 12%. These are assumptions, not observed execution costs.",
-    "zh": "价差扩大到100基点。替换比例与间隔不变，21天情景的成本门槛升至12%。这些是假设输入，尚未对应实测成交成本。"
+    "en": "The second case uses the same capital and fee assumptions with five-session rebalancing. Holdings and subsequent funded orders can change too, so fee savings alone do not establish a better net strategy.",
+    "zh": "第二组保持资金与费率设定，改为每五个交易日调仓。持仓和后续订单也会变化，费用节省还需与净账户结果一起评价。"
   },
   "costHalfTitle": {
-    "en": "Replace half the holdings",
-    "zh": "每轮只替换一半持仓"
+    "en": "Keep a holding buffer",
+    "zh": "加入持有缓冲"
   },
   "costHalfBody": {
-    "en": "Keep the 100-basis-point spread and replace 50% each round trip. The 21-session hurdle returns to 6%. Changing turnover can also change strategy returns; this calculator does not model that effect.",
-    "zh": "价差维持100基点，每轮替换比例降为50%，21天情景的成本门槛回到6%。换手变化也可能改变策略收益，这个计算器没有模拟那部分影响。"
+    "en": "The third case retains five-session rebalancing and adds a wider retention rank for existing holdings. Compare fees with target completion. Each scenario follows its own funded path; no fixed percentage is subtracted from the old NAV.",
+    "zh": "第三组仍每五个交易日调仓，让旧持仓在更宽的排名范围内保留。费用与目标完成比例放在一起比较。各组独立计算资金和成交，未从旧净值扣去固定比例。"
   },
   "costDetails": {
     "en": "Calculation and limits",

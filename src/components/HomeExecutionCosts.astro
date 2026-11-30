@@ -1,0 +1,48 @@
+---
+import Text from './Text.astro';import Option from './Option.astro';import SourceInfo from './SourceInfo.astro';
+import data from '../../public/evidence/minute-execution.json';import ui from '../data/home-cost-ui.json';
+import {selectHomeCosts,homeCostBound} from '../lib/home-cost-model';
+const initial=selectHomeCosts(data,'2025'),bound=homeCostBound(data);
+const n=(v:number|null)=>v===null?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(v);
+const pct=(v:number)=>new Intl.NumberFormat('en-US',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
+const tick=(v:number)=>new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(v);
+const label=(id:string,short=false)=>ui[(short?'short_':'')+id as keyof typeof ui];
+const selected=initial.rows[0];
+const readout=ui.readout.en.replace('{case}',label(selected.scenario).en).replace('{fees}',n(selected.transaction_cost_cny)).replace('{fraction}',pct(selected.transaction_cost_cny/selected.capital_cny)).replace('{completion}',pct(selected.target_notional_completion));
+---
+<div data-home-cost-model>
+<p class="small muted"><Text value={ui.scope}/></p>
+<fieldset disabled class="home-cost-controls"><label><Text value={ui.window}/><select id="home-cost-window">{data.windows.map(w=><Option value={w.id} text={ui[w.id as '2025'|'2024h2']} selected={w.id==='2025'}/>)}</select></label><label><Text value={ui.case}/><select id="home-cost-case">{initial.rows.map(r=><Option value={r.scenario} text={label(r.scenario)}/>)}</select></label></fieldset>
+<p class="small muted"><Text value={ui.chartCaption}/></p>
+<div data-home-cost-chart class="home-cost-chart"><svg viewBox="0 0 720 240" role="img" aria-label={ui.fraction.en} data-axis-bound={bound}>
+{[0,bound].map(v=><g><line x1={140+v/bound*410} x2={140+v/bound*410} y1="25" y2="205" stroke="var(--line)"/><text x={140+v/bound*410} y="230" text-anchor={v===0?'start':'end'} fill="currentColor" data-home-cost-tick={v===0?'zero':'upper'}>{tick(v)}</text></g>)}
+{initial.rows.map((r,i)=><g><text x="4" y={60+i*60} fill="currentColor">{label(r.scenario,true).en}</text><rect x="140" y={40+i*60} width={r.transaction_cost_cny/r.capital_cny/bound*410} height="26" fill={i===0?'var(--accent)':'var(--plot-series)'} opacity={i===0?1:.5}/><text x="575" y={60+i*60} fill="currentColor">{pct(r.transaction_cost_cny/r.capital_cny)}</text></g>)}
+</svg></div>
+<p data-home-cost-readout aria-live="polite">{readout}</p>
+<details data-home-cost-table-detail><summary><Text value={ui.table}/></summary><div class="table-scroll"><table><thead><tr><th><Text value={ui.case}/></th><th><Text value={ui.fees}/></th><th><Text value={ui.fraction}/></th><th><Text value={ui.completion}/></th><th><Text value={ui.shortfall}/></th><th><Text value={ui.unavailable}/></th></tr></thead><tbody data-home-cost-table>{initial.rows.map(r=><tr><td><Text value={label(r.scenario)}/></td><td>{n(r.transaction_cost_cny)}</td><td>{pct(r.transaction_cost_cny/r.capital_cny)}</td><td>{pct(r.target_notional_completion)}</td><td>{n(r.arrival_shortfall_p90_bp)}</td><td>{r.cost_unavailable_orders}</td></tr>)}</tbody></table></div></details>
+<details><summary><Text value={ui.method}/></summary><p><Text value={ui.limits}/></p><p><Text value={ui.shortfallLimit}/></p><p><Text value={ui.completionHelp}/></p><SourceInfo ids={['SRC-MINUTE-EXECUTION']}/></details>
+</div>
+<script>
+import data from '../../public/evidence/minute-execution.json';import ui from '../data/home-cost-ui.json';
+import {selectHomeCosts,homeCostBound} from '../lib/home-cost-model';import {local,format} from '../lib/i18n';import {bindBarGrowth} from '../lib/chart-growth';
+const root=document.querySelector<HTMLElement>('[data-home-cost-model]');
+if(root){
+ const windowField=root.querySelector<HTMLSelectElement>('#home-cost-window')!,caseField=root.querySelector<HTMLSelectElement>('#home-cost-case')!,bound=homeCostBound(data),ns='http://www.w3.org/2000/svg';
+ const label=(id:string,short=false)=>local(ui[(short?'short_':'')+id as keyof typeof ui]);
+ const n=(v:number|null)=>v===null?'—':format(v,{maximumFractionDigits:2});const pct=(v:number)=>format(v,{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
+ const render=()=>{const {rows}=selectHomeCosts(data,windowField.value);const selected=rows.find(r=>r.scenario===caseField.value)!;
+ const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 720 240');svg.setAttribute('role','img');svg.setAttribute('tabindex','0');svg.setAttribute('aria-label',local(ui.fraction));svg.dataset.axisBound=String(bound);svg.dataset.selectedCase=selected.scenario;
+ const text=(value:string,x:number,y:number)=>{const t=document.createElementNS(ns,'text');t.setAttribute('x',String(x));t.setAttribute('y',String(y));t.setAttribute('fill','currentColor');t.textContent=value;svg.append(t);return t;};
+ [0,bound].forEach(v=>{const x=140+v/bound*410,line=document.createElementNS(ns,'line');Object.entries({x1:x,x2:x,y1:25,y2:205,stroke:'var(--line)'}).forEach(([k,v])=>line.setAttribute(k,String(v)));svg.append(line);const t=text(format(v,{style:'percent',maximumFractionDigits:2}),x,230);t.dataset.homeCostTick=v===0?'zero':'upper';t.setAttribute('text-anchor',v===0?'start':'end');});
+ rows.forEach((r,i)=>{text(label(r.scenario,true),4,60+i*60);const value=r.transaction_cost_cny/r.capital_cny,bar=document.createElementNS(ns,'rect');Object.entries({x:140,y:40+i*60,width:value/bound*410,height:26,fill:r.scenario===selected.scenario?'var(--accent)':'var(--plot-series)',opacity:r.scenario===selected.scenario?1:.5}).forEach(([k,v])=>bar.setAttribute(k,String(v)));bar.dataset.homeCostCase=r.scenario;svg.append(bar);const t=text(pct(value),575,60+i*60);bindBarGrowth(bar,{value,zero:140,label:t,format:{style:'percent',maximumFractionDigits:2}});});
+ root.querySelector('[data-home-cost-chart]')!.replaceChildren(svg);
+ root.querySelector('[data-home-cost-readout]')!.textContent=local(ui.readout).replace('{case}',label(selected.scenario)).replace('{fees}',n(selected.transaction_cost_cny)).replace('{fraction}',pct(selected.transaction_cost_cny/selected.capital_cny)).replace('{completion}',pct(selected.target_notional_completion));
+ root.querySelector('[data-home-cost-table]')!.replaceChildren(...rows.map(r=>{const tr=document.createElement('tr');[label(r.scenario),n(r.transaction_cost_cny),pct(r.transaction_cost_cny/r.capital_cny),pct(r.target_notional_completion),n(r.arrival_shortfall_p90_bp),n(r.cost_unavailable_orders)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});return tr;}));
+ };
+ for(const field of [windowField,caseField])field.addEventListener('change',render);
+ document.addEventListener('research:story-step',event=>{const detail=(event as CustomEvent).detail;if(detail.chapter!=='cost')return;const id=({daily:'fees_10m',weekly:'weekly_10m',buffer:'buffer_10m'} as Record<string,string>)[detail.value];if(id){caseField.value=id;render();}});
+ document.addEventListener('research:locale',render);render();root.querySelector<HTMLFieldSetElement>('fieldset')!.disabled=false;
+}
+</script>
+<style>.home-cost-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem 1rem;padding:0;border:0;margin:1rem 0}.home-cost-controls label{display:grid;gap:.4rem;font-size:13px;min-width:0}.home-cost-controls select{width:100%;min-width:0;max-width:100%}.home-cost-chart{overflow-x:auto}.home-cost-chart :global(svg){width:100%;min-width:580px;max-height:21svh;display:block;font:18px system-ui}[data-home-cost-readout]{font-size:14px;line-height:1.65;min-height:3.3em;font-variant-numeric:tabular-nums}[data-home-cost-model] table{min-width:950px;font-size:12px}[data-home-cost-model] details p{font-size:13px;line-height:1.7}@media(max-width:800px){.home-cost-chart :global(svg){min-width:0;font-size:22px}}
+</style>

@@ -13,8 +13,8 @@ test('homepage walks through returns, drawdowns and a separate cost scenario',as
  const chart=page.locator('#home-return-chart');await chart.focus();
  const before=await page.locator('#home-return-readout').innerText();await page.keyboard.press('ArrowLeft');
  await expect(page.locator('#home-return-readout')).not.toHaveText(before);
- await page.locator('#cost-spread').fill('100');await page.locator('#cost-spread').dispatchEvent('input');
- await expect(page.locator('#cost-rows tr').nth(1)).toContainText('12%');
+ await page.locator('#home-cost-window').selectOption('2024h2');
+ await expect(page.locator('[data-home-cost-table] tr').first()).toContainText('0.74%');
  await page.locator('#locale-toggle').click();
  await expect(chart).toHaveAccessibleName('首个观测值归一为1的净值');
  await expect(page.locator('#research .story-number .lang-en')).toBeHidden();

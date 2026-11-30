@@ -5,7 +5,8 @@ import SourceInfo from './SourceInfo.astro';
 import data from '../../public/evidence/execution-costs.json';
 import ui from '../data/execution-cost-ui.json';
 import {selectCostEvidence,costAxisBound} from '../lib/execution-cost-evidence';
-interface Props {heading?:'h2'|'h3';}
+interface Props {heading?:'h2'|'h3';embedded?:boolean;}
+const titleCopy=Astro.props.embedded?ui.detailTitle:ui.title;
 const Heading=Astro.props.heading??'h2';
 const selected=selectCostEvidence(data,'buy'),bound=costAxisBound(data);
 const n=(value:number|null,digits=3)=>value===null?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:digits}).format(value);
@@ -16,11 +17,11 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
 const upstream='https://github.com/runchengxie/quant-market-research/blob/4daf84e8a3f830e527a9119d5d8d823e9fe770a1/docs/';
 ---
 <section id="historical-execution-costs" class="execution-evidence section" data-execution-cost-evidence aria-labelledby="execution-evidence-title">
-<Heading id="execution-evidence-title"><Text value={ui.title}/></Heading><p><Text value={ui.intro}/></p>
+<Heading id="execution-evidence-title"><Text value={titleCopy}/></Heading><p><Text value={ui.intro}/></p>
 <fieldset disabled class="cost-evidence-controls"><label><Text value={ui.side}/><select data-cost-evidence="side"><Option value="buy" text={ui.buy}/><Option value="sell" text={ui.sell}/></select></label><label><Text value={ui.quantile}/><select data-cost-evidence="quantile">{(['p50','p90','p95'] as const).map(q=><Option value={q} text={ui[q]}/>)}</select></label></fieldset>
 <p class="small muted"><Text value={ui.sample}/></p>
-<div data-book-chart class="cost-evidence-plot"><svg viewBox="0 0 960 255" role="img" aria-label={ui.cost.en} data-axis-bound={bound}>
-<line x1="180" x2="180" y1="30" y2="240" stroke="var(--line)"/>
+<div data-book-chart class="cost-evidence-plot"><svg viewBox="0 0 960 280" role="img" aria-label={ui.cost.en} data-axis-bound={bound}>
+<line x1="180" x2="180" y1="30" y2="240" stroke="var(--line)"/><line x1="580" x2="580" y1="30" y2="240" stroke="var(--line)"/><text x="180" y="270" fill="currentColor" data-book-tick="zero">0</text><text x="580" y="270" text-anchor="end" fill="currentColor" data-book-tick="upper">{n(bound,0)}</text>
 <text x="10" y="20" fill="currentColor">{ui.notionalAxis.en}</text><text x="590" y="20" fill="currentColor">{ui.costAxis.en} · P50</text><text x="760" y="20" fill="currentColor">{ui.coverageAxis.en}</text>
 {selected.static.map((row,i)=><g><text x="10" y={65+i*50} fill="currentColor">{n(row.notionalCNY,0)}</text><rect x="180" y={45+i*50} width={Number(row.cost.p50??0)/bound*400} height="25" fill="var(--plot-series)"/><text x="600" y={65+i*50} fill="currentColor">{n(row.cost.p50)}</text><text x="760" y={65+i*50} fill="currentColor">{percent(row.coverage)}</text></g>)}
 </svg></div>
@@ -44,10 +45,11 @@ if(root){
  const bound=costAxisBound(data),ns='http://www.w3.org/2000/svg';
  const render=()=>{
   const selected=selectCostEvidence(data,field('side').value),q=field('quantile').value as 'p50'|'p90'|'p95';
-  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 960 255');svg.setAttribute('role','img');svg.setAttribute('tabindex','0');svg.setAttribute('aria-label',local(ui.cost));svg.dataset.axisBound=String(bound);
+  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 960 280');svg.setAttribute('role','img');svg.setAttribute('tabindex','0');svg.setAttribute('aria-label',local(ui.cost));svg.dataset.axisBound=String(bound);
   const text=(value:string,x:number,y:number)=>{const el=document.createElementNS(ns,'text');el.setAttribute('x',String(x));el.setAttribute('y',String(y));el.setAttribute('fill','currentColor');el.textContent=value;svg.append(el);return el;};
+  text('0',180,270).dataset.bookTick='zero';const upper=text(n(bound,0),580,270);upper.dataset.bookTick='upper';upper.setAttribute('text-anchor','end');
   text(local(ui.notionalAxis),10,20);text(local(ui.costAxis)+' · '+q.toUpperCase(),590,20);text(local(ui.coverageAxis),760,20);
-  const line=document.createElementNS(ns,'line');Object.entries({x1:180,x2:180,y1:30,y2:240,stroke:'var(--line)'}).forEach(([key,value])=>line.setAttribute(key,String(value)));svg.append(line);
+  const line=document.createElementNS(ns,'line');Object.entries({x1:180,x2:180,y1:30,y2:240,stroke:'var(--line)'}).forEach(([key,value])=>line.setAttribute(key,String(value)));svg.append(line);const upperLine=line.cloneNode(true) as SVGLineElement;upperLine.setAttribute('x1','580');upperLine.setAttribute('x2','580');svg.append(upperLine);
   selected.static.forEach((row,i)=>{text(n(row.notionalCNY,0),10,65+i*50);const value=row.cost[q];if(value!==null){const bar=document.createElementNS(ns,'rect');Object.entries({x:180,y:45+i*50,width:value/bound*400,height:25,fill:'var(--plot-series)'}).forEach(([key,v])=>bar.setAttribute(key,String(v)));const title=document.createElementNS(ns,'title');title.textContent=`${n(row.notionalCNY,0)} · ${n(value)} · ${percent(row.coverage)}`;bar.append(title);svg.append(bar);const label=text(n(value),600,65+i*50);bindBarGrowth(bar,{value,zero:180,label,format:{maximumFractionDigits:3}});}else text('—',600,65+i*50);text(percent(row.coverage),760,65+i*50);});
   root.querySelector('[data-book-chart]')!.replaceChildren(svg);
   root.querySelector('[data-book-rows]')!.replaceChildren(...selected.static.map(row=>cells([n(row.notionalCNY,0),n(row.cost[q]),percent(row.coverage),`${n(row.cost.count,0)} / ${n(data.static.books,0)}`])));
