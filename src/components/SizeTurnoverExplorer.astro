@@ -1,0 +1,68 @@
+---
+import Text from './Text.astro';
+import Option from './Option.astro';
+import SourceInfo from './SourceInfo.astro';
+import ui from '../data/size-turnover-ui.json';
+import data from '../../public/evidence/size-turnover.json';
+import {selectSizeTurnover,sizeTurnoverBound} from '../lib/size-turnover';
+const initial=selectSizeTurnover(data,'observed_nonst','60d'),bound=sizeTurnoverBound(data);
+const p=(v:unknown)=>v==null?'—':new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(Number(v));
+const sp=(v:unknown)=>v==null?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(Number(v)*100);
+const n=(v:unknown)=>v==null?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:1}).format(Number(v));
+const fill=(v:number|null)=>v==null?'var(--line)':v>=0?'var(--plot-positive)':'var(--plot-negative)';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+---
+<section data-size-turnover class="interaction-explorer" aria-labelledby="interaction-title">
+<h3 id="interaction-title"><Text value={ui.title}/></h3><p><Text value={ui.intro}/></p>
+<fieldset disabled class="controls"><label><Text value={ui.sample}/><select data-interaction="sample"><Option value="observed_nonst" text={ui.observed_nonst}/><Option value="archive" text={ui.archive}/></select></label><label><Text value={ui.window}/><select data-interaction="window">{['1d','20d','60d'].map(w=><option value={w} selected={w==='60d'} data-en={ui[w as '1d'].en} data-zh={ui[w as '1d'].zh}>{ui[w as '1d'].en}</option>)}</select></label><label><Text value={ui.metric}/><select data-interaction="metric"><Option value="return" text={ui.return}/><Option value="coverage" text={ui.coverage}/></select></label></fieldset>
+<p class="small"><Text value={ui.axes}/></p>
+<div data-interaction-heatmap class="plot"><svg viewBox="0 0 680 440" role="img" aria-label={ui.title.en} tabindex="0">
+{[1,2,3,4,5].map(k=><g><text x={90+(k-1)*112+50} y="35" fill="currentColor">{k}</text><text x="28" y={90+(k-1)*70+20} fill="currentColor">{k}</text></g>)}
+{initial.cells.map(r=><g><rect x={75+(r.turnover_bucket-1)*112} y={62+(r.size_bucket-1)*70} width="106" height="64" fill={fill(r.mean_return)} fill-opacity={r.mean_return==null?1:.12+Math.min(1,Math.abs(r.mean_return)/bound)*.7}/><text x={128+(r.turnover_bucket-1)*112} y={101+(r.size_bucket-1)*70} text-anchor="middle" fill="currentColor">{p(r.mean_return)}</text></g>)}
+</svg></div><p class="small muted"><Text value={ui.legend}/></p><p data-interaction-readout aria-live="polite"><Text value={ui.readout}/></p>
+<h4><Text value={ui.legs}/></h4><p class="small muted"><Text value={ui.legNote}/></p><div data-interaction-legs class="plot"><svg viewBox="0 0 680 470" role="img" aria-label={ui.legs.en}>
+<text x="105" y="20" fill="var(--accent)"><Text value={ui.low}/></text><text x="390" y="20" fill="var(--plot-series)"><Text value={ui.high}/></text>
+{[-bound,0,bound].map(v=><g><line x1={350+v/bound*230} x2={350+v/bound*230} y1="30" y2="425" stroke="var(--line)"/><text x={350+v/bound*230} y="455" text-anchor="middle" fill="currentColor">{p(v)}</text></g>)}
+{initial.legs.map((r,i)=><g><text x="8" y={82+i*75} fill="currentColor">{r.size_bucket}</text>{[r.low_mean,r.high_mean].map((v,j)=><g><rect x={Math.min(350,350+v/bound*230)} y={48+i*75+j*27} width={Math.abs(v/bound*230)} height="19" fill={j?'var(--plot-series)':'var(--accent)'}/><text x={v>=0?355+v/bound*230:345+v/bound*230} y={63+i*75+j*27} text-anchor={v>=0?'start':'end'} fill="currentColor">{p(v)}</text></g>)}</g>)}
+</svg></div><p data-interaction-summary><Text value={ui.interaction}/> {sp(initial.contrast?.mean)} <Text value={ui.points}/> · <Text value={ui.interval}/> {sp(initial.contrast?.ci_low)} / {sp(initial.contrast?.ci_high)} <Text value={ui.points}/> · <Text value={ui.periods}/> {n(initial.contrast?.periods)}</p>
+<details><summary><Text value={ui.table}/></summary><div class="table-scroll"><table><thead><tr>{['size','turnover','return','coverageMean','coverageMin','members','periods'].map(k=><th><Text value={ui[k as 'size']}/></th>)}</tr></thead><tbody data-interaction-table>{initial.cells.map(r=><tr><td>{r.size_bucket}</td><td>{r.turnover_bucket}</td><td>{p(r.mean_return)}</td><td>{p(r.mean_coverage)}</td><td>{p(r.minimum_coverage)}</td><td>{n(r.mean_members)}</td><td>{n(r.return_periods)}</td></tr>)}</tbody></table></div></details>
+<p class="boundary-note"><Text value={ui.boundary}/></p><a href={`${base}evidence/size-turnover.json`} download><Text value={ui.download}/></a><SourceInfo ids={['SRC-SIZE-TURNOVER-20261130']}/>
+</section>
+<script>
+import data from '../../public/evidence/size-turnover.json';
+import ui from '../data/size-turnover-ui.json';
+import {selectSizeTurnover,sizeTurnoverBound} from '../lib/size-turnover';
+import {local,format} from '../lib/i18n';
+import {bindBarGrowth} from '../lib/chart-growth';
+const root=document.querySelector<HTMLElement>('[data-size-turnover]');
+if(root){
+ const field=(name:string)=>root.querySelector<HTMLSelectElement>(`[data-interaction="${name}"]`)!;
+ const label=(key:keyof typeof ui)=>local(ui[key]);
+ const pct=(v:unknown)=>v==null?'—':format(Number(v),{style:'percent',maximumFractionDigits:2});
+ const points=(v:unknown)=>v==null?'—':format(Number(v)*100,{maximumFractionDigits:2})+' '+label('points');
+ const num=(v:unknown)=>v==null?'—':format(Number(v),{maximumFractionDigits:1});
+ const ns='http://www.w3.org/2000/svg',bound=sizeTurnoverBound(data);
+ let selected=0;
+ const node=(tag:string,attrs:Record<string,string|number>,parent:Element)=>{const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,String(v)));parent.append(e);return e;};
+ const text=(s:string,x:number,y:number,parent:Element,anchor='start')=>{const e=node('text',{x,y,fill:'currentColor','text-anchor':anchor},parent);e.textContent=s;return e as SVGTextElement;};
+ const render=()=>{
+ const {cells,legs,contrast}=selectSizeTurnover(data,field('sample').value,field('window').value);const metric=field('metric').value;
+ const heat=node('svg',{viewBox:'0 0 680 440',role:'img',tabindex:0,'aria-label':label('title')},document.createElement('div')) as SVGSVGElement;
+ [1,2,3,4,5].forEach(k=>{text(String(k),140+(k-1)*112,35,heat,'middle');text(String(k),28,110+(k-1)*70,heat);});
+ const show=()=>{const r=cells[selected];if(!r)return;root.querySelector('[data-interaction-readout]')!.textContent=`${label('size')} ${r.size_bucket} · ${label('turnover')} ${r.turnover_bucket} · ${label('return')} ${pct(r.mean_return)} · ${label('coverageMean')} ${pct(r.mean_coverage)} · ${label('coverageMin')} ${pct(r.minimum_coverage)} · ${label('periods')} ${num(r.return_periods)}`;heat.querySelectorAll('[data-cell]').forEach((e,i)=>e.setAttribute('stroke',i===selected?'var(--ink)':'none'));};
+ cells.forEach((r,i)=>{const v=metric==='coverage'?r.mean_coverage:r.mean_return;const color=v==null?'var(--line)':metric==='coverage'?'var(--plot-series)':Number(v)>=0?'var(--plot-positive)':'var(--plot-negative)';node('rect',{x:75+(r.turnover_bucket-1)*112,y:62+(r.size_bucket-1)*70,width:106,height:64,fill:color,'fill-opacity':v==null?1:.12+Math.min(1,Math.abs(Number(v))/(metric==='coverage'?1:bound))*.7,'data-cell':i,'stroke-width':2},heat);text(pct(v),128+(r.turnover_bucket-1)*112,101+(r.size_bucket-1)*70,heat,'middle').style.pointerEvents='none';});
+ heat.addEventListener('pointermove',e=>{const cell=(e.target as Element).closest('[data-cell]');if(cell){selected=Number(cell.getAttribute('data-cell'));show();}});
+ heat.addEventListener('keydown',e=>{const delta:Record<string,number>={ArrowLeft:-1,ArrowRight:1,ArrowUp:-5,ArrowDown:5};if(e.key in delta){e.preventDefault();selected=Math.max(0,Math.min(cells.length-1,selected+delta[e.key]));show();}});
+ root.querySelector('[data-interaction-heatmap]')!.replaceChildren(heat);show();
+ const bars=node('svg',{viewBox:'0 0 680 470',role:'img',tabindex:0,'aria-label':label('legs')},document.createElement('div')) as SVGSVGElement;
+ text(label('low'),105,20,bars).setAttribute('fill','var(--accent)');text(label('high'),390,20,bars).setAttribute('fill','var(--plot-series)');
+ [-bound,0,bound].forEach(v=>{const x=350+v/bound*230;node('line',{x1:x,x2:x,y1:30,y2:425,stroke:'var(--line)'},bars);text(pct(v),x,455,bars,'middle');});
+ legs.forEach((r,i)=>{text(String(r.size_bucket),8,82+i*75,bars);[r.low_mean,r.high_mean].forEach((v,j)=>{const x=350+v/bound*230,y=48+i*75+j*27;const bar=node('rect',{x:Math.min(350,x),y,width:Math.abs(x-350),height:19,fill:j?'var(--plot-series)':'var(--accent)','aria-label':`${label('size')} ${r.size_bucket} · ${label(j?'high':'low')} ${pct(v)}`},bars) as SVGRectElement;const t=text(pct(v),v>=0?x+5:x-5,y+15,bars,v>=0?'start':'end');bindBarGrowth(bar,{value:v,zero:350,label:t,format:{style:'percent',maximumFractionDigits:2}});});});
+ root.querySelector('[data-interaction-legs]')!.replaceChildren(bars);
+ root.querySelector('[data-interaction-summary]')!.textContent=`${label('interaction')} ${points(contrast?.mean)} · ${label('interval')} ${points(contrast?.ci_low)} / ${points(contrast?.ci_high)} · ${label('periods')} ${num(contrast?.periods)}`;
+ root.querySelector('[data-interaction-table]')!.replaceChildren(...cells.map(r=>{const tr=document.createElement('tr');[num(r.size_bucket),num(r.turnover_bucket),pct(r.mean_return),pct(r.mean_coverage),pct(r.minimum_coverage),num(r.mean_members),num(r.return_periods)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});return tr;}));
+ };
+ root.querySelector<HTMLFieldSetElement>('fieldset')!.disabled=false;root.querySelectorAll('select').forEach(e=>e.addEventListener('change',render));document.addEventListener('research:locale',render);render();
+}
+</script>
+<style>.interaction-explorer{border:1px solid var(--line);background:var(--panel);padding:1.25rem;margin:2rem 0}.controls{display:flex;flex-wrap:wrap;gap:1rem;border:0;padding:0;margin:1.5rem 0}.controls label{display:grid;gap:.5rem;font:13px/1.5 system-ui;max-width:100%}.plot{overflow-x:auto}.plot :global(svg){display:block;width:100%;min-width:500px;font:19px system-ui}.interaction-explorer table{font-size:13px;min-width:680px}.interaction-explorer [data-interaction-readout]{font-size:13px;min-height:3rem}@media(max-width:600px){.interaction-explorer{padding:.75rem}.controls label{width:100%}}</style>

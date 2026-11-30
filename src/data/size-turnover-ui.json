@@ -1,0 +1,130 @@
+{
+  "title": {
+    "en": "Size and turnover within the archived stock universe",
+    "zh": "小市值与低换手是否存在交叉效应"
+  },
+  "intro": {
+    "en": "Compare observed endpoint returns across actual capitalization quintiles and turnover ranks. These retrospective means condition on available prices; they are not executable portfolio returns.",
+    "zh": "按实际市值分组，比较不同换手排名的后续收益。这里的均值以端点报价可得为条件，属于回溯诊断。可交易账户表现仍需另行检验。"
+  },
+  "sample": {
+    "en": "Formation support",
+    "zh": "形成日样本"
+  },
+  "archive": {
+    "en": "Archived membership",
+    "zh": "归档成员"
+  },
+  "observed_nonst": {
+    "en": "Observed non-ST, non-suspended support",
+    "zh": "按观测状态剔除ST与停牌"
+  },
+  "window": {
+    "en": "Prior exchange sessions",
+    "zh": "滞后交易日窗口"
+  },
+  "1d": {
+    "en": "Prior 1 session",
+    "zh": "前1个交易日"
+  },
+  "20d": {
+    "en": "Prior 20 sessions",
+    "zh": "前20个交易日"
+  },
+  "60d": {
+    "en": "Prior 60 sessions",
+    "zh": "前60个交易日"
+  },
+  "metric": {
+    "en": "Heatmap value",
+    "zh": "热力图指标"
+  },
+  "return": {
+    "en": "Conditional mean monthly return",
+    "zh": "端点可得条件下的月均收益"
+  },
+  "coverage": {
+    "en": "Observed endpoint weight",
+    "zh": "收益端点观测权重"
+  },
+  "axes": {
+    "en": "Rows: size quintiles, 1 smallest, 5 largest. Columns: turnover quintiles, 1 lowest, 5 highest. All windows share finite 60-session support.",
+    "zh": "行按市值分组，1为最小组，5为最大组。列按换手分组，1为最低组，5为最高组。各窗口共用完整60日历史支持。"
+  },
+  "legend": {
+    "en": "Return color follows the site’s gain/loss palette; darker means larger magnitude. Coverage uses a single color, with darker meaning higher coverage. Unknown values remain unavailable.",
+    "zh": "收益沿用网站的涨跌配色，颜色越深，绝对值越大。覆盖图使用单色，颜色越深，覆盖越高。未知值显示为缺失。"
+  },
+  "size": {
+    "en": "Size group",
+    "zh": "市值组"
+  },
+  "turnover": {
+    "en": "Turnover group",
+    "zh": "换手组"
+  },
+  "low": {
+    "en": "Low turnover",
+    "zh": "低换手组"
+  },
+  "high": {
+    "en": "High turnover",
+    "zh": "高换手组"
+  },
+  "legs": {
+    "en": "Low and high turnover legs on matched dates",
+    "zh": "共同日期内的低换手与高换手收益"
+  },
+  "legNote": {
+    "en": "Bars use the same dates with all 25 observed cell means. They show separate gross conditional legs, not long-short account NAV. Heatmap means use each cell’s available dates, with counts shown in the table.",
+    "zh": "柱形图取25格均有可观测均值的共同日期，分别展示两端毛收益。热力图使用各格可得日期，期数列在表内。两者都未形成多空账户净值。"
+  },
+  "interaction": {
+    "en": "Smallest minus largest low–high spread",
+    "zh": "最小组减最大组的低减高收益差"
+  },
+  "interval": {
+    "en": "95% paired 12-month block interval",
+    "zh": "95%配对12月分块区间"
+  },
+  "periods": {
+    "en": "Return periods",
+    "zh": "有效收益期数"
+  },
+  "coverageMean": {
+    "en": "Mean coverage",
+    "zh": "平均观测权重"
+  },
+  "coverageMin": {
+    "en": "Minimum coverage",
+    "zh": "最低观测权重"
+  },
+  "members": {
+    "en": "Mean original members",
+    "zh": "原始成员数均值"
+  },
+  "table": {
+    "en": "Exact heatmap values and coverage",
+    "zh": "查看热力图数值与覆盖"
+  },
+  "boundary": {
+    "en": "Size cohorts are formed before status/signal support and before future prices. The final formation is censored. Prices/statuses are reconstructed and not revision-safe PIT. No fees, failed-order ledger, causal interaction, new holdout or complete Barra replication is established. Bootstrap intervals describe this repeatedly examined history and do not adjust for every specification tried.",
+    "zh": "市值组在状态、信号支持与未来报价筛选前固定，最后一个形成日不计算后续收益。行情与状态为重建数据，历史修订安全性尚未认证。这里未估计手续费和未成交订单，也未建立因果解释、全新留出检验或完整Barra复刻。分块区间描述反复查看过的历史，未覆盖全部研究选择。"
+  },
+  "download": {
+    "en": "Download reviewed aggregate",
+    "zh": "下载已核对汇总"
+  },
+  "readout": {
+    "en": "Focus the plot and use arrow keys, or point to a cell, to read the group and coverage.",
+    "zh": "可悬停查看分组与覆盖，也可聚焦图表后按方向键切换。"
+  },
+  "missing": {
+    "en": "Unavailable",
+    "zh": "缺失"
+  },
+  "points": {
+    "en": "percentage points",
+    "zh": "个百分点"
+  }
+}
