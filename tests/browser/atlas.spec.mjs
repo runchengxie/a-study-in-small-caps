@@ -9,7 +9,7 @@ test('atlas charts switch empirical specifications and keep exact aggregate rows
 });
 test('atlas distinguishes synthetic demo, searches bilingual provenance and fits mobile',async({page})=>{
  await page.goto('atlas/');await page.locator('#atlas-panel').selectOption('demo');await expect(page.locator('#atlas-title')).toContainText('synthetic');await expect(page.locator('#atlas-limit')).toContainText('cannot support');
- await page.locator('#atlas-search').fill('公司行动');expect(await page.locator('.atlas-record:visible').count()).toBeGreaterThan(0);expect(await page.locator('.atlas-record:visible').count()).toBeLessThan(44);
- await page.locator('#atlas-search').fill('no-such-source-zzzz');await expect(page.locator('.atlas-record:visible')).toHaveCount(0);await page.locator('#atlas-search').fill('');await expect(page.locator('.atlas-record:visible')).toHaveCount(44);
+ await page.locator('#atlas-search').fill('公司行动');expect(await page.locator('.atlas-record:visible').count()).toBeGreaterThan(0);expect(await page.locator('.atlas-record:visible').count()).toBeLessThan(45);
+ await page.locator('#atlas-search').fill('no-such-source-zzzz');await expect(page.locator('.atlas-record:visible')).toHaveCount(0);await page.locator('#atlas-search').fill('');await expect(page.locator('.atlas-record:visible')).toHaveCount(45);
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });

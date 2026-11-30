@@ -1271,6 +1271,35 @@
         "en": "Archived China A-share risk panel, 2021–24 April 2026: 1,285 observed dates and 6,931,290 aligned stock-days; 2026 is partial. Not current-market data or point-in-time qualified. Positive RJV prevalence is not a calibrated jump-event frequency; pooled variance shares are not event counts. No size stratification, portfolio validation, incremental prediction or execution evidence.",
         "zh": "归档风险面板覆盖中国 A 股2021年至2026年4月24日的1,285个观测日期和6,931,290个对齐证券日，2026年仅覆盖部分区间。数据用于描述历史风险，历史时点资格尚未核实。RJV为正的比例只描述指标分布，跳跃事件频率尚未经校准。汇总方差占比衡量方差构成，未统计事件数量。研究没有按规模分组，也未验证组合表现、增量预测或实际执行。"
       }
+    },
+    {
+      "id": "common-support-grid",
+      "group": "liquidity",
+      "title": {
+        "en": "US–A-share common size × average traded value sample support",
+        "zh": "中美共同规模×成交额样本支持"
+      },
+      "family": {
+        "en": "Sample definitions and descriptive support",
+        "zh": "样本定义与描述性支持"
+      },
+      "sourcePath": "web/public/data/liquidity/common-support-grid.json",
+      "url": "https://github.com/runchengxie/quant-market-research/blob/e29d6e79c2267ec2d572ed4641422a883c25f711/web/public/data/liquidity/common-support-grid.json",
+      "revision": "e29d6e79c2267ec2d572ed4641422a883c25f711",
+      "sha256": "dd70de565516cff373514f5cb8d17ebbf0cdc070352716f3c685a2f4796a9290",
+      "stage": {
+        "en": "Retrospective observation counts",
+        "zh": "回溯观察数量"
+      },
+      "reviewedOn": "2026-12-01",
+      "limits": {
+        "en": "Counts of source identifiers on 1,170 common local dates; not companies, capacity, returns or a tradable universe. US average traded value proxy differs from A-share reported value.",
+        "zh": "1,170个共同本地日期上的来源标的计数，不是公司数、资金容量、收益或可交易股票池。美股成交额代理与A股报告值不同。"
+      },
+      "conclusion": {
+        "en": "Four of nine paired groups have observations every common date.",
+        "zh": "九格中有四格在两市场每个共同日都有观察样本。"
+      }
     }
   ],
   "panels": [
@@ -8693,6 +8722,200 @@
         "sampled_securities"
       ],
       "projectionSha256": "85d8c7f7afabd1765b0231940e2d61d9748f771fe4855e853cd8e2ef5ca89fdc"
+    },
+    {
+      "id": "common-support",
+      "sourceId": "common-support-grid",
+      "title": {
+        "en": "Daily observed identifiers across size and average traded value groups",
+        "zh": "规模与成交额分组的每日观察标的数"
+      },
+      "limits": {
+        "en": "2020–2024, 1,170 common local dates. Zero days always mean zero observations, independent of the selected minimum threshold. Sample counts, not money capacity.",
+        "zh": "2020至2024年，1,170个共同本地日期。零观测天数始终指样本为零的日期，不随最少标的数门槛改变。样本数量，不是资金容量。"
+      },
+      "dimensions": [
+        "market",
+        "cap_bucket",
+        "adv_bucket"
+      ],
+      "metrics": [
+        "min_daily_count",
+        "median_daily_count",
+        "empty_days"
+      ],
+      "units": {
+        "en": "Source identifiers / days with zero observations",
+        "zh": "来源标的数／零观测天数"
+      },
+      "rows": [
+        {
+          "market": "A-share",
+          "cap_bucket": 0,
+          "adv_bucket": 0,
+          "min_daily_count": 0,
+          "median_daily_count": 0,
+          "empty_days": 1038
+        },
+        {
+          "market": "A-share",
+          "cap_bucket": 0,
+          "adv_bucket": 1,
+          "min_daily_count": 0,
+          "median_daily_count": 0,
+          "empty_days": 973
+        },
+        {
+          "market": "A-share",
+          "cap_bucket": 0,
+          "adv_bucket": 2,
+          "min_daily_count": 0,
+          "median_daily_count": 0,
+          "empty_days": 1163
+        },
+        {
+          "market": "A-share",
+          "cap_bucket": 1,
+          "adv_bucket": 0,
+          "min_daily_count": 0,
+          "median_daily_count": 8,
+          "empty_days": 197
+        },
+        {
+          "market": "A-share",
+          "cap_bucket": 1,
+          "adv_bucket": 1,
+          "min_daily_count": 703,
+          "median_daily_count": 1502,
+          "empty_days": 0
+        },
+        {
+          "market": "A-share",
+          "cap_bucket": 1,
+          "adv_bucket": 2,
+          "min_daily_count": 542,
+          "median_daily_count": 925,
+          "empty_days": 0
+        },
+        {
+          "market": "A-share",
+          "cap_bucket": 2,
+          "adv_bucket": 0,
+          "min_daily_count": 0,
+          "median_daily_count": 0,
+          "empty_days": 1008
+        },
+        {
+          "market": "A-share",
+          "cap_bucket": 2,
+          "adv_bucket": 1,
+          "min_daily_count": 41,
+          "median_daily_count": 299,
+          "empty_days": 0
+        },
+        {
+          "market": "A-share",
+          "cap_bucket": 2,
+          "adv_bucket": 2,
+          "min_daily_count": 1027,
+          "median_daily_count": 1572,
+          "empty_days": 0
+        },
+        {
+          "market": "US",
+          "cap_bucket": 0,
+          "adv_bucket": 0,
+          "min_daily_count": 217,
+          "median_daily_count": 824.5,
+          "empty_days": 0
+        },
+        {
+          "market": "US",
+          "cap_bucket": 0,
+          "adv_bucket": 1,
+          "min_daily_count": 54,
+          "median_daily_count": 92,
+          "empty_days": 0
+        },
+        {
+          "market": "US",
+          "cap_bucket": 0,
+          "adv_bucket": 2,
+          "min_daily_count": 6,
+          "median_daily_count": 20,
+          "empty_days": 0
+        },
+        {
+          "market": "US",
+          "cap_bucket": 1,
+          "adv_bucket": 0,
+          "min_daily_count": 232,
+          "median_daily_count": 577,
+          "empty_days": 0
+        },
+        {
+          "market": "US",
+          "cap_bucket": 1,
+          "adv_bucket": 1,
+          "min_daily_count": 645,
+          "median_daily_count": 770,
+          "empty_days": 0
+        },
+        {
+          "market": "US",
+          "cap_bucket": 1,
+          "adv_bucket": 2,
+          "min_daily_count": 79,
+          "median_daily_count": 137,
+          "empty_days": 0
+        },
+        {
+          "market": "US",
+          "cap_bucket": 2,
+          "adv_bucket": 0,
+          "min_daily_count": 10,
+          "median_daily_count": 62,
+          "empty_days": 0
+        },
+        {
+          "market": "US",
+          "cap_bucket": 2,
+          "adv_bucket": 1,
+          "min_daily_count": 53,
+          "median_daily_count": 330,
+          "empty_days": 0
+        },
+        {
+          "market": "US",
+          "cap_bucket": 2,
+          "adv_bucket": 2,
+          "min_daily_count": 1449,
+          "median_daily_count": 1847,
+          "empty_days": 0
+        }
+      ],
+      "dimensionValues": {
+        "cap_bucket": {
+          "0": "<$100m",
+          "1": "$100m–<$1bn",
+          "2": "≥$1bn"
+        },
+        "adv_bucket": {
+          "0": "<$1m",
+          "1": "$1m–<$10m",
+          "2": "≥$10m"
+        }
+      },
+      "sourceRowsPath": "cells",
+      "rowFields": [
+        "market",
+        "cap_bucket",
+        "adv_bucket",
+        "min_daily_count",
+        "median_daily_count",
+        "empty_days"
+      ],
+      "projectionSha256": "9ac6f6d01aff8bb26e7b6f7ea51ef2569aca50cf17bc4a3a19dd51b492b59d25"
     }
   ],
   "inventoryReviewedOn": "2026-11-27"

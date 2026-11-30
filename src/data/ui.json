@@ -1574,5 +1574,85 @@
   "entryAxisNote": {
     "en": "Each selected path resets the date and return ranges. Compare the stated calendar-day waits, not the drawn line lengths. Only archived observation dates are shown.",
     "zh": "切换路径时，日期与收益范围会重新缩放。比较等待要看列出的日历天，不能看画出的线长。图中只显示归档观测日期。"
+  },
+  "supportTitle": {
+    "en": "Which size and average traded value groups have samples in both markets every day?",
+    "zh": "哪些规模与成交额分组，两市场每天都有样本？"
+  },
+  "supportThreshold": {
+    "en": "Minimum identifiers each day",
+    "zh": "每天最少观察标的数"
+  },
+  "supportMinimum": {
+    "en": "Minimum daily count",
+    "zh": "每日最少标的数"
+  },
+  "supportMedian": {
+    "en": "Median daily count",
+    "zh": "每日标的数中位数"
+  },
+  "supportEmpty": {
+    "en": "Days with zero observations",
+    "zh": "零观测天数"
+  },
+  "supportBoundary": {
+    "en": "Sample counts, not investable capital. US average traded value is a proxy; A-share average traded value is reported.",
+    "zh": "样本数量，不是可投入资金；美股成交额为代理，A股为报告值。"
+  },
+  "supportYes": {
+    "en": "Meets threshold in both markets every day",
+    "zh": "两市场每天均达到门槛"
+  },
+  "supportNo": {
+    "en": "Below threshold in at least one market",
+    "zh": "至少一个市场有日期未达到门槛"
+  },
+  "supportCommonDates": {
+    "en": "common trading dates",
+    "zh": "两市场共同交易日"
+  },
+  "supportCap": {
+    "en": "Market capitalization (USD)",
+    "zh": "总市值（美元）"
+  },
+  "supportAdv": {
+    "en": "Prior 20-session average traded value (USD/day)",
+    "zh": "此前20个交易日平均成交额（美元）"
+  },
+  "atlasField_cap_bucket": {
+    "en": "Total capitalization (USD)",
+    "zh": "总市值（美元）"
+  },
+  "atlasField_adv_bucket": {
+    "en": "Prior 20-session average traded value (USD/day)",
+    "zh": "此前20日平均成交额（美元/日）"
+  },
+  "atlasField_min_daily_count": {
+    "en": "Minimum daily identifier count",
+    "zh": "每日最少观察标的数"
+  },
+  "atlasField_median_daily_count": {
+    "en": "Median daily identifier count",
+    "zh": "每日观察标的数中位数"
+  },
+  "atlasField_empty_days": {
+    "en": "Days with zero observations",
+    "zh": "零观测天数"
+  },
+  "supportCellHelp": {
+    "en": "Each cell shows the minimum daily observed count: US · A-share. Scroll sideways for all columns.",
+    "zh": "每格显示每日最少观察标的数：美股 · A股。可横向滚动查看所有列。"
+  },
+  "supportCountLabel": {
+    "en": "groups meet this daily minimum in both markets",
+    "zh": "格在两市场每天均达到这一门槛"
+  },
+  "supportUSShort": {
+    "en": "US",
+    "zh": "美股"
+  },
+  "supportAShareShort": {
+    "en": "A-share",
+    "zh": "A股"
   }
 }

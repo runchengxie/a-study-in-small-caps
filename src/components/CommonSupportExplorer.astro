@@ -1,0 +1,58 @@
+---
+import Text from './Text.astro';
+import SourceInfo from './SourceInfo.astro';
+import {supportGrid, type SupportData} from '../lib/common-support';
+interface Props {data:SupportData;}
+const {data}=Astro.props;
+const grid=supportGrid(data,1);
+const cap=['<$100m','$100m–<$1bn','≥$1bn'];
+const adv=['<$1m','$1m–<$10m','≥$10m'];
+---
+<section data-common-support class="support-view">
+<h3><Text k="supportTitle"/></h3>
+<p><strong>{data.common_date_count.toLocaleString('en-US')}</strong> <Text k="supportCommonDates"/></p>
+<p data-support-period>{data.period?.common_start} – {data.period?.common_end}</p>
+<p role="status" aria-live="polite"><strong data-support-count>{grid.filter(c=>c.supported).length} / 9</strong> <Text k="supportCountLabel"/></p>
+<label><Text k="supportThreshold"/> <select data-support-threshold disabled>{[1,50,150].map(n=><option value={n}>{n}</option>)}</select></label>
+<p class="small muted"><Text k="supportCellHelp"/></p>
+<div class="table-scroll support-grid-scroll"><table class="support-grid"><caption><Text k="supportCap"/> × <Text k="supportAdv"/></caption><thead><tr><th scope="col"><Text k="supportCap"/></th>{adv.map(v=><th scope="col">{v}</th>)}</tr></thead><tbody>{cap.map((v,c)=><tr><th scope="row">{v}</th>{adv.map((_,a)=><td><button type="button" disabled data-support-cell={`${c}:${a}`} aria-pressed={c===1&&a===1?'true':'false'}><span>{v} / {adv[a]}</span><br/><span data-support-minima><Text k="supportUSShort"/> {grid[c*3+a].markets.US.min_daily_count.toLocaleString('en-US')} · <Text k="supportAShareShort"/> {grid[c*3+a].markets['A-share'].min_daily_count.toLocaleString('en-US')}</span><br/><span data-support-status><Text k={grid[c*3+a].supported?"supportYes":"supportNo"}/></span></button></td>)}</tr>)}</tbody></table></div>
+<p data-support-selected>{cap[1]} / {adv[1]}</p>
+<div class="table-scroll"><table><thead><tr><th><Text k="market"/></th><th><Text k="supportMinimum"/></th><th><Text k="supportMedian"/></th><th><Text k="supportEmpty"/></th></tr></thead><tbody data-support-details>{(['US','A-share'] as const).map(m=>{const row=grid[4].markets[m];return <tr><td><Text k={m}/></td><td>{row.min_daily_count.toLocaleString('en-US')}</td><td>{row.median_daily_count.toLocaleString('en-US')}</td><td>{row.empty_days.toLocaleString('en-US')} / {data.common_date_count.toLocaleString('en-US')}</td></tr>;})}</tbody></table></div>
+<p class="boundary-note"><Text k="supportBoundary"/></p>
+<SourceInfo ids={["SRC-COMMON-SUPPORT"]}/>
+<script type="application/json" data-support-data set:html={JSON.stringify(data).replace(/</g,'\\u003c')}/>
+</section>
+<script>
+import {supportGrid, type SupportData} from '../lib/common-support';
+import {text,format} from '../lib/i18n';
+for(const root of document.querySelectorAll<HTMLElement>('[data-common-support]')){
+ const data=JSON.parse(root.querySelector('[data-support-data]')!.textContent!) as SupportData;
+ const threshold=root.querySelector<HTMLSelectElement>('[data-support-threshold]')!;
+ threshold.disabled=false;
+ for(const button of root.querySelectorAll<HTMLButtonElement>('[data-support-cell]'))button.disabled=false;
+ let selected='1:1';
+ const render=()=>{
+  const grid=supportGrid(data,Number(threshold.value));
+  root.querySelector('[data-support-count]')!.textContent=`${format(grid.filter(c=>c.supported).length)} / ${format(grid.length)}`;
+  for(const button of root.querySelectorAll<HTMLButtonElement>('[data-support-cell]')){
+   const cell=grid.find(c=>`${c.cap_bucket}:${c.adv_bucket}`===button.dataset.supportCell)!;
+   button.setAttribute('aria-pressed',String(button.dataset.supportCell===selected));
+   button.dataset.supported=String(cell.supported);
+   button.querySelector('[data-support-minima]')!.textContent=`${text('supportUSShort')} ${format(cell.markets.US.min_daily_count)} · ${text('supportAShareShort')} ${format(cell.markets['A-share'].min_daily_count)}`;
+   button.querySelector('[data-support-status]')!.textContent=text(cell.supported?'supportYes':'supportNo');
+  }
+  const cell=grid.find(c=>`${c.cap_bucket}:${c.adv_bucket}`===selected)!;
+  root.querySelector('[data-support-selected]')!.textContent=root.querySelector(`[data-support-cell="${selected}"] span`)!.textContent;
+  root.querySelector('[data-support-details]')!.replaceChildren(...(['US','A-share'] as const).map(m=>{
+   const row=cell.markets[m],tr=document.createElement('tr');
+   for(const v of [text(m),format(row.min_daily_count),format(row.median_daily_count),`${format(row.empty_days)} / ${format(data.common_date_count)}`]){const td=document.createElement('td');td.textContent=v;tr.append(td);}return tr;
+  }));
+ };
+ threshold.addEventListener('change',render);
+ for(const button of root.querySelectorAll<HTMLButtonElement>('[data-support-cell]'))button.addEventListener('click',()=>{selected=button.dataset.supportCell!;render();});
+ document.addEventListener('research:locale',render);render();
+}
+</script>
+<style>
+.support-grid-scroll{max-height:none}.support-view{margin:2rem 0;padding:1.25rem;border:1px solid var(--line);background:var(--panel)}table{width:100%;margin:1rem 0}th,td{text-align:left;padding:.5rem}.support-grid{min-width:600px}.support-grid button{width:100%;text-align:left;padding:.6rem;background:transparent;color:inherit;border:1px solid var(--line);cursor:pointer}.support-grid button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}.support-grid button[data-supported=true]{background:var(--panel-alt,var(--panel))}.support-grid button span:first-child{font-weight:600}@media(max-width:600px){.support-view{padding:.75rem}}
+</style>
