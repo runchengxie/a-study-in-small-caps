@@ -1314,5 +1314,17 @@
   "sectionNavigation": {
     "en": "Section navigation",
     "zh": "栏目导航"
+  },
+  "navTopics": {
+    "en": "Investigations",
+    "zh": "专题研究"
+  },
+  "navLiterature": {
+    "en": "Literature & background",
+    "zh": "文献与背景"
+  },
+  "navMethods": {
+    "en": "Methods & data",
+    "zh": "方法与数据"
   }
 }
