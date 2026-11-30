@@ -4501,7 +4501,7 @@
         "en": "Entry losses and recovery: frozen NAV summary",
         "zh": "买入日亏损与回本：冻结净值汇总"
       },
-      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/main/public/evidence/entry-recovery-summary.json",
+      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/c5eaa006e22a9f94da6aa16d5068887ffda86055/public/evidence/entry-recovery-summary.json",
       "sha256": "ab6f0c11b620957e3ae64a2b2f0edff1229ae0922ae7cb1e57719b61dcf774cf",
       "revision": "208f3a412de42927eb2e4d1d62caba6fdcd0f371",
       "dataCutoff": "2026-09-04",
@@ -4510,7 +4510,8 @@
       "scope": {
         "en": "Independent deterministic diagnostic of the unchanged 400-name public NAV (SHA256 9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e).2838 entries: 2822 first future touches, 16 censored. Revision208f3a4 identifies the inspected calculation-provider/source copy, not an original portfolio run. Original NAV edition6c4a09f and SRC-NAV remain separate. All rows were checked by an independent naive forward scan. No new price history, costs or account certification.",
         "zh": "对原样保留的400只股票公开净值作独立确定性诊断，输入SHA256 9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e。2838个买入日：2822个此后首次触点，16个右截尾。修订208f3a4标识核查的计算提供方／来源副本，不是原始组合运行。原净值版本6c4a09f与SRC-NAV分别保留。全部记录经独立朴素前向扫描核对；没有新增价格历史、成本或账户认证。"
-      }
+      },
+      "publicationRevision": "c5eaa006e22a9f94da6aa16d5068887ffda86055"
     },
     {
       "id": "SRC-ENTRY-RECOVERY-ROWS-20261130",
@@ -4518,7 +4519,7 @@
         "en": "All 2838 entry-date outcomes",
         "zh": "全部2838个买入日结果"
       },
-      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/main/public/evidence/entry-recovery-entries.json",
+      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/c5eaa006e22a9f94da6aa16d5068887ffda86055/public/evidence/entry-recovery-entries.json",
       "sha256": "bc13acabdfbd15856b0aebb53d3198eb67de3b3a9c73ad954433e2b020be7417",
       "revision": "208f3a412de42927eb2e4d1d62caba6fdcd0f371",
       "dataCutoff": "2026-09-04",
@@ -4527,7 +4528,8 @@
       "scope": {
         "en": "Independent deterministic diagnostic of the unchanged 400-name public NAV (SHA256 9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e).2838 entries: 2822 first future touches, 16 censored. Revision208f3a4 identifies the inspected calculation-provider/source copy, not an original portfolio run. Original NAV edition6c4a09f and SRC-NAV remain separate. All rows were checked by an independent naive forward scan. No new price history, costs or account certification.",
         "zh": "对原样保留的400只股票公开净值作独立确定性诊断，输入SHA256 9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e。2838个买入日：2822个此后首次触点，16个右截尾。修订208f3a4标识核查的计算提供方／来源副本，不是原始组合运行。原净值版本6c4a09f与SRC-NAV分别保留。全部记录经独立朴素前向扫描核对；没有新增价格历史、成本或账户认证。"
-      }
+      },
+      "publicationRevision": "c5eaa006e22a9f94da6aa16d5068887ffda86055"
     },
     {
       "id": "SRC-RECOVERY-PROVIDER-20261130",
