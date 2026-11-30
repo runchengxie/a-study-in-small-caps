@@ -1,11 +1,14 @@
 ---
+import ComparisonContext from './ComparisonContext.astro';
 import Text from './Text.astro';
 import ChartLegend from './ChartLegend.astro';
 import SourceInfo from './SourceInfo.astro';
 import ui from '../data/diagnostic-ui.json';
 import data from '../../public/evidence/nav-diagnostics.json';
 ---
-<section class="evidence-section" id="nav-diagnostics"><h2><Text value={ui.title}/></h2><p class="boundary-note"><Text value={ui.scope}/></p><label><Text value={ui.metric}/><select id="diagnostic-metric">{(['minimum','maximum','negativeFraction'] as const).map(key=><option value={key} data-en={ui[key].en} data-zh={ui[key].zh}>{ui[key].en}</option>)}</select></label><ChartLegend/><div id="diagnostic-chart" class="chart"></div><div class="table-scroll"><table><thead><tr>{['sessions','observations','worstStart','worstEnd','value'].map(key=><th><Text value={ui[key as keyof typeof ui]}/></th>)}</tr></thead><tbody id="diagnostic-data">{data.rolling.map(row=><tr><td>{row.sessions}</td><td>{row.observations}</td><td>{row.worstStart}</td><td>{row.worstEnd}</td><td>{(row.minimum*100).toFixed(2)}%</td></tr>)}</tbody></table></div><SourceInfo ids={['SRC-NAV-DIAG']}/></section>
+<section class="evidence-section" id="nav-diagnostics">
+<ComparisonContext kind="nav"/>
+<h2><Text value={ui.title}/></h2><p class="boundary-note"><Text value={ui.scope}/></p><label><Text value={ui.metric}/><select id="diagnostic-metric">{(['minimum','maximum','negativeFraction'] as const).map(key=><option value={key} data-en={ui[key].en} data-zh={ui[key].zh}>{ui[key].en}</option>)}</select></label><ChartLegend/><div id="diagnostic-chart" class="chart"></div><div class="table-scroll"><table><thead><tr>{['sessions','observations','worstStart','worstEnd','value'].map(key=><th><Text value={ui[key as keyof typeof ui]}/></th>)}</tr></thead><tbody id="diagnostic-data">{data.rolling.map(row=><tr><td>{row.sessions}</td><td>{row.observations}</td><td>{row.worstStart}</td><td>{row.worstEnd}</td><td>{(row.minimum*100).toFixed(2)}%</td></tr>)}</tbody></table></div><SourceInfo ids={['SRC-NAV-DIAG']}/></section>
 <script>
 import {bindBarGrowth} from '../lib/chart-growth';
 import data from '../../public/evidence/nav-diagnostics.json';

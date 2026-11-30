@@ -1,4 +1,5 @@
 ---
+import ComparisonContext from './ComparisonContext.astro';
 import Text from './Text.astro';
 import Option from './Option.astro';
 import SourceInfo from './SourceInfo.astro';
@@ -17,6 +18,8 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
 const upstream='https://github.com/runchengxie/quant-market-research/blob/4daf84e8a3f830e527a9119d5d8d823e9fe770a1/docs/';
 ---
 <section id="historical-execution-costs" class="execution-evidence section" data-execution-cost-evidence aria-labelledby="execution-evidence-title">
+<ComparisonContext kind={'book-cost'}/>
+
 <Heading id="execution-evidence-title"><Text value={titleCopy}/></Heading><p><Text value={ui.intro}/></p>
 <fieldset disabled class="cost-evidence-controls"><label><Text value={ui.side}/><select data-cost-evidence="side"><Option value="buy" text={ui.buy}/><Option value="sell" text={ui.sell}/></select></label><label><Text value={ui.quantile}/><select data-cost-evidence="quantile">{(['p50','p90','p95'] as const).map(q=><Option value={q} text={ui[q]}/>)}</select></label></fieldset>
 <p class="small muted"><Text value={ui.sample}/></p>

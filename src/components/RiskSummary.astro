@@ -1,10 +1,13 @@
 ---
+import ComparisonContext from './ComparisonContext.astro';
 import Text from './Text.astro';
 import SourceInfo from './SourceInfo.astro';
 import ui from '../data/essay-ui.json';
 import evidence from '../data/evidence.json';
 ---
-<section class="essay-risk" aria-labelledby="essay-risk-title"><h3 id="essay-risk-title"><Text value={ui.riskTitle}/></h3><p class="boundary-note"><Text value={ui.riskScope}/></p><label><Text value={ui.count}/><select id="essay-risk-count">{evidence.microcap.summary.map(r=><option value={r.count} selected={r.count===400}>{r.count}</option>)}</select></label><div id="essay-risk-chart"></div><p class="small muted"><Text value={ui.figureHelp}/></p><div class="table-scroll"><table><thead><tr><th><Text value={ui.count}/></th><th><Text value={ui.drawdown}/></th><th><Text value={ui.underwater}/></th></tr></thead><tbody>{evidence.microcap.summary.map(r=><tr><td>{r.count}</td><td>{(r.maxDrawdown*100).toFixed(2)}%</td><td>{r.longestUnderwater}</td></tr>)}</tbody></table></div><SourceInfo ids={[evidence.microcap.summarySourceId]}/></section>
+<section class="essay-risk" aria-labelledby="essay-risk-title">
+<ComparisonContext kind={'risk'}/>
+<h3 id="essay-risk-title"><Text value={ui.riskTitle}/></h3><p class="boundary-note"><Text value={ui.riskScope}/></p><label><Text value={ui.count}/><select id="essay-risk-count">{evidence.microcap.summary.map(r=><option value={r.count} selected={r.count===400}>{r.count}</option>)}</select></label><div id="essay-risk-chart"></div><p class="small muted"><Text value={ui.figureHelp}/></p><div class="table-scroll"><table><thead><tr><th><Text value={ui.count}/></th><th><Text value={ui.drawdown}/></th><th><Text value={ui.underwater}/></th></tr></thead><tbody>{evidence.microcap.summary.map(r=><tr><td>{r.count}</td><td>{(r.maxDrawdown*100).toFixed(2)}%</td><td>{r.longestUnderwater}</td></tr>)}</tbody></table></div><SourceInfo ids={[evidence.microcap.summarySourceId]}/></section>
 <script>
 import data from '../data/evidence.json';import ui from '../data/essay-ui.json';import {local,format} from '../lib/i18n';
 const field=document.querySelector<HTMLSelectElement>('#essay-risk-count')!;

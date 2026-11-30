@@ -1,4 +1,6 @@
 ---
+import reading from '../../data/research-reading.json';
+import ResearchReadingPath from '../../components/ResearchReadingPath.astro';
 import InvestigationInstrument from '../../components/InvestigationInstrument.astro';
 import Site from '../../layouts/Site.astro';
 import Text from '../../components/Text.astro';
@@ -22,9 +24,15 @@ const readingTime={en:essayUI.readingTime.en.replace('{minutes}',String(minutes.
   <p class="lead"><Text value={chapter.question}/></p>
   <p class="essay-reading-time"><Text value={readingTime}/></p>
   <div class="finding"><span class="eyebrow"><Text k="current"/></span><p><Text value={chapter.conclusion}/></p></div>
+  <dl class="chapter-summary" data-chapter-summary={chapter.id}>
+   <div><dt><Text value={reading.labels.scope}/></dt><dd><Text value={reading.chapters[chapter.id as keyof typeof reading.chapters].scope}/></dd></div>
+   <div><dt><Text value={reading.labels.stage}/></dt><dd><Text k={chapter.stage==='methods'?'methodsStage':chapter.stage}/></dd></div>
+   <div><dt><Text value={reading.labels.question}/></dt><dd><a href="#next"><Text value={chapter.nextSteps[0]}/></a></dd></div>
+  </dl>
  </header>
  <p class="chapter-guide"><a href={`${base}reading-guide/`}><Text value={focusUI.readingGuide}/> →</a></p>
  {chapter.id==='INV-009'&&<p><a href={`${base}investigations/targets-shares-and-cash/`}><Text value={focusUI.related}/> →</a></p>}
+ <ResearchReadingPath compact current={chapter.id}/>
  <div class="article-layout">
   <aside class="article-nav" aria-label="Chapter sections" data-aria="chapterSections">
    {chapter.sections.map(section=><a href={`#${section.id}`}><Text value={section.title}/></a>)}
@@ -49,4 +57,4 @@ const readingTime={en:essayUI.readingTime.en.replace('{minutes}',String(minutes.
   </article>
  </div>
 </Site>
-<style>.chapter-guide{max-width:720px;margin:2rem auto;font-size:13px}.essay-reading-time{font-size:13px;color:var(--muted);margin:1rem 0 2rem}.essay-opening{margin-bottom:3rem}.essay-opening:empty{display:none}.essay-opening p:first-child{font-size:1.15em;line-height:1.85}.investigation-essay :global(.essay-instrument),.investigation-essay :global(.essay-risk),.investigation-essay :global(.path-lab),.investigation-essay :global(.research-focus){font-family:Inter,'Noto Sans SC',system-ui,sans-serif}.investigation-essay :global(select),.investigation-essay :global(input){font-family:inherit}.investigation-essay :global(.boundary-note){font-size:.85rem;line-height:1.8}@media(max-width:600px){.essay-opening p:first-child{font-size:1.05em}}</style>
+<style>.chapter-summary{max-width:850px;margin:1.5rem 0;font:14px/1.8 system-ui,sans-serif}.chapter-summary>div{display:grid;grid-template-columns:150px 1fr;gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--line)}.chapter-summary dt{font-weight:600;color:var(--muted)}.chapter-summary dd{margin:0;overflow-wrap:anywhere}@media(max-width:600px){.chapter-summary>div{grid-template-columns:1fr;gap:.2rem}}.chapter-guide{max-width:720px;margin:2rem auto;font-size:13px}.essay-reading-time{font-size:13px;color:var(--muted);margin:1rem 0 2rem}.essay-opening{margin-bottom:3rem}.essay-opening:empty{display:none}.essay-opening p:first-child{font-size:1.15em;line-height:1.85}.investigation-essay :global(.essay-instrument),.investigation-essay :global(.essay-risk),.investigation-essay :global(.path-lab),.investigation-essay :global(.research-focus){font-family:Inter,'Noto Sans SC',system-ui,sans-serif}.investigation-essay :global(select),.investigation-essay :global(input){font-family:inherit}.investigation-essay :global(.boundary-note){font-size:.85rem;line-height:1.8}@media(max-width:600px){.essay-opening p:first-child{font-size:1.05em}}</style>
