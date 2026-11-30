@@ -1298,5 +1298,21 @@
   "dateRangeTo": {
     "en": "to",
     "zh": "至"
+  },
+  "navHome": {
+    "en": "Home",
+    "zh": "首页"
+  },
+  "navResearch": {
+    "en": "Research",
+    "zh": "研究"
+  },
+  "navCharts": {
+    "en": "Charts",
+    "zh": "图表探索"
+  },
+  "sectionNavigation": {
+    "en": "Section navigation",
+    "zh": "栏目导航"
   }
 }
