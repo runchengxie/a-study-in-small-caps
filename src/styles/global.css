@@ -72,6 +72,6 @@ svg[data-chart-motion] :is(path,rect,circle,polyline):hover:not(defs *) { filter
 .site-header{padding-top:18px}.masthead{padding-bottom:12px}.brand{font-size:20px}.monogram{width:44px;height:44px;font-size:34px}.brand small{font-size:10px}
 .site-header nav,.cover-page .site-header nav{gap:clamp(16px,3vw,28px);padding:10px 0;font-size:13px;line-height:24px}
 .site-header nav a[data-active=true]{color:var(--accent);font-weight:700}
-.section-nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding:16px 0 0;font-size:13px;line-height:24px}.section-nav a{text-decoration:none;color:var(--muted)}.section-nav a[aria-current=page]{color:var(--accent);font-weight:700}
+.section-nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding:16px 0 0;font-size:13px;line-height:24px}.section-nav a{text-decoration:none;color:var(--muted)}.section-nav a[aria-current]{color:var(--accent);font-weight:700}
 .cover-page .site-header{height:108px;padding-top:18px}.cover-page .masthead{padding-bottom:10px}.cover-page .hero.ef-pwave{height:calc(100svh - 108px)}
 @media(max-width:700px){.site-header nav,.cover-page .site-header nav{gap:18px;overflow-x:auto}.site-header nav a{flex-shrink:0}.cover-page .site-header{height:108px}.cover-page .hero.ef-pwave{height:calc(100svh - 108px)}}
