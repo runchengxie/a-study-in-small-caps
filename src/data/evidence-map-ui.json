@@ -1,0 +1,333 @@
+{
+  "evidence": {
+    "caption": {
+      "en": "Which result answers which question?",
+      "zh": "不同结果分别回答什么问题？"
+    },
+    "columns": [
+      {
+        "en": "Study and support",
+        "zh": "研究与样本"
+      },
+      {
+        "en": "Clock and quantity",
+        "zh": "时钟与计量"
+      },
+      {
+        "en": "Current result",
+        "zh": "现有结论"
+      },
+      {
+        "en": "What remains open",
+        "zh": "尚待解决"
+      }
+    ],
+    "rows": [
+      {
+        "id": "exposures",
+        "cells": [
+          {
+            "en": "134 shared formations · Jun 2015–Jul 2026; archived cohorts",
+            "zh": "134个共同形成日，2015年6月至2026年7月；归档分组"
+          },
+          {
+            "en": "Raw and residual signals select their own finite-score support. Exposures are full-cross-section SD units; local reference subtracts the cohort mean without rescaling.",
+            "zh": "原始与残差信号各自筛选有效评分。暴露以全截面标准差计量；组内参照只减去组均值。"
+          },
+          {
+            "en": "Selecting more names reduces weight concentration but leaves common style exposure. Removing a broad linear relation does not neutralize the selected tail.",
+            "zh": "增加股票数量可降低权重集中度，但共同风格暴露仍在。全截面线性残差化后，入选尾部未必保持中性。"
+          },
+          {
+            "en": "No later status mask, complete historical industry coverage, return attribution or risk forecast. Missing descriptors stay unknown.",
+            "zh": "未套用后续状态筛选；历史行业覆盖、收益归因与风险预测仍待补齐。缺失描述符保留为未知。"
+          }
+        ],
+        "sourceIds": [
+          "SRC-STYLE-BREADTH-20261128",
+          "SRC-STYLE-EXPOSURES"
+        ]
+      },
+      {
+        "id": "controlled-gross",
+        "cells": [
+          {
+            "en": "86 formations · May 2019–Jun 2026; positive PE and common controls",
+            "zh": "86个形成日，2019年5月至2026年6月；正PE且控制数据齐备"
+          },
+          {
+            "en": "Prior 60-session stock turnover; gross monthly low-minus-high groups. Controls re-rank names.",
+            "zh": "此前60个交易日个股换手；月度低减高分组毛收益。控制后重新排序。"
+          },
+          {
+            "en": "Raw spread 1.3821 percentage points/month; full controls and regrouping 1.2001. This is a repeatedly examined historical association.",
+            "zh": "原始月均收益差1.3821个百分点；完整控制并重新分组后为1.2001。属于反复查看过的历史关联。"
+          },
+          {
+            "en": "Membership changes prevent additive factor attribution. No untouched holdout or matched long-only net ledger; 120-session replay remains unresolved.",
+            "zh": "成员变化使阶段差不能相加为因子贡献。尚无未查看测试段或匹配多头净账本；120日重放差异仍未解决。"
+          }
+        ],
+        "sourceIds": [
+          "SRC-LOW-TURNOVER-METHODS"
+        ]
+      },
+      {
+        "id": "actual-size",
+        "cells": [
+          {
+            "en": "135 formations · Apr 2015–Jun 2026; actual total-cap quintiles",
+            "zh": "135个形成日，2015年4月至2026年6月；实际总市值五分组"
+          },
+          {
+            "en": "Strict prior-1/20/60 exchange sessions; next-session adjusted open to next formation adjusted close. July 2026 formation censored.",
+            "zh": "严格使用此前1／20／60个交易日；下一交易日复权开盘至下次形成日复权收盘。2026年7月形成组截尾。"
+          },
+          {
+            "en": "No established extra smallest-quintile benefit. 60-session interaction −0.7956 percentage points/month; paired 95% interval −2.2327 to +0.6184.",
+            "zh": "尚未建立最小市值组的额外增强。60日版本交叉差月均−0.7956个百分点；配对95%区间−2.2327至+0.6184。"
+          },
+          {
+            "en": "Reconstructed eligibility is not revision-safe PIT. Returns condition on observed endpoints; missing members remain in coverage. No corporate-action, fee or failed-order ledger.",
+            "zh": "资格为重建数据，未通过历史修订安全认证。收益以端点可得为条件，缺失成员保留在覆盖分母中。未纳入权益、费用与失败订单账本。"
+          }
+        ],
+        "sourceIds": [
+          "SRC-SIZE-TURNOVER-METHODS",
+          "SRC-SIZE-TURNOVER-20261130"
+        ]
+      },
+      {
+        "id": "legacy-size",
+        "cells": [
+          {
+            "en": "136 legacy formations · Mar 2015–Jun 2026; endpoint Jul 2026",
+            "zh": "136个历史形成日，2015年3月至2026年6月；收益终点2026年7月"
+          },
+          {
+            "en": "Conditional monthly size/turnover contrasts on their stated common support; HAC-lag-3 intervals. Distinct from the strict-lag 135-period design.",
+            "zh": "条件月度规模／换手对照使用各自注明的共同样本；区间为HAC滞后3阶。与严格滞后的135期设计不同。"
+          },
+          {
+            "en": "Retained as source history; no combined estimate is formed here.",
+            "zh": "作为来源历史保留，此处不合并估计。"
+          },
+          {
+            "en": "Do not splice with the 86- or 135-period returns, or subtract a 134-date exposure to infer alpha.",
+            "zh": "不能与86或135期收益拼接，也不能用134期暴露相减推算Alpha。"
+          }
+        ],
+        "sourceIds": [
+          "SRC-ARCHIVE",
+          "SRC-ARCHIVE-EN",
+          "SRC-STYLE-BREADTH-20261128"
+        ]
+      }
+    ],
+    "links": [
+      {
+        "href": "investigations/smallcap-style-attribution/#archived-exposure-result",
+        "label": {
+          "en": "Inspect style exposures",
+          "zh": "查看风格暴露"
+        }
+      },
+      {
+        "href": "investigations/smallcap-style-attribution/#size-turnover-interaction",
+        "label": {
+          "en": "Inspect size × turnover returns and coverage",
+          "zh": "查看市值与换手收益及覆盖"
+        }
+      },
+      {
+        "href": "investigations/exit-liquidity-and-turnover/#cost-components",
+        "label": {
+          "en": "Audit direct and indirect costs",
+          "zh": "核对直接与间接成本"
+        }
+      }
+    ]
+  },
+  "costs": {
+    "caption": {
+      "en": "Cost components need a benchmark before a number",
+      "zh": "先明确基准，再讨论成本数值"
+    },
+    "columns": [
+      {
+        "en": "Component",
+        "zh": "成本类别"
+      },
+      {
+        "en": "Measure and benchmark",
+        "zh": "计量与基准"
+      },
+      {
+        "en": "Overlap to avoid",
+        "zh": "避免重复计入"
+      },
+      {
+        "en": "Next evidence needed",
+        "zh": "下一步所需证据"
+      }
+    ],
+    "rows": [
+      {
+        "id": "explicit",
+        "cells": [
+          {
+            "en": "Commissions, taxes and exchange / clearing fees",
+            "zh": "佣金、税与交易／结算费用"
+          },
+          {
+            "en": "Cash charged on executed trades under a dated market-, venue-, side- and account-specific tariff; retain minimum commissions.",
+            "zh": "按成交及当期市场、场所、方向和账户收费规则记录现金费用，保留最低佣金。"
+          },
+          {
+            "en": "Check whether the broker total already includes exchange or clearing charges. A universal bp fee is not established.",
+            "zh": "先核对券商汇总是否已含交易或结算费。尚无通用基点费率。"
+          },
+          {
+            "en": "Dated official schedules, broker contract and reconciled statements. No current tariff is asserted here.",
+            "zh": "当期官方费表、券商合同和对账单。本表不宣称现行费率。"
+          }
+        ],
+        "sourceIds": []
+      },
+      {
+        "id": "spread-slippage",
+        "cells": [
+          {
+            "en": "Spread and slippage",
+            "zh": "价差与滑点"
+          },
+          {
+            "en": "Signed fill-price deviation from a declared decision or arrival midpoint, VWAP or other benchmark; specify currency/share or bp of stated notional.",
+            "zh": "成交价相对指定决策／到达中间价、VWAP或其他基准的有方向偏离，注明每股金额或相对指定名义金额的基点。"
+          },
+          {
+            "en": "Slippage can already contain spread, depth, impact and market movement. Static depth VWAP versus midpoint already contains spread.",
+            "zh": "滑点可能已经包含价差、深度、冲击及行情变化。静态深度成交均价相对中间价已经包含价差。"
+          },
+          {
+            "en": "Time-aligned fills and benchmark prices with quote age, side and covered quantity. Current book costs are conditional on full depth.",
+            "zh": "对齐成交与基准时钟，记录报价年龄、方向和覆盖数量。现有盘口成本仅统计显示深度足够的订单。"
+          }
+        ],
+        "sourceIds": [
+          "SRC-EXECUTION-COSTS"
+        ]
+      },
+      {
+        "id": "impact",
+        "cells": [
+          {
+            "en": "Temporary and permanent impact",
+            "zh": "暂时性与永久性冲击"
+          },
+          {
+            "en": "In an execution model, temporary impact affects the trade price; permanent impact shifts the subsequent price path. They require an identified counterfactual.",
+            "zh": "执行模型中，暂时冲击影响成交价格，永久冲击改变后续价格路径；识别它们需要反事实设计。"
+          },
+          {
+            "en": "A post-trade price move also contains news and market movement. Do not add fitted impact to an all-in shortfall that already contains it.",
+            "zh": "成交后价格变化也含新闻与市场波动。全口径损耗已包含冲击时，不应再加拟合冲击。"
+          },
+          {
+            "en": "Matched orders, participation, size, volatility and state, with response horizons and uncertainty. Historical depth is not causal own impact.",
+            "zh": "匹配订单、参与率、规模、波动与市场状态，规定响应期限并报告不确定性。历史深度不等于自身因果冲击。"
+          }
+        ],
+        "sourceIds": [
+          "SRC-ALMGREN-CHRISS"
+        ]
+      },
+      {
+        "id": "delay",
+        "cells": [
+          {
+            "en": "Timing and delay",
+            "zh": "择时与延迟"
+          },
+          {
+            "en": "Separate decision → release / arrival movement from arrival → fills, with a signed benchmark convention. Delay may help or hurt.",
+            "zh": "按有方向基准，将决策至提交／到达的价格变化与到达至成交分开。延迟可能有利，也可能不利。"
+          },
+          {
+            "en": "Decision-price slippage already spans the delay. It cannot be added again to arrival shortfall without a consistent partition.",
+            "zh": "决策价滑点已跨越延迟区间。与到达价损耗合并前须先统一拆分，不能重复相加。"
+          },
+          {
+            "en": "Synchronized decision, release, arrival and fill clocks; stale-price checks. A slower policy changes holdings as well as prices.",
+            "zh": "同步决策、提交、到达与成交时钟，检查陈旧价格。较慢执行还会改变持仓。"
+          }
+        ],
+        "sourceIds": [
+          "SRC-CFA-EXECUTION"
+        ]
+      },
+      {
+        "id": "opportunity",
+        "cells": [
+          {
+            "en": "Unfilled opportunity cost",
+            "zh": "未成交机会成本"
+          },
+          {
+            "en": "Mark the unexecuted part at a predeclared horizon relative to the paper order; retain its sign, quantity and cash.",
+            "zh": "按预定终点相对纸面订单为未成交部分计价，保留符号、数量和现金。"
+          },
+          {
+            "en": "Unfilled stock is neither a zero-cost fill nor an automatic total loss. Keep terminal marks distinct from evidence of execution.",
+            "zh": "未成交既不能当作零成本成交，也不能自动计为全部损失。终点估值与成交证据分开保留。"
+          },
+          {
+            "en": "Original and cancelled quantities, fills, horizon marks, remaining positions and missing-mark policy.",
+            "zh": "原始及撤销数量、成交、终点估值、剩余持仓与缺价规则。"
+          }
+        ],
+        "sourceIds": [
+          "SRC-CFA-EXECUTION"
+        ]
+      },
+      {
+        "id": "capacity-funding",
+        "cells": [
+          {
+            "en": "Liquidity, capacity and funding",
+            "zh": "流动性、容量与资金占用"
+          },
+          {
+            "en": "Capital and liquidation horizon constrain participation, fill completion, cash and funding / borrow expense. ADV is activity, not a fill promise.",
+            "zh": "资金和退出期限约束参与率、完成比例、现金及融资／借券费用。ADV描述成交活跃度，不能保证成交。"
+          },
+          {
+            "en": "Capacity is an outcome under constraints, not another bp charge. Financing belongs in the cash ledger and must not duplicate net-account expenses.",
+            "zh": "容量是约束下的结果，不是另一项基点费用。融资记入现金账本，不能与净账户费用重复。"
+          },
+          {
+            "en": "Predefined normal / stress states, position transitions, executable access and dated funding terms. No calibrated microcap capacity is established.",
+            "zh": "预先定义正常／压力状态，保留持仓变动、可执行交易条件及当期融资条款。尚未建立校准后的微盘容量。"
+          }
+        ],
+        "sourceIds": []
+      }
+    ],
+    "links": [
+      {
+        "href": "investigations/exit-liquidity-and-turnover/#reviewed-execution-costs",
+        "label": {
+          "en": "Inspect conditional book and snapshot evidence",
+          "zh": "查看条件盘口及快照证据"
+        }
+      },
+      {
+        "href": "investigations/smallcap-style-attribution/#evidence-map",
+        "label": {
+          "en": "Compare factor-study evidence stages",
+          "zh": "比较因子研究证据阶段"
+        }
+      }
+    ]
+  }
+}

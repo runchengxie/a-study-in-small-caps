@@ -1,0 +1,21 @@
+import {test,expect} from '@playwright/test';
+test('evidence and cost maps remain readable and sourced in both locales on mobile',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('investigations/smallcap-style-attribution/');
+ const evidence=page.locator('[data-evidence-map="evidence"]');
+ await expect(evidence.locator('tbody tr')).toHaveCount(4);
+ await expect(evidence.locator('caption')).toContainText('Which result');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await page.locator('#locale-toggle').click();
+ await expect(evidence.locator('caption')).toContainText('不同结果');
+ await evidence.locator('summary').click();
+ await evidence.locator('a[href$="methods/#SRC-SIZE-TURNOVER-METHODS"]').click();
+ await expect(page.locator('#SRC-SIZE-TURNOVER-METHODS')).toBeVisible();
+ await page.goto('investigations/exit-liquidity-and-turnover/');
+ const costs=page.locator('[data-evidence-map="costs"]');
+ await expect(costs.locator('tbody tr')).toHaveCount(6);
+ await expect(costs.locator('caption')).toContainText('先明确基准');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+ await page.locator('#locale-toggle').click();
+ await expect(costs.locator('caption')).toContainText('Cost components');
+});

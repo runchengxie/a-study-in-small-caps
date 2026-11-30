@@ -1055,8 +1055,8 @@
         "zh": "小股票在下跌时有多难卖出？"
       },
       "summary": {
-        "en": "Exit research needs quote prices and displayed quantities together. A reproducible pilot and a turnover scenario identify what the next experiment must measure.",
-        "zh": "退出研究需要一起检查报价与展示数量。已有试验和换手情景明确了下一轮需要测量什么。"
+        "en": "Historical book costs are conditional; a complete exit result needs benchmark-defined shortfall, remaining inventory and dated fees.",
+        "zh": "历史盘口成本带有条件；完整退出结果需要明确损耗基准、剩余持仓与当期费用。"
       },
       "question": {
         "en": "How do spreads, available bids and the decision to rebalance affect an attempted exit?",
@@ -1076,7 +1076,7 @@
         "size"
       ],
       "stage": "methods",
-      "updated": "2026-11-28",
+      "updated": "2026-11-30",
       "claimIds": [
         "MC-C03"
       ],
@@ -1087,9 +1087,29 @@
         "SRC-BMLL-FOLLOWUP",
         "SRC-SEC-API",
         "SRC-NAV",
-        "SRC-EXECUTION-COSTS"
+        "SRC-EXECUTION-COSTS",
+        "SRC-CFA-EXECUTION",
+        "SRC-ALMGREN-CHRISS"
       ],
       "sections": [
+        {
+          "id": "cost-components",
+          "title": {
+            "en": "What cost has the evidence actually measured?",
+            "zh": "现有证据究竟测到了哪种成本？"
+          },
+          "paragraphs": [
+            {
+              "en": "The reviewed static-book study measures price concession against the contemporaneous midpoint, only when ten displayed levels cover the request. It does not measure all-in trading cost or calibrate microcap capacity. Its spread and depth are already combined; the five-minute snapshot scenarios separately retain unfinished orders. This is the useful result today: cost and completion must be read together.",
+              "zh": "已核对的静态盘口研究，以当时中间价为基准，只统计十档显示挂单足够时的价格偏离。它尚未测得全口径交易成本或校准微盘容量，其中价差与深度已经合并。五分钟快照情景另外保留未完成订单。目前可用的结论是：成本必须与完成比例一起阅读。"
+            },
+            {
+              "en": "Direct cash charges and indirect price or opportunity effects require different evidence. The table is a measurement plan, not a sum of independent surcharges. Each result must state market, observation dates, normal or stress state, side, quantity, benchmark and horizon. No universal slippage or impact constant is inferred.",
+              "zh": "直接现金费用与间接价格、机会影响需要不同证据。下表规定测量方法，各项不能直接当作独立附加费相加。每个结果都要说明市场、观测日期、正常或压力状态、方向、数量、基准及期限。这里没有推定通用滑点或冲击常数。"
+            }
+          ],
+          "instrument": "cost-map"
+        },
         {
           "id": "section-1",
           "title": {
@@ -1261,6 +1281,27 @@
             }
           ],
           "instrument": "execution-cost-evidence"
+        },
+        {
+          "id": "matched-cost-acceptance",
+          "title": {
+            "en": "The next useful test is a reconciled shortfall",
+            "zh": "下一步先核对一笔完整损耗"
+          },
+          "paragraphs": [
+            {
+              "en": "For one fixed parent order, record intended quantity Q, side s (+1 buy, −1 sell), decision midpoint Pd, arrival midpoint Pa, fills (qj, pj), horizon mark PT and direct fees F in one currency. Under a single-horizon, unchanged-order convention, signed shortfall is s × Σ qj(pj − Pd) + s × (Q − Σ qj)(PT − Pd) + F. Divide by Q × Pd and multiply by 10,000 only when reporting bp on decision notional. Cancellations or target revisions need a declared separate policy.",
+              "zh": "对一笔固定母订单，记录目标数量Q、方向s（买入+1、卖出−1）、决策中间价Pd、到达中间价Pa、各笔成交(qj,pj)、终点估值PT及同币种直接费用F。若订单不变且使用单一终点，有方向损耗为s × Σ qj(pj − Pd) + s × (Q − Σ qj)(PT − Pd) + F。报告相对决策名义金额的基点时，才除以Q × Pd再乘10,000。撤单或目标修改须另定处理规则。"
+            },
+            {
+              "en": "For filled quantity, decision-to-fill price deviation can be split exactly into (Pa − Pd) and (pj − Pa) under that clock convention. The remaining quantity keeps its own opportunity term. That accounting split does not identify causal own impact: the arrival-to-fill term also contains spread and market movement. Reconcile quantities and fees before fitting impact, and retain unknown horizon marks instead of treating them as zero.",
+              "zh": "对于已成交数量，在上述时钟口径下，决策至成交偏离可精确拆成(Pa − Pd)与(pj − Pa)。未成交部分保留独立机会项。这个会计拆分不能识别自身因果冲击，到达至成交项还含价差与行情变化。拟合冲击前先核对数量与费用，缺失终点估值继续保留为未知。"
+            },
+            {
+              "en": "Then compare benchmark, high-turnover exclusion and low-turnover tilt on common formation dates and execution/account conventions, preserving each arm’s own targets, first by explicit-fee scenarios and then by calibrated execution. Delays, partial fills and funding change inventory and exposure, so subtracting arbitrary bp from gross group means does not bound realized net returns. Acceptance requires conserved shares/cash, dated corporate actions and fees, continuous valuation, and retained failed-order inventory before any capacity or net-alpha claim.",
+              "zh": "之后再在共同形成日期和一致执行／账户规则下，保留各组自身目标，比较基准、剔除高换手与偏向低换手，先列明费用情景，再接入校准执行。延迟、部分成交和融资会改变库存与暴露，给分组毛均值任意扣几个基点不能约束实际净收益。提出容量或净Alpha判断前，须通过股份现金守恒、当期权益和费用、连续估值及失败订单库存验收。"
+            }
+          ]
         }
       ],
       "limitations": [
@@ -2189,14 +2230,19 @@
         "LIT-021",
         "LIT-004",
         "LIT-005",
-        "LIT-002"
+        "LIT-002",
+        "LIT-004"
       ],
       "sourceIds": [
         "SRC-STYLE-BREADTH-20261128",
         "SRC-MSCI-CNE5",
         "SRC-PAPER-021",
         "SRC-STYLE-EXPOSURES",
-        "SRC-SIZE-TURNOVER-20261130"
+        "SRC-SIZE-TURNOVER-20261130",
+        "SRC-LOW-TURNOVER-METHODS",
+        "SRC-SIZE-TURNOVER-METHODS",
+        "SRC-TUSHARE-DAILY-BASIC",
+        "SRC-PAPER-004"
       ],
       "opening": [
         {
@@ -2209,6 +2255,20 @@
         }
       ],
       "sections": [
+        {
+          "id": "evidence-map",
+          "title": {
+            "en": "Read the studies on their own terms",
+            "zh": "先分清各项研究的口径"
+          },
+          "paragraphs": [
+            {
+              "en": "The public record now supports two conclusions: selected low-turnover portfolios retain overlapping style exposures, and the actual-capitalization study does not establish an extra low-turnover benefit in the smallest quintile. These are different tests. Start with their sample and clocks before comparing their numbers.",
+              "zh": "公开记录目前支持两点：低换手入选组合仍带有重叠的风格暴露；实际市值分组研究尚未建立最小市值组的额外低换手优势。这是两项不同检验。比较数值前先核对样本与时钟。"
+            }
+          ],
+          "instrument": "evidence-map"
+        },
         {
           "id": "three-model-questions",
           "title": {
@@ -2390,12 +2450,33 @@
               "zh": "估值、盈利和杠杆因子须先核实历史公告版本与缺失处理，再进入比较。归因和风险估计复用现有平台计算。网站发布经过复核的汇总结果及证据阶段，缺少输入时保留待研究状态。"
             }
           ]
+        },
+        {
+          "id": "descriptor-units",
+          "title": {
+            "en": "Stock turnover, illiquidity and alpha have different units",
+            "zh": "换手、非流动性与Alpha计量不同"
+          },
+          "paragraphs": [
+            {
+              "en": "In the 135-period study, turnover_rate is daily traded shares divided by unrestricted circulating shares, reported as percent. It differs from turnover_rate_f, whose denominator is free-float shares. Prior-1 means the preceding exchange session, not formation day; the 20/60 versions average their complete preceding exchange-session windows. Portfolio turnover instead measures the account’s own traded amount against a stated capital base and one-way or two-way convention.",
+              "zh": "135期研究使用的turnover_rate为日成交股数除以无限售流通股数，以百分比报告；turnover_rate_f的分母为自由流通股，属于另一字段。滞后1日使用前一交易日，20／60日使用此前完整交易窗口均值。组合换手衡量账户自身成交金额，还须注明资本基数及单边或双边口径。"
+            },
+            {
+              "en": "Amihud-type illiquidity averages |daily return| / daily traded value over a stated window. With returns in decimals and value in CNY, the raw ratio has inverse-CNY units; currency, return scaling and multipliers change its numerical scale. It is a price-response proxy, not a fee in bp. The displayed archived illiquidity_20d_score is a standardized descriptor, not that raw ratio or an impact calibration; the archived transform and support remain part of its source contract.",
+              "zh": "Amihud类非流动性在指定窗口平均“每日绝对收益／每日成交金额”。收益用小数、金额用人民币元时，原始比率单位为元的倒数；币种、收益单位和缩放系数都会改变数值。它是价格响应代理，不能当作基点费用。图中的illiquidity_20d_score是标准化描述符，与原始比率及冲击校准不同；归档变换与支持规则仍须沿用来源约定。"
+            },
+            {
+              "en": "A generic Barra-style analysis separates exposures, realized factor-return attribution and prospective risk. Our current exposure grid completes only the first. Matching names to a commercial factor dictionary does not reproduce licensed descriptors or establish external Barra calibration. Attribution must reconcile the same account interval, cash and costs; its residual can contain omitted risks, measurement error and luck. Only a separately specified, robust incremental-return test can support an alpha claim, and observational controls do not establish causality.",
+              "zh": "通用的Barra式分析应区分暴露、已实现因子收益归因及未来风险预测。现有暴露网格只完成第一步。因子名称相似不能复现商业授权描述符，也不能确立外部Barra校准。归因须对齐账户区间、现金与成本；残差可能包含遗漏风险、计量误差和偶然波动。Alpha判断还需单独规定并稳健检验增量收益，观测控制不能建立因果关系。"
+            }
+          ]
         }
       ],
       "limitations": [
         {
-          "en": "This is a retrospective archived-panel exposure diagnostic, not new return estimation, verified historical eligibility or a tradable model. Original signal definitions and industry vintages retain their source limitations.",
-          "zh": "这是归档面板的回溯暴露诊断，没有新增收益估计、认证历史资格或形成可交易模型。原信号定义和行业版本仍受来源限制。"
+          "en": "The archive exposure grid and actual-capitalization conditional-return study retain separate identities. Neither certifies historical eligibility, a complete risk model or an executable net account. Original descriptors and industry vintages retain their source limitations.",
+          "zh": "归档暴露网格与实际市值条件收益研究保留独立身份。两者均未认证历史资格、完整风险模型或可执行净账户；原描述符和行业版本仍受来源限制。"
         },
         {
           "en": "The 86-, 134- and 136-period samples answer different questions. No numerical differences across them measure alpha or execution costs. The long-window turnover replay discrepancy remains unresolved.",
@@ -2418,6 +2499,10 @@
         {
           "en": "Run matched long-only turnover, K/weight and capital/exit comparisons once common inputs satisfy the timing and missingness contracts. Freeze specifications before genuinely new dates.",
           "zh": "输入通过时点与缺失检查后，再用共同账户比较多头换手、持股数量和退出成本。检验新日期前先固定设定。"
+        },
+        {
+          "en": "Prioritize a matched three-arm long-only ledger before tuning K or weights. The exit chapter’s cost map specifies the order clocks, fee evidence and shortfall reconciliation required; fit market-state impact only after that acceptance.",
+          "zh": "先完成三组匹配多头账本，再调整持股数量或权重。退出章节的成本表规定订单时钟、费用证据与损耗核对要求，通过后才按市场状态校准冲击。"
         }
       ]
     }
@@ -2597,7 +2682,8 @@
         "zh": "低频价格冲击代理与NBBO价差、报价年龄如何关联？它们不能当作因果冲击估计。"
       },
       "investigationIds": [
-        "INV-003"
+        "INV-003",
+        "INV-012"
       ],
       "sourceIds": [
         "SRC-PAPER-004"
@@ -4269,6 +4355,80 @@
       },
       "dataCutoff": "2026-07-31",
       "revision": "cc7805c378c100218bfe3eaa0002fb2dfa56c11b"
+    },
+    {
+      "id": "SRC-LOW-TURNOVER-METHODS",
+      "title": {
+        "en": "Low-turnover controlled gross evidence: immutable methods",
+        "zh": "低换手控制后毛收益：不可变方法记录"
+      },
+      "url": "https://github.com/runchengxie/quant-market-research/blob/9d21dea5a9eb309efa3272f8784b9b8044fb3409/docs/research/factors/low-turnover.md",
+      "reviewedOn": "2026-11-30",
+      "kind": "review",
+      "scope": {
+        "en": "86 formation dates; evidence snapshot 2026-09-16. Retained source hashes, controls, PIT and replay limits; no new run.",
+        "zh": "86个形成日；证据快照2026年9月16日。保留来源哈希、控制、时点及重放限制；未新增运行。"
+      },
+      "dataCutoff": "2026-07-31",
+      "revision": "9d21dea5a9eb309efa3272f8784b9b8044fb3409"
+    },
+    {
+      "id": "SRC-SIZE-TURNOVER-METHODS",
+      "title": {
+        "en": "Actual-capitalization and strict-lag turnover: immutable methods",
+        "zh": "实际市值与严格滞后换手：不可变方法记录"
+      },
+      "url": "https://github.com/runchengxie/quant-market-research/blob/9d21dea5a9eb309efa3272f8784b9b8044fb3409/docs/research/experiments/size-turnover-20261130.md",
+      "reviewedOn": "2026-11-30",
+      "kind": "review",
+      "scope": {
+        "en": "135 formations; sample, censoring, endpoint coverage, separate legs and conditional-gross limits.",
+        "zh": "135个形成日，记录样本、截尾、端点覆盖、分组两端与条件毛收益限制。"
+      },
+      "dataCutoff": "2026-07-31",
+      "revision": "9d21dea5a9eb309efa3272f8784b9b8044fb3409"
+    },
+    {
+      "id": "SRC-TUSHARE-DAILY-BASIC",
+      "title": {
+        "en": "Tushare daily_basic field definitions",
+        "zh": "Tushare daily_basic字段定义"
+      },
+      "url": "https://tushare.pro/document/2?doc_id=32",
+      "reviewedOn": "2026-11-30",
+      "kind": "review",
+      "scope": {
+        "en": "Official field documentation checked for turnover_rate versus turnover_rate_f, percent units and share denominators; not a vintage audit.",
+        "zh": "核对官方turnover_rate与turnover_rate_f定义、百分比单位和股本分母；不构成历史版本审计。"
+      }
+    },
+    {
+      "id": "SRC-CFA-EXECUTION",
+      "title": {
+        "en": "CFA Institute: Trade Strategy and Execution, 2026 public summary",
+        "zh": "CFA Institute：2026年交易策略与执行公开概要"
+      },
+      "url": "https://www.cfainstitute.org/insights/professional-learning/refresher-readings/2026/trade-strategy-execution",
+      "reviewedOn": "2026-11-30",
+      "kind": "review",
+      "scope": {
+        "en": "Public summary checked for decision-price shortfall and delay/execution/opportunity distinctions. Full curriculum is access-controlled and was not reviewed. No local calibration.",
+        "zh": "公开概要核对决策价损耗及延迟、执行、机会成本区分。完整课程受限，本次未审阅；不提供本地校准。"
+      }
+    },
+    {
+      "id": "SRC-ALMGREN-CHRISS",
+      "title": {
+        "en": "Almgren and Chriss: Optimal Execution, December 2000 manuscript",
+        "zh": "Almgren与Chriss：2000年12月最优执行手稿"
+      },
+      "url": "https://www.smallake.kr/wp-content/uploads/2016/03/optliq.pdf",
+      "reviewedOn": "2026-11-30",
+      "kind": "review",
+      "scope": {
+        "en": "Primary author manuscript, public mirror: abstract and sections 1.2–1.3 checked for permanent/temporary impact definitions and execution-risk trade-off. Not fully reviewed or locally calibrated.",
+        "zh": "作者原始手稿的公开镜像；核对摘要及1.2至1.3节的永久／暂时冲击定义和执行风险权衡。未全文审阅或本地校准。"
+      }
     }
   ],
   "history": [

@@ -1,0 +1,38 @@
+---
+import catalog from '../data/evidence-map-ui.json';
+import Text from './Text.astro';
+import research from '../data/research.json';
+interface Props {kind:'evidence'|'costs';}
+const {kind}=Astro.props;
+const data=catalog[kind];
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+---
+<div class="research-evidence-map" data-evidence-map={kind}>
+ <div class="table-scroll" tabindex="0" role="region" aria-labelledby={`${kind}-map-caption`}>
+  <table>
+   <caption id={`${kind}-map-caption`}><Text value={data.caption}/></caption>
+   <thead><tr>{data.columns.map(column=><th scope="col"><Text value={column}/></th>)}</tr></thead>
+   <tbody>{data.rows.map(row=><tr data-evidence-row={row.id}>
+    {row.cells.map((cell,index)=>index===0?<th scope="row"><Text value={cell}/></th>:<td><Text value={cell}/></td>)}
+   </tr>)}</tbody>
+  </table>
+ </div>
+ <ul class="map-links">{data.links.map(link=><li><a href={`${base}${link.href}`}><Text value={link.label}/> →</a></li>)}</ul>
+ <details class="map-sources"><summary><Text k="sources"/></summary>
+  <ul>{data.rows.filter(row=>row.sourceIds.length).map(row=><li><Text value={row.cells[0]}/>: {row.sourceIds.map(id=>{
+   const source=research.sources.find(source=>source.id===id)!;
+   return <a href={`${base}methods/#${id}`}><Text value={source.title}/> ↗</a>;
+  })}</li>)}</ul>
+ </details>
+</div>
+<style>
+.research-evidence-map{margin:2rem 0;font-family:Inter,'Noto Sans SC',system-ui,sans-serif;font-size:.82rem;line-height:1.7}
+.table-scroll{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+table{min-width:760px;width:100%;border-collapse:collapse;table-layout:fixed}
+caption{text-align:left;padding:1rem;font-weight:600;color:var(--ink)}
+th,td{text-align:left;vertical-align:top;padding:.85rem;border-top:1px solid var(--line);overflow-wrap:anywhere}
+thead th{font-weight:600;background:var(--panel)}
+tbody th{font-weight:500}th:first-child{width:19%}
+.map-sources{margin-top:1rem;color:var(--muted)}.map-sources a{display:block;margin:.4rem 0}.map-sources li{margin:1rem 0}
+@media(max-width:600px){.research-evidence-map{font-size:.78rem}th,td{padding:.65rem}}
+</style>
