@@ -1,0 +1,74 @@
+---
+import Text from './Text.astro';import Option from './Option.astro';import SourceInfo from './SourceInfo.astro';
+import ui from '../data/ui.json';import summary from '../../public/evidence/entry-recovery-summary.json';import nav from '../../public/evidence/microcap_nav.json';
+import {entryPath,pathGeometry} from '../lib/entry-recovery';
+const examples=[{key:'entryDeepest',row:summary.allEntries.worstLoss},{key:'entryLongest',row:summary.completed.longestWait},{key:'entryCensored',row:summary.censored.longestWait}];
+const initial=examples[0].row,geometry=pathGeometry(entryPath(nav,initial));
+const pct=(v:number)=>new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(v);
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+---
+<section data-entry-explorer class="entry-explorer" aria-labelledby="entry-title">
+<h3 id="entry-title"><Text k="entryTitle"/></h3><p><Text k="entryIntro"/></p>
+<p class="boundary-note"><Text k="entryCurveLimit"/></p>
+<div class="entry-cards">{examples.map(example=><article data-entry-case={example.key}><h4><Text k={example.key}/></h4><p><Text k="entryDate"/> {example.row.entry_date}</p><strong data-entry-primary>{example.key==='entryDeepest'?pct(example.row.worst_return_before_breakeven):<>{example.row.censored?'≥ ':''}{example.row.calendar_days} <small><Text k="entryDays"/></small></>}</strong>{example.key!=='entryDeepest'&&<p><Text k="entryLoss"/> {pct(example.row.worst_return_before_breakeven)}</p>}<p>{example.key==='entryDeepest'&&<>{example.row.calendar_days} <Text k="entryDays"/> / </>}{example.row.trading_sessions} <Text k="entrySteps"/></p><p>{example.row.breakeven_date?<><Text k="entryRecovery"/> {example.row.breakeven_date}</>:<><Text k="entryUnknown"/> · <Text k="entryEndpoint"/> {example.row.observed_until}</>}</p><button disabled data-entry-preset={example.row.entry_date}><Text k="entryChooseButton"/></button></article>)}</div>
+<p><Text k="entrySummaryCounts"/></p>
+<fieldset disabled class="entry-controls"><form data-entry-form novalidate><label><Text k="entryChoose"/><input type="date" data-entry-date min={summary.start} max={summary.end} value={initial.entry_date}/></label><button type="submit"><Text k="entryChooseButton"/></button></form></fieldset>
+<p data-entry-error role="alert" hidden></p>
+<h4><Text k="entryGraph"/></h4><p class="small"><Text k="entryKeyboard"/></p><p class="small"><Text k="entryAxisNote"/></p>
+<p data-entry-selected><Text k="entryDate"/> {initial.entry_date} · <Text k="entryRecovery"/> {initial.breakeven_date} · {initial.calendar_days} <Text k="entryDays"/> / {initial.trading_sessions} <Text k="entrySteps"/></p>
+<div data-entry-chart class="entry-plot"><svg viewBox="0 0 700 390" role="img" tabindex="0" aria-label={ui.entryGraph.en}>
+{[geometry.min,0,geometry.max].map(value=><g><line x1="65" x2="645" y1={325-(value-geometry.min)/(geometry.max-geometry.min)*270} y2={325-(value-geometry.min)/(geometry.max-geometry.min)*270} stroke="var(--line)"/><text x="55" y={329-(value-geometry.min)/(geometry.max-geometry.min)*270} text-anchor="end" fill="currentColor">{pct(value)}</text></g>)}
+<path d={geometry.path} fill="none" stroke="var(--plot-series)" stroke-width="2"/>
+<circle cx={geometry.points[0].x} cy={geometry.points[0].y} r="5" fill="var(--accent)"/>
+<text x="65" y="357" fill="currentColor">{initial.entry_date}</text><text x="645" y="357" text-anchor="end" fill="currentColor">{initial.observed_until}</text>
+</svg></div>
+<p data-entry-readout aria-live="polite">{initial.entry_date} · 0%</p>
+<details><summary><Text k="entryDefinition"/></summary><p><Text k="entryCensorLimit"/></p></details>
+<fieldset disabled class="entry-controls"><label><Text k="entryStatus"/><select data-entry-filter><Option value="all" k="entryAll"/><Option value="completed" k="entryCompleted"/><Option value="censored" k="entryStill"/></select></label><button data-entry-previous><Text k="entryPrevious"/></button><span data-entry-page>1 / 1</span><button data-entry-next><Text k="entryNext"/></button></fieldset>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="entry-table-caption"><table><caption id="entry-table-caption"><Text k="entryTable"/></caption><thead><tr>{['entryDate','entryStatus','entryRecovery','entryEndpoint','entryDays','entrySteps','entryLoss','entryTrough'].map(k=><th scope="col"><Text k={k}/></th>)}</tr></thead><tbody data-entry-table>{examples.map(({row})=><tr><th scope="row">{row.entry_date}</th><td><Text k={row.censored?'entryStill':'entryCompleted'}/></td><td>{row.breakeven_date??'—'}</td><td>{row.observed_until}</td><td>{row.censored?'≥ ':''}{row.calendar_days}</td><td>{row.censored?'≥ ':''}{row.trading_sessions}</td><td>{pct(row.worst_return_before_breakeven)}</td><td>{row.trough_date}</td></tr>)}</tbody></table></div>
+<noscript><p><Text k="entryNoJS"/></p></noscript>
+<p class="boundary-note"><Text k="entryCensorLimit"/></p>
+<a href={`${base}evidence/entry-recovery-entries.json`} download><Text k="entryDownload"/></a> · <a href={`${base}evidence/entry-recovery-summary.json`} download><Text k="entrySummaryDownload"/></a>
+<SourceInfo ids={['SRC-ENTRY-RECOVERY-SUMMARY-20261130','SRC-ENTRY-RECOVERY-ROWS-20261130','SRC-RECOVERY-PROVIDER-20261130','SRC-NAV']}/>
+</section>
+<script>
+import summary from '../../public/evidence/entry-recovery-summary.json';import entries from '../../public/evidence/entry-recovery-entries.json';import nav from '../../public/evidence/microcap_nav.json';import ui from '../data/ui.json';
+import {selectEntry,entryPath,pathGeometry,entryPage} from '../lib/entry-recovery';import {local,format} from '../lib/i18n';
+const root=document.querySelector<HTMLElement>('[data-entry-explorer]');
+if(root){
+ let current=selectEntry(entries.entries,summary.allEntries.worstLoss.entry_date),index=0,page=0,invalidDate=false;
+ const label=(key:keyof typeof ui)=>local(ui[key]);const pct=(value:number)=>format(value,{style:'percent',maximumFractionDigits:2}),number=(value:number)=>format(value,{maximumFractionDigits:0});
+ const field=root.querySelector<HTMLInputElement>('[data-entry-date]')!,filter=root.querySelector<HTMLSelectElement>('[data-entry-filter]')!;
+ const ns='http://www.w3.org/2000/svg';
+ const node=(tag:string,attrs:Record<string,string|number>,parent:Element)=>{const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));parent.append(n);return n;};
+ const renderTable=()=>{
+  const slice=entryPage(entries.entries,filter.value,page);page=slice.page;
+  root.querySelector('[data-entry-page]')!.textContent=`${label('entryPage')} ${number(page+1)} / ${number(slice.pages)} · ${number(slice.total)}`;
+  root.querySelector<HTMLButtonElement>('[data-entry-previous]')!.disabled=page===0;root.querySelector<HTMLButtonElement>('[data-entry-next]')!.disabled=page===slice.pages-1;
+  const rows=slice.rows.map(row=>{const tr=document.createElement('tr');const values=[row.entry_date,label(row.censored?'entryStill':'entryCompleted'),row.breakeven_date??'—',row.observed_until,(row.censored?'≥ ':'')+number(row.calendar_days),(row.censored?'≥ ':'')+number(row.trading_sessions),pct(row.worst_return_before_breakeven),row.trough_date];values.forEach((value,i)=>{const td=document.createElement(i?'td':'th');if(!i)td.setAttribute('scope','row');td.textContent=value;tr.append(td);});return tr;});root.querySelector('[data-entry-table]')!.replaceChildren(...rows);
+ };
+ const render=()=>{
+  const error=root.querySelector<HTMLElement>('[data-entry-error]')!;error.hidden=!invalidDate;if(invalidDate)error.textContent=label('entryInvalid');
+  const points=entryPath(nav,current),geometry=pathGeometry(points);index=Math.min(index,points.length-1);
+  const svg=node('svg',{viewBox:'0 0 700 390',role:'img',tabindex:0,'aria-label':label('entryGraph'),'data-observations':points.length},document.createElement('div'));
+  const text=(value:string,x:number,y:number,anchor='start')=>{const t=node('text',{x,y,fill:'currentColor','text-anchor':anchor},svg);t.textContent=value;};
+  for(const value of [geometry.min,0,geometry.max]){const y=325-(value-geometry.min)/(geometry.max-geometry.min)*270;node('line',{x1:65,x2:645,y1:y,y2:y,stroke:'var(--line)'},svg);text(pct(value),55,y+4,'end');}
+  node('path',{d:geometry.path,fill:'none',stroke:'var(--plot-series)','stroke-width':2},svg);text(current.entry_date,65,357);text(current.observed_until,645,357,'end');
+  const marker=node('circle',{cx:0,cy:0,r:5,fill:'var(--accent)'},svg);
+  const announce=()=>{const p=geometry.points[index];marker.setAttribute('cx',String(p.x));marker.setAttribute('cy',String(p.y));root.querySelector('[data-entry-readout]')!.textContent=`${p.date} · ${pct(p.value)}`;};
+  svg.addEventListener('keydown',event=>{const e=event as KeyboardEvent;if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();index=e.key==='Home'?0:e.key==='End'?points.length-1:Math.max(0,Math.min(points.length-1,index+(e.key==='ArrowLeft'?-1:1)));announce();});
+  svg.addEventListener('pointermove',event=>{const e=event as PointerEvent;const rect=svg.getBoundingClientRect();const x=(e.clientX-rect.left)/rect.width*700;let nearest=0;for(let i=1;i<geometry.points.length;i++)if(Math.abs(geometry.points[i].x-x)<Math.abs(geometry.points[nearest].x-x))nearest=i;index=nearest;announce();});
+  root.querySelector('[data-entry-chart]')!.replaceChildren(svg);announce();
+  root.querySelector('[data-entry-selected]')!.textContent=`${label('entryDate')} ${current.entry_date} · ${label('entryRecovery')} ${current.breakeven_date??label('entryUnknown')} · ${label('entryEndpoint')} ${current.observed_until} · ${current.censored?label('entryAtLeast')+' ':''}${number(current.calendar_days)} ${label('entryDays')} / ${number(current.trading_sessions)} ${label('entrySteps')} · ${label('entryLoss')} ${pct(current.worst_return_before_breakeven)} · ${label('entryTrough')} ${current.trough_date}`;
+  if(!invalidDate)field.value=current.entry_date;renderTable();
+ };
+ const choose=(date:string)=>{try{current=selectEntry(entries.entries,date);index=0;invalidDate=false;root.querySelector<HTMLElement>('[data-entry-error]')!.hidden=true;render();}catch{invalidDate=true;const error=root.querySelector<HTMLElement>('[data-entry-error]')!;error.textContent=label('entryInvalid');error.hidden=false;}};
+ root.querySelector<HTMLFormElement>('[data-entry-form]')!.addEventListener('submit',event=>{event.preventDefault();choose(field.value);});
+ root.querySelectorAll<HTMLButtonElement>('[data-entry-preset]').forEach(button=>{button.disabled=false;button.addEventListener('click',()=>choose(button.dataset.entryPreset!));});
+ root.querySelectorAll<HTMLFieldSetElement>('fieldset').forEach(fieldset=>fieldset.disabled=false);
+ filter.addEventListener('change',()=>{page=0;renderTable();});root.querySelector('[data-entry-previous]')!.addEventListener('click',()=>{page--;renderTable();});root.querySelector('[data-entry-next]')!.addEventListener('click',()=>{page++;renderTable();});document.addEventListener('research:locale',render);render();
+}
+</script>
+<style>
+.entry-explorer{margin:2rem 0;padding:1.5rem;border:1px solid var(--line);background:var(--panel);min-width:0}.entry-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.entry-cards article{padding:1rem;border:1px solid var(--line);min-width:0}.entry-cards h4{font-size:20px;line-height:1.4}.entry-cards p{font:13px/1.7 system-ui}.entry-cards strong{font:28px var(--serif)}.entry-cards strong small{font:13px system-ui}.entry-controls{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem;border:0;padding:0;margin:1.5rem 0;font:13px/1.6 system-ui}.entry-controls form{display:flex;align-items:end;gap:.8rem;flex-wrap:wrap}.entry-controls label{display:grid;gap:.4rem}.entry-plot{max-width:100%;overflow-x:auto}.entry-plot :global(svg){width:100%;min-width:550px;display:block;font:13px system-ui}.entry-explorer table{min-width:1000px;width:100%;border-collapse:collapse;font:12px/1.7 system-ui}.entry-explorer :global(th),.entry-explorer :global(td){padding:.6rem;border-bottom:1px solid var(--line);text-align:left}.entry-explorer caption{text-align:left;font-weight:600;padding:.8rem 0}.entry-explorer details{font:13px/1.8 system-ui;overflow-wrap:anywhere}[data-entry-selected],[data-entry-readout]{font:13px/1.8 system-ui;overflow-wrap:anywhere}.entry-explorer button{font:13px system-ui;padding:.5rem;background:var(--paper);border:1px solid var(--line)}@media(max-width:700px){.entry-cards{grid-template-columns:1fr}.entry-explorer{padding:1rem}}
+</style>

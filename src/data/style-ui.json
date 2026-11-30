@@ -32,8 +32,8 @@
     "zh": "等权"
   },
   "rank": {
-    "en": "Square-root rank weights",
-    "zh": "排名平方根加权"
+    "en": "Higher-rank emphasis (square-root)",
+    "zh": "偏重前排（排名平方根）"
   },
   "benchmark": {
     "en": "Exposure relative to",
@@ -76,8 +76,8 @@
     "zh": "行业缺失权重"
   },
   "shortfall": {
-    "en": "Mean count shortfall",
-    "zh": "平均持股数量缺口"
+    "en": "Dates below requested K",
+    "zh": "不足目标K的日期比例"
   },
   "download": {
     "en": "Download reviewed aggregate JSON",

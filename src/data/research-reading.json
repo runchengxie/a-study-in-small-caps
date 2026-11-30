@@ -29,8 +29,8 @@
       "zh": "股票池与样本"
     },
     "clock": {
-      "en": "Signal and return clock",
-      "zh": "信号与收益时钟"
+      "en": "Observation dates and calculation window",
+      "zh": "观察时点与计算区间"
     },
     "cost": {
       "en": "Cost treatment",
@@ -76,8 +76,8 @@
     },
     "INV-005": {
       "scope": {
-        "en": "Return-frequency and holding-period diagnostics derived from the published 2015–2026 400-name NAV.",
-        "zh": "基于公开2015—2026年400只股票净值计算的收益频率与持有期诊断。"
+        "en": "The same frozen 400-name NAV, 2015-01-05–2026-09-04, 2838 observations. Entry-specific first future break-even: 2822 completed, 16 censored. Separate from running-peak underwater time and from vendor-index recovery studies; before costs.",
+        "zh": "同一条冻结400只股票净值，2015-01-05至2026-09-04共2838个观测。逐买入日寻找此后首次回本：2822个完成、16个右截尾。与低于历史峰值的水下时长及供应商指数回本研究分开，未计成本。"
       }
     },
     "INV-006": {
@@ -112,8 +112,8 @@
     },
     "INV-011": {
       "scope": {
-        "en": "A portfolio-breadth research protocol and literature leads; no fitted local optimal holding count.",
-        "zh": "持仓广度研究方案与文献线索，尚未估计本地最优持仓数量。"
+        "en": "56 existing public aggregate rows; 134 shared monthly formations, June 2015–July 2026. Seven requested K values, equal/square-root rank weights, signal-specific lists. Holdings characteristics and coverage, not K return/cost outcomes.",
+        "zh": "56行既有公开汇总，2015年6月至2026年7月134个共同月度形成日。七个目标K、等权／排名平方根权重，各信号独立名单。描述持仓特征与覆盖，不是K收益或成本结果。"
       }
     },
     "INV-012": {
@@ -402,6 +402,24 @@
       "missing": {
         "en": "Retained projections do not repair historical eligibility or missing observations. Open the panel boundary and original source before comparing.",
         "zh": "保留的投影不会修复历史资格或缺失观测；比较前需查看面板限制与原来源。"
+      }
+    },
+    "breadth": {
+      "universe": {
+        "en": "Original full archive or its smallest 20% by archived size score. Within each signal/date the finite-score list is nested across K; raw and residual signals need not select the same securities.",
+        "zh": "原始全归档或按归档市值评分划定的最小20%。各信号在同一期内按有效评分形成嵌套K名单；原始与残差信号不保证逐股相同。"
+      },
+      "clock": {
+        "en": "134 common monthly formations, June 2015–July 2026. Equal-date averages of formation weights and archived descriptors; no forward return window is used.",
+        "zh": "2015年6月至2026年7月134个共同月度形成日。对形成日权重和归档特征按日期等权平均，没有使用未来收益区间。"
+      },
+      "cost": {
+        "en": "No return, transaction-fee, impact or executable-capacity estimate is computed. An available-name list is resized when fewer than K names qualify; no cash reserve is modeled.",
+        "zh": "未计算收益、交易费、冲击或可执行容量。不足K时按已有名单调整权重，没有模拟留现金。"
+      },
+      "missing": {
+        "en": "Only five descriptors complete on all 134 dates enter the trend. Momentum is coverage only. Unknown industry weight and the fraction of dates below K remain visible; historical eligibility/vintages are not certified.",
+        "zh": "趋势图只使用完整覆盖134日的五项描述符，动量仅展示覆盖。保留行业未知权重和不足K日期比例；历史资格与版本尚未认证。"
       }
     }
   }

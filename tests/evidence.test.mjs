@@ -4,9 +4,9 @@ test('published records preserve archived claims and explicitly distinguish revi
 test('NAV projection retains exact observations and early summaries never create synthetic curves',()=>{const source=load('public/evidence/microcap_nav.json');const evidence=load('src/data/evidence.json').microcap;assert.equal(evidence.series.length,1);assert.equal(evidence.series[0].count,400);assert.deepEqual(evidence.series[0].rows,source.map(r=>({date:r.date,nav:r.nav})));assert.deepEqual(evidence.summary.map(r=>r.count),[50,100,200,400,800]);assert.equal(evidence.summaryUnit,'fraction');assert.equal(evidence.summaryPeriod.end,'2014-12-31');assert.ok(evidence.series[0].rows[0].date>'2014-12-31');});
 test('all vendored source bytes have a pinned provenance hash',()=>{const r=load('src/data/research.json');for(const name of fs.readdirSync('public/evidence')){const bytes=fs.readFileSync(`public/evidence/${name}`);assert.ok(r.sources.some(s=>s.sha256===crypto.createHash('sha256').update(bytes).digest('hex')),name);}});
 
-test('breadth protocol retains methods-only claims and preliminary reading stages',()=>{
+test('breadth diagnostic retains no investment claim and preliminary reading stages',()=>{
  const r=load('src/data/research.json');const inv=r.investigations.find(i=>i.id==='INV-011');
- assert.equal(inv.stage,'methods');assert.deepEqual(inv.claimIds,[]);
+ assert.equal(inv.stage,'diagnostic');assert.deepEqual(inv.claimIds,[]);
  const additions=r.literature.filter(p=>Number(p.id.slice(4))>=11&&Number(p.id.slice(4))<=20);
  assert.equal(additions.length,10);
  for(const paper of additions){

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e",
+  "sourceRevision": "208f3a412de42927eb2e4d1d62caba6fdcd0f371",
+  "moduleSha256": "4d54c82a0bf1bd55721c18af42cc9fbee21ba6c85a4c769aeb0336ac1c5934d4",
+  "protocolSha256": "18d76aa7544d6db1eee500e40b9ba92531d0cd9658d32cc2b446f9e6e63706b1",
+  "scriptSha256": "c1e6381233cb62d112bd7881697cd3d474bfbd64bb746299fe206db6afb9294e",
+  "runtimeLockSha256": "4e9848bdb6cc9cffda0b185526335cc3b04bbc2605106df10028b7c57ca0a46e",
+  "start": "2015-01-05",
+  "end": "2026-09-04",
+  "observations": 2838,
+  "definition": "Frozen public 400-name rule NAV; first strictly future NAV >= entry; worst observed return before first recovery or censoring; calendar days and observation intervals.",
+  "limitations": [
+    "Frozen 400-name rule reconstruction curve description; missing prices, corporate-action/equity incompleteness and source account reconciliation remain unresolved.",
+    "No added costs, fills, cash account, taxes, inflation or opportunity cost; not actual investor account or executable strategy.",
+    "Historical observations do not bound future loss or recovery; first recovery does not imply subsequent profitability.",
+    "No historical observation after final entry; censored zero waiting or zero observed drawdown does not mean recovered or loss-free future."
+  ],
+  "counts": {
+    "completed": 2822,
+    "censored": 16,
+    "total": 2838
+  },
+  "completed": {
+    "count": 2822,
+    "worstLoss": {
+      "entry_date": "2015-06-11",
+      "breakeven_date": "2015-11-19",
+      "observed_until": "2015-11-19",
+      "calendar_days": 161,
+      "trading_sessions": 107,
+      "censored": false,
+      "worst_return_before_breakeven": -0.5127186139467239,
+      "trough_date": "2015-07-07",
+      "trough_calendar_days": 26,
+      "trough_trading_sessions": 17
+    },
+    "longestWait": {
+      "entry_date": "2017-11-10",
+      "breakeven_date": "2019-03-05",
+      "observed_until": "2019-03-05",
+      "calendar_days": 480,
+      "trading_sessions": 318,
+      "censored": false,
+      "worst_return_before_breakeven": -0.33920435398374527,
+      "trough_date": "2018-10-17",
+      "trough_calendar_days": 341,
+      "trough_trading_sessions": 226
+    }
+  },
+  "censored": {
+    "count": 16,
+    "worstLoss": {
+      "entry_date": "2026-02-24",
+      "breakeven_date": null,
+      "observed_until": "2026-09-04",
+      "calendar_days": 192,
+      "trading_sessions": 133,
+      "censored": true,
+      "worst_return_before_breakeven": -0.2932644570550731,
+      "trough_date": "2026-07-23",
+      "trough_calendar_days": 149,
+      "trough_trading_sessions": 102
+    },
+    "longestWait": {
+      "entry_date": "2026-02-24",
+      "breakeven_date": null,
+      "observed_until": "2026-09-04",
+      "calendar_days": 192,
+      "trading_sessions": 133,
+      "censored": true,
+      "worst_return_before_breakeven": -0.2932644570550731,
+      "trough_date": "2026-07-23",
+      "trough_calendar_days": 149,
+      "trough_trading_sessions": 102
+    }
+  },
+  "allEntries": {
+    "count": 2838,
+    "worstLoss": {
+      "entry_date": "2015-06-11",
+      "breakeven_date": "2015-11-19",
+      "observed_until": "2015-11-19",
+      "calendar_days": 161,
+      "trading_sessions": 107,
+      "censored": false,
+      "worst_return_before_breakeven": -0.5127186139467239,
+      "trough_date": "2015-07-07",
+      "trough_calendar_days": 26,
+      "trough_trading_sessions": 17
+    },
+    "longestWait": {
+      "entry_date": "2017-11-10",
+      "breakeven_date": "2019-03-05",
+      "observed_until": "2019-03-05",
+      "calendar_days": 480,
+      "trading_sessions": 318,
+      "censored": false,
+      "worst_return_before_breakeven": -0.33920435398374527,
+      "trough_date": "2018-10-17",
+      "trough_calendar_days": 341,
+      "trough_trading_sessions": 226
+    }
+  }
+}
