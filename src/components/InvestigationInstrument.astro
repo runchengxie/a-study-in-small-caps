@@ -1,5 +1,6 @@
 ---
 import SizeTurnoverExplorer from './SizeTurnoverExplorer.astro';
+import ResearchEvidenceMap from './ResearchEvidenceMap.astro';
 import ExecutionCostEvidence from './ExecutionCostEvidence.astro';
 import StyleExposureExplorer from './StyleExposureExplorer.astro';
 import ArchiveComparison from './ArchiveComparison.astro';
@@ -32,3 +33,5 @@ const {kind}=Astro.props;
 {kind==='execution-cost-evidence'&&<ExecutionCostEvidence heading="h3"/>}
 
 {kind==='size-turnover'&&<SizeTurnoverExplorer/>}
+{kind==='evidence-map'&&<ResearchEvidenceMap kind="evidence"/>}
+{kind==='cost-map'&&<ResearchEvidenceMap kind="costs"/>}
