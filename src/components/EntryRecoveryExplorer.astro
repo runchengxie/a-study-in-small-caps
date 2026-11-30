@@ -36,7 +36,7 @@ import summary from '../../public/evidence/entry-recovery-summary.json';import e
 import {selectEntry,entryPath,pathGeometry,entryPage} from '../lib/entry-recovery';import {local,format} from '../lib/i18n';
 const root=document.querySelector<HTMLElement>('[data-entry-explorer]');
 if(root){
- let current=selectEntry(entries.entries,summary.allEntries.worstLoss.entry_date),index=0,page=0;
+ let current=selectEntry(entries.entries,summary.allEntries.worstLoss.entry_date),index=0,page=0,invalidDate=false;
  const label=(key:keyof typeof ui)=>local(ui[key]);const pct=(value:number)=>format(value,{style:'percent',maximumFractionDigits:2}),number=(value:number)=>format(value,{maximumFractionDigits:0});
  const field=root.querySelector<HTMLInputElement>('[data-entry-date]')!,filter=root.querySelector<HTMLSelectElement>('[data-entry-filter]')!;
  const ns='http://www.w3.org/2000/svg';
@@ -48,6 +48,7 @@ if(root){
   const rows=slice.rows.map(row=>{const tr=document.createElement('tr');const values=[row.entry_date,label(row.censored?'entryStill':'entryCompleted'),row.breakeven_date??'—',row.observed_until,(row.censored?'≥ ':'')+number(row.calendar_days),(row.censored?'≥ ':'')+number(row.trading_sessions),pct(row.worst_return_before_breakeven),row.trough_date];values.forEach((value,i)=>{const td=document.createElement(i?'td':'th');if(!i)td.setAttribute('scope','row');td.textContent=value;tr.append(td);});return tr;});root.querySelector('[data-entry-table]')!.replaceChildren(...rows);
  };
  const render=()=>{
+  const error=root.querySelector<HTMLElement>('[data-entry-error]')!;error.hidden=!invalidDate;if(invalidDate)error.textContent=label('entryInvalid');
   const points=entryPath(nav,current),geometry=pathGeometry(points);index=Math.min(index,points.length-1);
   const svg=node('svg',{viewBox:'0 0 700 390',role:'img',tabindex:0,'aria-label':label('entryGraph'),'data-observations':points.length},document.createElement('div'));
   const text=(value:string,x:number,y:number,anchor='start')=>{const t=node('text',{x,y,fill:'currentColor','text-anchor':anchor},svg);t.textContent=value;};
@@ -59,9 +60,9 @@ if(root){
   svg.addEventListener('pointermove',event=>{const e=event as PointerEvent;const rect=svg.getBoundingClientRect();const x=(e.clientX-rect.left)/rect.width*700;let nearest=0;for(let i=1;i<geometry.points.length;i++)if(Math.abs(geometry.points[i].x-x)<Math.abs(geometry.points[nearest].x-x))nearest=i;index=nearest;announce();});
   root.querySelector('[data-entry-chart]')!.replaceChildren(svg);announce();
   root.querySelector('[data-entry-selected]')!.textContent=`${label('entryDate')} ${current.entry_date} · ${label('entryRecovery')} ${current.breakeven_date??label('entryUnknown')} · ${label('entryEndpoint')} ${current.observed_until} · ${current.censored?label('entryAtLeast')+' ':''}${number(current.calendar_days)} ${label('entryDays')} / ${number(current.trading_sessions)} ${label('entrySteps')} · ${label('entryLoss')} ${pct(current.worst_return_before_breakeven)} · ${label('entryTrough')} ${current.trough_date}`;
-  field.value=current.entry_date;renderTable();
+  if(!invalidDate)field.value=current.entry_date;renderTable();
  };
- const choose=(date:string)=>{try{current=selectEntry(entries.entries,date);index=0;root.querySelector<HTMLElement>('[data-entry-error]')!.hidden=true;render();}catch{const error=root.querySelector<HTMLElement>('[data-entry-error]')!;error.textContent=label('entryInvalid');error.hidden=false;}};
+ const choose=(date:string)=>{try{current=selectEntry(entries.entries,date);index=0;invalidDate=false;root.querySelector<HTMLElement>('[data-entry-error]')!.hidden=true;render();}catch{invalidDate=true;const error=root.querySelector<HTMLElement>('[data-entry-error]')!;error.textContent=label('entryInvalid');error.hidden=false;}};
  root.querySelector<HTMLFormElement>('[data-entry-form]')!.addEventListener('submit',event=>{event.preventDefault();choose(field.value);});
  root.querySelectorAll<HTMLButtonElement>('[data-entry-preset]').forEach(button=>{button.disabled=false;button.addEventListener('click',()=>choose(button.dataset.entryPreset!));});
  root.querySelectorAll<HTMLFieldSetElement>('fieldset').forEach(fieldset=>fieldset.disabled=false);

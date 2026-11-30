@@ -1,7 +1,7 @@
 ---
 import Text from './Text.astro';import Option from './Option.astro';import SourceInfo from './SourceInfo.astro';import ComparisonContext from './ComparisonContext.astro';
 import BreadthPlot from './BreadthPlot.astro';import ui from '../data/ui.json';import styles from '../data/style-ui.json';import data from '../../public/evidence/style-exposures.json';
-import {FACTORS,SIGNALS,selectBreadth,finiteValue,exposureValue,axisBound} from '../lib/breadth-explorer';
+import {COUNTS,FACTORS,SIGNALS,selectBreadth,finiteValue,exposureValue,axisBound} from '../lib/breadth-explorer';
 const selected=selectBreadth(data,'smallest_20pct',SIGNALS[0]);
 const initialFactor='lowvol_score';
 const n=(v:unknown,digits=3)=>v===null||v===undefined?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:digits}).format(Number(v));
@@ -14,6 +14,7 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
 <label><Text value={styles.scope}/><select data-breadth="scope"><Option value="smallest_20pct" text={styles.smallest_20pct}/><Option value="all" text={styles.all}/></select></label>
 <label><Text k="breadthSignal"/><select data-breadth="signal"><Option value={SIGNALS[0]} text={styles.raw}/><Option value={SIGNALS[1]} text={styles.residual}/></select></label>
 <label><Text k="breadthMetric"/><select data-breadth="metric"><Option value="effective_holdings" k="breadthEffective"/><Option value="max_weight" k="breadthMaxWeight"/></select></label>
+<label><Text k="breadthK"/><select data-breadth="k">{COUNTS.map(k=><option value={k} selected={k===50}>{k}</option>)}</select></label>
 <label><Text k="breadthCharacteristic"/><select data-breadth="factor">{FACTORS.map(f=><Option value={f} text={styles[f]} selected={f===initialFactor}/>)}</select></label>
 <label><Text value={styles.benchmark}/><select data-breadth="basis"><Option value="local" text={styles.local}/><Option value="all" text={styles.all}/></select></label>
 </fieldset>
@@ -47,8 +48,9 @@ if(root){
  const svgNode=(tag:string,attrs:Record<string,string|number>,parent:Element)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));parent.append(node);return node;};
  const render=()=>{
   const pair=selectBreadth(data,field('scope').value,field('signal').value);const factor=field('factor').value as keyof typeof styles,basis=field('basis').value,metric=field('metric').value;
+  index=COUNTS.findIndex(k=>k===Number(field('k').value));
   root.querySelector('[data-breadth-metric]')!.textContent=label(metric==='max_weight'?'breadthMaxWeight':'breadthEffective');root.querySelector('[data-breadth-factor]')!.textContent=local(styles[factor]);
-  const announce=()=>{const k=COUNTS[index];root.querySelector('[data-breadth-readout]')!.textContent=`${label('breadthReadout')} · ${label('breadthK')} ${k} · `+pair.map((rows,j)=>`${local(j?styles.rank:styles.equal)}: ${label('breadthSelected')} ${num(rows[index].selected_count,2)}, ${label('breadthEffective')} ${num(rows[index].effective_holdings,2)}, ${label('breadthMaxWeight')} ${percent(rows[index].max_weight)}, ${local(styles[factor])} ${num(exposureValue(rows[index],factor,basis))}`).join(' | ');root.querySelectorAll<HTMLElement>('tbody tr').forEach(row=>row.dataset.selected=Number(row.dataset.k)===k?'true':'false');root.querySelectorAll('[data-point]').forEach(p=>p.setAttribute('r',Number(p.getAttribute('data-point'))===index?'6':'4'));};
+  const announce=()=>{const k=COUNTS[index];field('k').value=String(k);root.querySelector('[data-breadth-readout]')!.textContent=`${label('breadthReadout')} · ${label('breadthK')} ${k} · `+pair.map((rows,j)=>`${local(j?styles.rank:styles.equal)}: ${label('breadthSelected')} ${num(rows[index].selected_count,2)}, ${label('breadthEffective')} ${num(rows[index].effective_holdings,2)}, ${label('breadthMaxWeight')} ${percent(rows[index].max_weight)}, ${local(styles[factor])} ${num(exposureValue(rows[index],factor,basis))}`).join(' | ');root.querySelectorAll<HTMLElement>('tbody tr').forEach(row=>row.dataset.selected=Number(row.dataset.k)===k?'true':'false');root.querySelectorAll('[data-point]').forEach(p=>p.setAttribute('r',Number(p.getAttribute('data-point'))===index?'6':'4'));};
   for(const kind of ['concentration','exposure']){
    const signed=kind==='exposure';const bound=axisBound(data,signed?'exposure':metric,factor);const values=pair.map(rows=>rows.map(row=>signed?exposureValue(row,factor,basis):finiteValue(row,metric)));
    const holder=root.querySelector(`[data-breadth-chart="${kind}"]`)!;const svg=svgNode('svg',{viewBox:'0 0 700 380',role:'img',tabindex:0,'aria-label':label(signed?'breadthExposureTitle':'breadthConcentration'),'data-bound':bound},document.createElement('div'));

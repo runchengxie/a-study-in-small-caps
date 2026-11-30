@@ -726,11 +726,11 @@
           },
           "paragraphs": [
             {
-              "en": "The deepest observed loss before first recovery is not the longest completed wait. The 11 June 2015 entry reaches −51.27% on7 July and first touches its entry NAV on 19 November. The 10 November 2017 entry waits until 5 March 2019,480 calendar days or318 observation intervals; its worst loss before that touch is −33.92%.",
+              "en": "The deepest observed loss before first recovery is not the longest completed wait. The 11 June 2015 entry reaches −51.27% on 7 July and first touches its entry NAV on 19 November. The 10 November 2017 entry waits until 5 March 2019, 480 calendar days or 318 observation intervals; its worst loss before that touch is −33.92%.",
               "zh": "首次回本前亏得最深，不等于等待最久。2015年6月11日买入，7月7日曾跌51.27%，11月19日才首次触及买入净值。2017年11月10日买入，则一直等到2019年3月5日，历时480个日历天、318个观测间隔；触点之前最深亏损为33.92%。"
             },
             {
-              "en": "An unfinished wait has a different endpoint. The 24 February 2026 entry remains below its entry NAV on 4 September, after at least 192 calendar days or133 observation intervals, with a worst observed loss of29.33%. Its eventual recovery time is unknown. The final entry has no future observation and stays censored even though its recorded waiting is zero.",
+              "en": "An unfinished wait has a different endpoint. The 24 February 2026 entry remains below its entry NAV on 4 September, after at least 192 calendar days or 133 observation intervals, with a worst observed loss of 29.33%. Its eventual recovery time is unknown. The final entry has no future observation and stays censored even though its recorded waiting is zero.",
               "zh": "尚未回本的等待有另一种终点。2026年2月24日买入，到9月4日仍低于买入净值，已至少等待192个日历天、133个观测间隔，最差观测亏损为29.33%。最终何时回本仍未知。最后一个买入日没有后续观测，即使已记录等待为零，也保留为右截尾。"
             }
           ],
@@ -1084,7 +1084,7 @@
         "zh": "卖出金额变大，盘口还能接住多少？"
       },
       "summary": {
-        "en": "The displayed ten-level books support 67.68% of CNY1m sell scenarios and 10.28% of CNY10m scenarios. Price estimates must be read beside that coverage.",
+        "en": "The displayed ten-level books support 67.68% of CNY 1 million sell scenarios and 10.28% of CNY 10 million scenarios. Price estimates must be read beside that coverage.",
         "zh": "十档显示盘口支持的样本比例，在100万元卖出规模为67.68%，1000万元为10.28%。读价格偏离时，要一起看还有多少盘口支持该金额。"
       },
       "question": {
@@ -1092,7 +1092,7 @@
         "zh": "固定卖出金额后，多少显示盘口有足够深度，这部分样本的价格偏离是多少？"
       },
       "conclusion": {
-        "en": "Across the selected ten-day static-book sample, displayed depth supports 67.68% of CNY1m sell cases and 10.28% of CNY10m cases. Conditional median deviations from the contemporaneous midpoint are 19.83 and 43.94 bp. These are different supported subsets, not actual fill rates or a paired cost increase; fees and own impact are excluded.",
+        "en": "Across the selected ten-day static-book sample, displayed depth supports 67.68% of CNY 1 million sell cases and 10.28% of CNY 10 million cases. Conditional median deviations from the contemporaneous midpoint are 19.83 and 43.94 bp. These are different supported subsets, not actual fill rates or a paired cost increase; fees and own impact are excluded.",
         "zh": "在所选十个交易日的静态盘口样本中，100万元卖出规模有67.68%的显示盘口支持，1000万元为10.28%；各自支持子集相对当时中间价的偏离中位数为19.83和43.94基点。这不是实际成交率，也不是同一组盘口的配对成本增量，未含费用与自身冲击。"
       },
       "markets": [
@@ -1987,16 +1987,16 @@
         "zh": "小微盘选股需要持有多少只股票？"
       },
       "summary": {
-        "en": "Growing the list from 10 to 400 weakens the low-volatility tilt but barely changes the small-size tilt in the archived smallest fifth.",
-        "zh": "从10只扩大到400只，归档最小市值组的低波动倾向减弱，小市值倾向几乎没变。"
+        "en": "Within the archived smallest 20%, expanding the equal-weight raw low-turnover list from 10 to 400 weakens its low-volatility tilt but barely changes its small-size tilt.",
+        "zh": "在归档市值最小的20%中，把原始低换手名单等权从10只增到400只，低波动倾向减弱，小市值倾向几乎没变。"
       },
       "question": {
         "en": "As requested K grows, how do actual list size, weight concentration, style exposure and missing data change?",
         "zh": "目标K增大后，实际名单、权重集中度、股票特征和缺失覆盖怎样变化？"
       },
       "conclusion": {
-        "en": "Growing the raw low-turnover list from 10 to 400 weakens its low-volatility tilt while leaving its small-size tilt almost unchanged. Across 134 common dates, the lower-volatility exposure relative to the smallest cohort mean falls from +0.815 to +0.370 SD; market-wide size stays near −1.18 SD. The exposure unit is the full archived market cross-section’s population standard deviation. This describes holdings, not an optimal-return count.",
-        "zh": "从10只扩大到400只，原始低换手名单的低波动倾向减弱，小市值倾向几乎没变。在134个共同日期上，相对最小组均值的低波动暴露从+0.815降至+0.370个标准差，市值暴露仍约为−1.18个标准差。单位采用全归档截面的标准差，市值参照全池均值。这描述持仓特征，还没有回答哪个数量收益最好。"
+        "en": "Within the archived smallest 20%, growing the equal-weight raw low-turnover list from 10 to 400 weakens its low-volatility tilt while leaving its small-size tilt almost unchanged. Across 134 common dates, the lower-volatility exposure relative to the smallest cohort mean falls from +0.815 to +0.370 SD; market-wide size stays near −1.18 SD. The exposure unit is the full archived market cross-section’s population standard deviation. This describes holdings, not an optimal-return count.",
+        "zh": "在归档市值最小的20%中，把原始低换手名单等权从10只扩大到400只的低波动倾向减弱，小市值倾向几乎没变。在134个共同日期上，相对最小组均值的低波动暴露从+0.815降至+0.370个标准差，市值暴露仍约为−1.18个标准差。单位采用全归档截面的标准差，市值参照全池均值。这描述持仓特征，还没有回答哪个数量收益最好。"
       },
       "markets": [
         "A-share",
@@ -2049,7 +2049,7 @@
       ],
       "opening": [
         {
-          "en": "Ten equal positions put10% in each name; a requested400-name list spreads the weight far more widely. Yet the added names can keep the same small-size tendency. The charts below compare that mechanical diversification with the characteristics of the actual archived selections.",
+          "en": "Ten equal positions put 10% in each name; a requested 400-name list spreads the weight far more widely. Yet the added names can keep the same small-size tendency. The charts below compare that mechanical diversification with the characteristics of the actual archived selections.",
           "zh": "十只等权股票，每只占10%；目标四百只时，资金分得更散，但新增股票可能仍带有相同的小市值倾向。下图把权重分散与实际归档名单的股票特征放在一起看。"
         },
         {
@@ -2257,7 +2257,7 @@
         "zh": "换评分或持股数量后，入选股票还带有哪些市值与波动特征？"
       },
       "conclusion": {
-        "en": "Changing the score changes the selected tail: on 134 common archive dates, full-universe equal-weight Top50 raw low turnover has size +0.699 and lower-volatility +0.908 SD; the residual selection has lower-volatility −1.337 SD. These are characteristic differences, not matched-stock incremental returns. The separate 135-period smallest-group low-minus-high gross mean is 0.25 percentage points per month.",
+        "en": "Changing the score changes the selected tail: on 134 common archive dates, full-universe equal-weight Top 50 raw low turnover has size +0.699 and lower-volatility +0.908 SD; the residual selection has lower-volatility −1.337 SD. These are characteristic differences, not matched-stock incremental returns. The separate 135-period smallest-group low-minus-high gross mean is 0.25 percentage points per month.",
         "zh": "换评分会改变挑中的股票：134个共同归档日期中，全池等权Top50原始低换手的市值暴露为+0.699、低波动暴露为+0.908个标准差；残差名单的低波动暴露为−1.337。这是股票特征差异，不是逐股匹配的增量收益。另一套135期样本中，最小市值组低减高月均毛收益差约为0.25个百分点。"
       },
       "markets": [
@@ -2295,7 +2295,7 @@
       ],
       "opening": [
         {
-          "en": "In the full-archive Top50 comparison, raw low turnover favours lower-volatility names while the controlled residual selects the opposite volatility tail. Removing a broad linear relation in scores did not impose a constraint on the names selected at the top.",
+          "en": "In the full-archive Top 50 comparison, raw low turnover favours lower-volatility names while the controlled residual selects the opposite volatility tail. Removing a broad linear relation in scores did not impose a constraint on the names selected at the top.",
           "zh": "在全归档Top50对照中，原始低换手偏向低波动股票，控制后残差却选中了另一端波动特征。对评分去掉全截面的线性关系，并没有约束排名最前面的实际名单。"
         },
         {
@@ -4508,7 +4508,7 @@
       "reviewedOn": "2026-11-30",
       "kind": "review",
       "scope": {
-        "en": "Independent deterministic diagnostic of the unchanged 400-name public NAV (SHA256 9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e).2838 entries: 2822 first future touches, 16 censored. Revision208f3a4 identifies the inspected calculation-provider/source copy, not an original portfolio run. Original NAV edition6c4a09f and SRC-NAV remain separate. All rows were checked by an independent naive forward scan. No new price history, costs or account certification.",
+        "en": "Independent deterministic diagnostic of the unchanged 400-name public NAV (SHA256 9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e). 2838 entries: 2822 first future touches, 16 censored. Revision 208f3a4 identifies the inspected calculation-provider/source copy, not an original portfolio run. Original NAV edition 6c4a09f and SRC-NAV remain separate. All rows were checked by an independent naive forward scan. No new price history, costs or account certification.",
         "zh": "对原样保留的400只股票公开净值作独立确定性诊断，输入SHA256 9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e。2838个买入日：2822个此后首次触点，16个右截尾。修订208f3a4标识核查的计算提供方／来源副本，不是原始组合运行。原净值版本6c4a09f与SRC-NAV分别保留。全部记录经独立朴素前向扫描核对；没有新增价格历史、成本或账户认证。"
       },
       "publicationRevision": "c5eaa006e22a9f94da6aa16d5068887ffda86055"
@@ -4526,7 +4526,7 @@
       "reviewedOn": "2026-11-30",
       "kind": "review",
       "scope": {
-        "en": "Independent deterministic diagnostic of the unchanged 400-name public NAV (SHA256 9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e).2838 entries: 2822 first future touches, 16 censored. Revision208f3a4 identifies the inspected calculation-provider/source copy, not an original portfolio run. Original NAV edition6c4a09f and SRC-NAV remain separate. All rows were checked by an independent naive forward scan. No new price history, costs or account certification.",
+        "en": "Independent deterministic diagnostic of the unchanged 400-name public NAV (SHA256 9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e). 2838 entries: 2822 first future touches, 16 censored. Revision 208f3a4 identifies the inspected calculation-provider/source copy, not an original portfolio run. Original NAV edition 6c4a09f and SRC-NAV remain separate. All rows were checked by an independent naive forward scan. No new price history, costs or account certification.",
         "zh": "对原样保留的400只股票公开净值作独立确定性诊断，输入SHA256 9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e。2838个买入日：2822个此后首次触点，16个右截尾。修订208f3a4标识核查的计算提供方／来源副本，不是原始组合运行。原净值版本6c4a09f与SRC-NAV分别保留。全部记录经独立朴素前向扫描核对；没有新增价格历史、成本或账户认证。"
       },
       "publicationRevision": "c5eaa006e22a9f94da6aa16d5068887ffda86055"

@@ -76,7 +76,7 @@
     },
     "INV-005": {
       "scope": {
-        "en": "The same frozen400-name NAV,2015-01-05–2026-09-04,2838 observations. Entry-specific first future break-even:2822 completed,16 censored. Separate from running-peak underwater time and from vendor-index recovery studies; before costs.",
+        "en": "The same frozen 400-name NAV, 2015-01-05–2026-09-04, 2838 observations. Entry-specific first future break-even: 2822 completed, 16 censored. Separate from running-peak underwater time and from vendor-index recovery studies; before costs.",
         "zh": "同一条冻结400只股票净值，2015-01-05至2026-09-04共2838个观测。逐买入日寻找此后首次回本：2822个完成、16个右截尾。与低于历史峰值的水下时长及供应商指数回本研究分开，未计成本。"
       }
     },
@@ -406,7 +406,7 @@
     },
     "breadth": {
       "universe": {
-        "en": "Original full archive or its smallest20% by archived size score. Within each signal/date the finite-score list is nested across K; raw and residual signals need not select the same securities.",
+        "en": "Original full archive or its smallest 20% by archived size score. Within each signal/date the finite-score list is nested across K; raw and residual signals need not select the same securities.",
         "zh": "原始全归档或按归档市值评分划定的最小20%。各信号在同一期内按有效评分形成嵌套K名单；原始与残差信号不保证逐股相同。"
       },
       "clock": {
