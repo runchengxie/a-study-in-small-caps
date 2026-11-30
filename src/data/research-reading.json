@@ -1,0 +1,372 @@
+{
+  "labels": {
+    "scope": {
+      "en": "Sample and scope",
+      "zh": "样本与范围"
+    },
+    "stage": {
+      "en": "Evidence stage",
+      "zh": "证据阶段"
+    },
+    "question": {
+      "en": "Main unresolved question",
+      "zh": "主要待解问题"
+    },
+    "path": {
+      "en": "From size to implementation",
+      "zh": "从规模定义读到交易实施"
+    },
+    "pathIntro": {
+      "en": "Follow the questions in order. Each step keeps its own sample and evidence stage; this is a reading route, not one combined experiment.",
+      "zh": "按问题顺序阅读。各步保留自己的样本与证据阶段，这是一条阅读路线，不是一项合并实验。"
+    },
+    "context": {
+      "en": "Before comparing these numbers",
+      "zh": "比较这些数字之前"
+    },
+    "universe": {
+      "en": "Universe and support",
+      "zh": "股票池与样本"
+    },
+    "clock": {
+      "en": "Signal and return clock",
+      "zh": "信号与收益时钟"
+    },
+    "cost": {
+      "en": "Cost treatment",
+      "zh": "成本处理"
+    },
+    "missing": {
+      "en": "Missingness and limits",
+      "zh": "缺失与限制"
+    },
+    "contextNote": {
+      "en": "These conditions belong to this evidence family. Check the selected row and its source before comparing results across panels.",
+      "zh": "以下条件只属于本组证据。跨表比较前，还需核对所选行及其来源。"
+    },
+    "accounting": {
+      "en": "Before accepting net returns: reconcile shares, cash and events.",
+      "zh": "接受净收益之前：核对股数、现金与事件。"
+    }
+  },
+  "chapters": {
+    "INV-001": {
+      "scope": {
+        "en": "Cross-market size definitions and retained liquidity aggregates; historical share coverage differs by market.",
+        "zh": "跨市场规模定义与保留的流动性汇总，各市场历史股本覆盖不同。"
+      }
+    },
+    "INV-002": {
+      "scope": {
+        "en": "Early 2008–2014 risk summaries and a separate 400-name NAV reconstruction beginning in 2015.",
+        "zh": "2008—2014年早期风险汇总，以及另一套始于2015年的400只股票净值重建。"
+      }
+    },
+    "INV-003": {
+      "scope": {
+        "en": "Retained cross-market traded-value aggregates and separately sampled China A-share book-cost evidence.",
+        "zh": "保留的跨市场成交额汇总，以及另行抽样的A股盘口成本证据。"
+      }
+    },
+    "INV-004": {
+      "scope": {
+        "en": "Reviewed editions of the cited papers; full-text, author-summary and abstract records remain distinct.",
+        "zh": "所引论文的已核对版本，全文阅读、作者摘要与摘要记录分别保留。"
+      }
+    },
+    "INV-005": {
+      "scope": {
+        "en": "Return-frequency and holding-period diagnostics derived from the published 2015–2026 400-name NAV.",
+        "zh": "基于公开2015—2026年400只股票净值计算的收益频率与持有期诊断。"
+      }
+    },
+    "INV-006": {
+      "scope": {
+        "en": "The 2024 window of one retrospective 400-name reconstruction, alongside dated official announcements.",
+        "zh": "一套事后400只股票重建的2024年窗口，以及带日期的官方公告。"
+      }
+    },
+    "INV-007": {
+      "scope": {
+        "en": "Public cost definitions, retained execution evidence and hypothetical scenarios; no matched NAV cost deduction.",
+        "zh": "公开成本定义、保留的执行证据与假设情景，尚未对匹配的净值逐项扣费。"
+      }
+    },
+    "INV-008": {
+      "scope": {
+        "en": "Proposed identity, quote-freshness and stress tests; this chapter reports no newly completed experiment.",
+        "zh": "拟开展的身份核对、报价新鲜度与压力测试，本章不报告新完成的实验。"
+      }
+    },
+    "INV-009": {
+      "scope": {
+        "en": "Archived monthly conditional spreads, tail exclusions and signal-window replays; their samples differ.",
+        "zh": "归档月度条件收益差、尾部剔除与信号窗口重放，各自样本不同。"
+      }
+    },
+    "INV-010": {
+      "scope": {
+        "en": "Bounded constructed share-and-cash accounting checks; historical event and settlement coverage is incomplete.",
+        "zh": "有限范围的构造性股数与现金核算检查，历史事件和交收覆盖尚不完整。"
+      }
+    },
+    "INV-011": {
+      "scope": {
+        "en": "A portfolio-breadth research protocol and literature leads; no fitted local optimal holding count.",
+        "zh": "持仓广度研究方案与文献线索，尚未估计本地最优持仓数量。"
+      }
+    },
+    "INV-012": {
+      "scope": {
+        "en": "Separate 86-, 134-, 135- and 136-period public studies of controlled returns, exposures and size–turnover sorts.",
+        "zh": "分别保留的86、134、135与136期公开研究，涉及控制后收益、风格暴露与市值×换手分组。"
+      }
+    }
+  },
+  "path": [
+    {
+      "id": "INV-001",
+      "title": {
+        "en": "Define the small-cap universe",
+        "zh": "先界定小微盘"
+      },
+      "question": {
+        "en": "Which size measure, historical shares and eligibility rules define the sample?",
+        "zh": "用哪种市值、历史股本和资格规则界定样本？"
+      }
+    },
+    {
+      "id": "INV-009",
+      "title": {
+        "en": "Examine low turnover within size groups",
+        "zh": "再看小市值中的低换手"
+      },
+      "question": {
+        "en": "Separate the two return legs, tail exclusions and window sensitivity.",
+        "zh": "分别查看两端收益、尾部剔除与窗口敏感性。"
+      }
+    },
+    {
+      "id": "INV-012",
+      "title": {
+        "en": "Inspect common style exposures",
+        "zh": "检查共同风格暴露"
+      },
+      "question": {
+        "en": "Distinguish exposure, controlled re-sorting and return attribution.",
+        "zh": "区分风格暴露、控制后重新分组与收益归因。"
+      }
+    },
+    {
+      "id": "INV-007",
+      "title": {
+        "en": "Price trading and unfinished orders",
+        "zh": "最后看交易与未完成订单"
+      },
+      "question": {
+        "en": "Read fees, spreads, slippage and impact assumptions alongside fill coverage.",
+        "zh": "结合成交覆盖，查看费用、价差、滑点与冲击假设。"
+      }
+    }
+  ],
+  "contexts": {
+    "capital": {
+      "universe": {
+        "en": "Seven archived capital levels for the combined candidate; not seven independent samples.",
+        "zh": "归档复合候选的七档资金，不是七组独立样本。"
+      },
+      "clock": {
+        "en": "Archived account simulation; exact execution timing must be recovered from its source, not borrowed from later studies.",
+        "zh": "归档账户模拟；精确执行时点需核对原记录，不能沿用后续研究时钟。"
+      },
+      "cost": {
+        "en": "Reported simulated net returns; 5% participation assumption, uncalibrated impact.",
+        "zh": "原报告的模拟净收益；假定参与率5%，冲击未经校准。"
+      },
+      "missing": {
+        "en": "Fill rate, cash and delayed orders are part of the result. Full historical account certification remains open.",
+        "zh": "成交率、现金与延迟订单同属结果；完整历史账户仍待核验。"
+      }
+    },
+    "matrix": {
+      "universe": {
+        "en": "Sixteen archived turnover-definition × frequency settings; all have already been inspected.",
+        "zh": "16组换手定义×调仓频率配置，均已被查看。"
+      },
+      "clock": {
+        "en": "Weekly, biweekly, monthly or quarterly formation; formation counts vary. Exact execution clock is not certified here.",
+        "zh": "周、双周、月或季度形成，形成次数不同；本页未认证精确执行时钟。"
+      },
+      "cost": {
+        "en": "Original simulated net-return assumptions; no newly calibrated slippage or impact.",
+        "zh": "沿用原模拟净收益假设，没有新增经校准的滑点或冲击。"
+      },
+      "missing": {
+        "en": "The later period is not an untouched test. Historical eligibility and valuation gaps remain source limitations.",
+        "zh": "后段并非未查看测试集；历史资格与估值缺口仍受原始来源限制。"
+      }
+    },
+    "conditioning": {
+      "universe": {
+        "en": "Archived common or conditional monthly samples; control stages may select different members.",
+        "zh": "归档共同或条件月度样本；各控制阶段可能选择不同成员。"
+      },
+      "clock": {
+        "en": "March 2015–June 2026 formations; final return endpoint July 2026. Check the selected source row.",
+        "zh": "形成日为2015年3月至2026年6月，最后收益终点为2026年7月；需核对所选来源行。"
+      },
+      "cost": {
+        "en": "Gross low-minus-high spreads in percentage points; no matched net long-only ledger.",
+        "zh": "以百分点计的低减高毛收益差，尚无匹配的多头净账本。"
+      },
+      "missing": {
+        "en": "Finite/common controls condition the sample. Differences between control stages are not additive factor contributions.",
+        "zh": "有效值与共同控制条件限定了样本；阶段之差不能相加为因子贡献。"
+      }
+    },
+    "exclusion": {
+      "universe": {
+        "en": "Archived 2015–July 2026 candidates; tail fractions count eligible stocks, with signals rebuilt after exclusions.",
+        "zh": "2015年至2026年7月归档候选；按合资格股票数量剔除尾部，之后重建信号。"
+      },
+      "clock": {
+        "en": "Original formation and retention rules; compare equal/value weights and buffer settings separately.",
+        "zh": "沿用原形成与保留规则；等权、市值加权及缓冲设置需分别比较。"
+      },
+      "cost": {
+        "en": "Original simulated net assumptions; executable net returns are not certified.",
+        "zh": "沿用原模拟净收益假设，未认证可执行净收益。"
+      },
+      "missing": {
+        "en": "Changing exclusions changes membership. Source data and account coverage are not repaired by the selector.",
+        "zh": "改变剔除规则会改变成员；切换选项不能修复源数据与账户覆盖。"
+      }
+    },
+    "windows": {
+      "universe": {
+        "en": "Published signal-window snapshots and later reruns, including a 45-observation sensitivity.",
+        "zh": "原信号窗口快照与后续重放，含至少45个观测的敏感性方案。"
+      },
+      "clock": {
+        "en": "20/60/120-session windows; original run identity and exact sample support must be matched.",
+        "zh": "20／60／120日窗口；必须匹配原运行身份与准确样本。"
+      },
+      "cost": {
+        "en": "Retained annual simulated returns, not a fresh common-cost account comparison.",
+        "zh": "保留的年度模拟收益，并非新完成的共同成本账户对照。"
+      },
+      "missing": {
+        "en": "The 120-session replay discrepancy is unresolved. Do not select a winner by combining versions.",
+        "zh": "120日重放差异尚未解决，不能拼接不同版本后挑选优胜方案。"
+      }
+    },
+    "size-turnover": {
+      "universe": {
+        "en": "135 formations, April 2015–June 2026; actual total-cap quintiles and separately selectable status support.",
+        "zh": "135个形成日，2015年4月至2026年6月；按实际总市值分五组，状态支持样本另行选择。"
+      },
+      "clock": {
+        "en": "Strict prior 1/20/60 sessions; next-session adjusted open to next-formation adjusted close.",
+        "zh": "严格使用此前1／20／60个交易日；下一交易日复权开盘至下次形成日复权收盘。"
+      },
+      "cost": {
+        "en": "Gross monthly group returns and contrasts; no fees, slippage or impact deducted.",
+        "zh": "月度分组毛收益与差值，未扣费用、滑点或冲击。"
+      },
+      "missing": {
+        "en": "July 2026 formation is censored. Available endpoints can select the return sample; read coverage alongside returns.",
+        "zh": "2026年7月形成组截尾；可得终点可能筛选收益样本，需同时查看覆盖率。"
+      }
+    },
+    "style": {
+      "universe": {
+        "en": "134 shared formations, June 2015–July 2026; archived cohorts, selected K and residualization strength.",
+        "zh": "134个共同形成日，2015年6月至2026年7月；归档分组，按所选K与残差化强度比较。"
+      },
+      "clock": {
+        "en": "Cross-sectional descriptor exposures at formation, measured in full-cross-section SD units.",
+        "zh": "形成时点截面描述符暴露，以全截面标准差为单位。"
+      },
+      "cost": {
+        "en": "Exposure statistics, not returns; no trading-cost or performance estimate.",
+        "zh": "这里统计暴露而非收益，没有交易成本或业绩估计。"
+      },
+      "missing": {
+        "en": "Raw and residual ranks have their own finite support. No later status mask or complete historical industry certification.",
+        "zh": "原始与残差排序各有有效值范围；未套用后续状态筛选，也未认证完整历史行业。"
+      }
+    },
+    "book-cost": {
+      "universe": {
+        "en": "Selected China A-share order books and a separate snapshot-path scenario; not the NAV portfolio.",
+        "zh": "抽选的A股盘口与独立快照路径情景，并非净值曲线对应的组合。"
+      },
+      "clock": {
+        "en": "Read the retained quote/sample timestamps and displayed-book or path rule in each panel.",
+        "zh": "逐项核对所保留的报价、样本时点与静态盘口或路径规则。"
+      },
+      "cost": {
+        "en": "Modeled book costs under stated ticket assumptions; not observed fills or a calibrated causal-impact estimate.",
+        "zh": "按指定订单金额模拟的盘口成本，不是实际成交或经校准的因果冲击估计。"
+      },
+      "missing": {
+        "en": "Uncompleted quantity and coverage remain visible. Missing or stale quotes cannot certify executable capacity.",
+        "zh": "保留未完成数量与覆盖率；缺失或陈旧报价不能证明可执行容量。"
+      }
+    },
+    "liquidity": {
+      "universe": {
+        "en": "Source-specific market groups and periods; common dates do not harmonize historical security universes.",
+        "zh": "各来源的市场分组与区间；共同日期不等于统一历史证券池。"
+      },
+      "clock": {
+        "en": "Lagged traded-value aggregates; source-specific snapshots are not combined into one same-day comparison.",
+        "zh": "滞后成交额汇总；不同来源快照不合并为同日对照。"
+      },
+      "cost": {
+        "en": "Trading activity in USD, not spread, slippage, impact or net return.",
+        "zh": "以美元计的交易活跃度，不是价差、滑点、冲击或净收益。"
+      },
+      "missing": {
+        "en": "Empty groups and absent markets remain missing. The retained 2026 common window excludes the US.",
+        "zh": "空分组和未覆盖市场保留缺失；保留的2026年共同窗口不含美国。"
+      }
+    },
+    "risk": {
+      "universe": {
+        "en": "Early 2008–2014 summaries across retained holding counts; separate from the later 400-name NAV.",
+        "zh": "2008—2014年早期不同持股数量的汇总，与后续400只股票净值独立。"
+      },
+      "clock": {
+        "en": "Historical drawdown and completed underwater episodes; these are not a common account replay.",
+        "zh": "历史回撤与已完成水下期，并非统一账户重放。"
+      },
+      "cost": {
+        "en": "No added cost or capacity model; source reconstruction limits remain.",
+        "zh": "没有新增成本或容量模型，仍受原净值重建限制。"
+      },
+      "missing": {
+        "en": "Early ST/suspension coverage is incomplete; unfinished underwater episodes are right-censored.",
+        "zh": "早期ST与停牌覆盖不完整；未结束水下期存在右截尾。"
+      }
+    },
+    "nav": {
+      "universe": {
+        "en": "One published 400-name NAV reconstruction beginning in 2015; the date control selects a window of that same path.",
+        "zh": "一套始于2015年的400只股票净值重建；日期控件只选择同一条路径的窗口。"
+      },
+      "clock": {
+        "en": "Returns and holding-period diagnostics use retained NAV observation dates, not an independently verified order clock.",
+        "zh": "收益与持有期诊断使用保留的净值观测日，不代表已独立核验下单时钟。"
+      },
+      "cost": {
+        "en": "No transaction-cost or capacity model; do not read the curve as executable net account performance.",
+        "zh": "没有交易成本或容量模型，不能将曲线当作可执行净账户业绩。"
+      },
+      "missing": {
+        "en": "Historical eligibility, prices and corporate actions inherit reconstruction limits. No missing holdings are repaired here.",
+        "zh": "历史资格、价格与公司行为沿用重建限制，本页未修复缺失持仓。"
+      }
+    }
+  }
+}
