@@ -142,5 +142,9 @@
   "notionalAxis": {
     "en": "Request (CNY)",
     "zh": "订单金额（元）"
+  },
+  "detailTitle": {
+    "en": "Book and five-minute snapshot evidence",
+    "zh": "盘口样本与五分钟情景"
   }
 }

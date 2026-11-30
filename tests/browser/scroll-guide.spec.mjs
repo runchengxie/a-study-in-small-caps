@@ -14,12 +14,12 @@ test('scrolling forwards and backwards selects actual NAV windows and cost assum
  await step(page,'returns','2015');await expect(page.locator('#home-return-readout')).toContainText('2015-12-31');
  await step(page,'risk','2024');await expect(page.locator('#home-chart-year')).toHaveValue('2024');
  await step(page,'risk','context');await expect(page.locator('#home-chart-year')).toHaveValue('all');
- await step(page,'cost','base');await expect(page.locator('#cost-spread')).toHaveValue('50');
- await step(page,'cost','wide');await expect(page.locator('#cost-spread')).toHaveValue('100');
- await expect(page.locator('#cost-rows tr').nth(1)).toContainText('12%');
- await step(page,'cost','half');await expect(page.locator('#cost-replacement')).toHaveValue('50');
- await expect(page.locator('#cost-rows tr').nth(1)).toContainText('6%');
- await step(page,'cost','wide');await expect(page.locator('#cost-replacement')).toHaveValue('100');
+ await step(page,'cost','daily');await expect(page.locator('#home-cost-case')).toHaveValue('fees_10m');
+ await step(page,'cost','weekly');await expect(page.locator('#home-cost-case')).toHaveValue('weekly_10m');
+ await expect(page.locator('[data-home-cost-readout]')).toContainText('0.52%');
+ await step(page,'cost','buffer');await expect(page.locator('#home-cost-case')).toHaveValue('buffer_10m');
+ await expect(page.locator('[data-home-cost-readout]')).toContainText('0.20%');
+ await step(page,'cost','weekly');await expect(page.locator('#home-cost-case')).toHaveValue('weekly_10m');
 });
 test('manual exploration pauses following and resuming uses the current step',async({page})=>{
  await page.setViewportSize({width:1440,height:1000});await page.goto('./');await step(page,'risk','2024');
@@ -57,6 +57,6 @@ test('without JavaScript the complete figures and all reading steps remain avail
  await expect(page.locator('#home-return-chart')).toBeVisible();await expect(page.locator('#home-drawdown-chart svg')).toBeVisible();
  await expect(page.locator('[data-scroll-step]')).toHaveCount(9);await expect(page.locator('[data-scroll-toggle]').first()).toBeHidden();
  expect(await page.locator('#research .scroll-figure').evaluate(el=>getComputedStyle(el).position)).toBe('static');
- await page.locator('#cost-scenario details').first().locator('summary').click();await expect(page.locator('#cost-rows')).toBeVisible();
+ await page.locator('[data-home-cost-table-detail]>summary').click();await expect(page.locator('[data-home-cost-table]')).toBeVisible();
  }finally{await context.close();}
 });
