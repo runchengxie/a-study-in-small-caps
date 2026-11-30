@@ -833,7 +833,7 @@
       ],
       "limitations": [
         {
-          "en": "The 2838 entry intervals overlap.2822 have a first strictly later NAV at or above the entry value;16 are censored. These counts are not a future loss probability. A first touch need not persist, and historical maxima do not bound future losses or waiting. Calendar days and observation intervals are reported separately.",
+          "en": "The 2,838 entry intervals overlap. 2,822 have a first strictly later NAV at or above the entry value; 16 are censored. These counts are not a future loss probability. A first touch need not persist, and historical maxima do not bound future losses or waiting. Calendar days and observation intervals are reported separately.",
           "zh": "2838个买入区间互相重叠，其中2822个找到严格在后的首个不低于买入净值的触点，16个右截尾。这些数量不是未来亏损概率；首次触点不保证后来持续盈利，历史极值也不约束未来亏损与等待。日历天和观测间隔分别报告。"
         },
         {
@@ -1996,7 +1996,7 @@
       },
       "conclusion": {
         "en": "Within the archived smallest 20%, growing the equal-weight raw low-turnover list from 10 to 400 weakens its low-volatility tilt while leaving its small-size tilt almost unchanged. Across 134 common dates, the lower-volatility exposure relative to the smallest cohort mean falls from +0.815 to +0.370 SD; market-wide size stays near −1.18 SD. The exposure unit is the full archived market cross-section’s population standard deviation. This describes holdings, not an optimal-return count.",
-        "zh": "在归档市值最小的20%中，把原始低换手名单等权从10只扩大到400只的低波动倾向减弱，小市值倾向几乎没变。在134个共同日期上，相对最小组均值的低波动暴露从+0.815降至+0.370个标准差，市值暴露仍约为−1.18个标准差。单位采用全归档截面的标准差，市值参照全池均值。这描述持仓特征，还没有回答哪个数量收益最好。"
+        "zh": "在归档市值最小的20%中，把原始低换手名单等权从10只扩大到400只，低波动倾向减弱，小市值倾向几乎没变。在134个共同日期上，相对最小组均值的低波动暴露从+0.815降至+0.370个标准差，市值暴露仍约为−1.18个标准差。单位采用全归档截面的标准差，市值参照全池均值。这描述持仓特征，还没有回答哪个数量收益最好。"
       },
       "markets": [
         "A-share",
