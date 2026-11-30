@@ -2159,16 +2159,16 @@
         "zh": "小微盘信号最终持有了什么风格？"
       },
       "summary": {
-        "en": "Archived-panel diagnostics connect low turnover, holdings breadth and style exposures; execution and risk forecasting need separate evidence.",
-        "zh": "归档诊断已比较低换手信号在不同持股数量下的风格暴露。实际交易成本和风险预测仍需独立检验。"
+        "en": "Actual-capitalization sorts do not establish an extra low-turnover benefit in the smallest group. Conditional returns, separate legs and missing endpoint coverage are now visible.",
+        "zh": "实际市值分组尚未支持低换手在最小组额外增强。本页已补充两端条件收益与缺失覆盖。"
       },
       "question": {
         "en": "Can public style decomposition distinguish shared exposures from candidate stock-selection information?",
         "zh": "公开风格拆解能否区分共同风险暴露与候选选股信息？"
       },
       "conclusion": {
-        "en": "Style decomposition is worth building, but signal residualization does not neutralize Top K holdings. The archived residual tail reverses its low-volatility tilt; neither its net alpha nor a commercial Barra replication is established.",
-        "zh": "持仓需要单独检查风格。归档残差信号选出的头部股票，低波动暴露由正转负。净Alpha仍待验证，公开模型与商业Barra模型的等价性也尚未确立。"
+        "en": "In this retrospective sample, the smallest-group 60-session low-minus-high spread is 0.25 percentage points per month; its difference from the largest group has an interval crossing zero. These are conditional gross returns, with net account performance still unverified.",
+        "zh": "这轮回溯中，最小市值组的60日低减高月均收益差约为0.25个百分点。它与最大组的收益差之差，区间跨过零。这里按可得端点计算毛收益，净账户表现仍待验证。"
       },
       "markets": [
         "A-share"
@@ -2195,7 +2195,8 @@
         "SRC-STYLE-BREADTH-20261128",
         "SRC-MSCI-CNE5",
         "SRC-PAPER-021",
-        "SRC-STYLE-EXPOSURES"
+        "SRC-STYLE-EXPOSURES",
+        "SRC-SIZE-TURNOVER-20261130"
       ],
       "opening": [
         {
@@ -2322,8 +2323,8 @@
           },
           "paragraphs": [
             {
-              "en": "The proposed extension reuses the broad-market explorer’s organization, with factor selection, annual comparisons and correlations. Each new result must be recomputed on a declared small-stock universe. The current chapter contains archived exposure diagnostics; the extended return and machine-learning experiments below remain planned.",
-              "zh": "本页可沿用全市场页面的因子选择和逐年比较方式，并加入因子相关性。新增收益结果须在明确的小微盘股票池内重算。目前已展示的是归档暴露诊断，下面的收益与机器学习实验仍待开展。"
+              "en": "This chapter now adds actual-capitalization/turnover return sorts beside the existing exposure diagnostic. The explorer separates observed returns and coverage. Net-account and machine-learning experiments remain planned.",
+              "zh": "本页已在暴露诊断之外补充实际市值与换手分组收益，互动图分别展示可观测收益和覆盖。净账户与机器学习实验仍待开展。"
             },
             {
               "en": "First compare turnover, volatility and reversal/momentum while controlling for size. Define the small-stock cohort from formation-date size ranks and retain a broad-universe comparator on common dates. Report exclusions, available names and later missing returns. A relative smallest-fifth cohort and an absolute microcap threshold are separate specifications.",
@@ -2343,6 +2344,18 @@
           },
           "paragraphs": [
             {
+              "en": "The recomputed 60-session turnover mean matches all 521,325 paired archived raw observations. Its strict full-window requirement leaves fewer finite rows than the earlier archive. The common return comparison has 135 formations from April 2015 to June 2026; July 2026 is censored. The separate 120-session replay discrepancy remains unresolved.",
+              "zh": "重算的60日换手均值在521,325条可配对记录上与归档原值一致。严格完整窗口要求使有效支持少于早期归档。收益共同比较覆盖2015年4月至2026年6月的135个形成日，2026年7月末组单独截尾。120日窗口的历史重放差异仍未解决。"
+            },
+            {
+              "en": "After observed formation-date ST/suspension exclusions, the smallest quintile has mean monthly low/high returns of 1.6175% and 1.3666%, a 0.2509-point spread. The largest-quintile spread is 1.0465 points. The smallest-minus-largest contrast is −0.7956 points, with a 95% paired 12-month block interval of −2.2327 to +0.6184. Prior-1 and 20-session intervals also cross zero. This history does not establish extra synergy in the smallest group.",
+              "zh": "按形成日观测状态剔除ST与停牌后，最小市值组低、高换手月均收益分别为1.6175%和1.3666%，相差0.2509个百分点。最大组收益差为1.0465个百分点。最小组减最大组的交叉差为−0.7956个百分点，95%配对12月分块区间为−2.2327至+0.6184。滞后1日与20日版本的区间也跨过零，这段历史尚未支持最小组额外增强。"
+            },
+            {
+              "en": "In the smallest group, the conditional benchmark, high-turnover exclusion and low-turnover selection means are 1.5813%, 1.6339% and 1.6175% per month. Mean observed endpoint weights are 98.62%, 98.63% and 98.75%; minimum weights are 87.89%, 87.98% and 91.36%. Missing members remain counted in coverage while return means use observed endpoints, so these are not reconciled net accounts. The earlier 86-period positive-PE/control sample is separate.",
+              "zh": "最小组内，条件等权基准、剔除高换手和选择低换手的月均收益分别为1.5813%、1.6339%和1.6175%。平均端点观测权重分别为98.62%、98.63%和98.75%，最低分别为87.89%、87.98%和91.36%。缺价成员保留在覆盖分母中，收益均值按可得端点计算，尚不能对账完整净账户。此前86期正PE与控制数据样本另行保留。"
+            },
+            {
               "en": "Define turnover windows separately. The broad-market legacy label uses formation-date turnover, whereas the existing small-cap archive examines a 60-session signal. Keep one-day, 20-session and 60-session descriptors as distinct versions and verify their share-count denominators. Low stock turnover and low portfolio trading turnover are different measurements.",
               "zh": "换手窗口需要分别定义。全市场历史档案的低换手标签使用形成日换手率，现有小盘归档研究考察60个交易日信号。单日、20日和60日版本应分别登记，并核实股本分母。个股换手率与组合调仓换手率也要分别计算。"
             },
@@ -2354,7 +2367,8 @@
               "en": "Test a size-by-turnover interaction alongside the two main effects and predeclared controls; report coefficient sensitivity and collinearity. Separately compare the local equal-weight benchmark, exclusion of high-turnover stocks and a low-turnover tilt in the same long-only ledger. This identifies whether avoiding high-turnover losses accounts for the observed spread and whether the long-only tilt survives costs.",
               "zh": "回归中同时保留市值、换手主效应与交互项，控制变量预先固定，并报告系数敏感性和共线性。多头账户另行比较组内等权基准、剔除高换手股票和偏向低换手股票，三者使用同一账本。这样可以检查收益差有多少来自高换手组亏损，以及低换手多头优势能否覆盖成本。"
             }
-          ]
+          ],
+          "instrument": "size-turnover"
         },
         {
           "id": "smallcap-ml-validation",
@@ -2390,6 +2404,10 @@
         {
           "en": "Risk estimation and broker-calibrated costs require additional aligned inputs. Prior protocols specify different 12/24-period requirements; a named timestamped protocol is needed, and neither count alone guarantees reliability.",
           "zh": "风险估计和经券商校准的成本仍需额外对齐输入。历史协议存在12／24期不同要求，下一轮需具名、带时间戳的协议，期数本身不保证可靠。"
+        },
+        {
+          "en": "The new 135-period sorts use actual total capitalization and reconstructed status support. Available-endpoint returns can be selected by missingness. Group intervals do not adjust for every prior specification, and no causal interaction or new out-of-sample account result is established.",
+          "zh": "新增135期分组使用实际总市值与重建状态支持，可得端点收益仍可能受到缺失选择影响。分组区间未覆盖此前全部设定，也未建立因果交叉作用或新的样本外账户结果。"
         }
       ],
       "nextSteps": [
@@ -4234,6 +4252,23 @@
         "en": "Exact public QMR aggregate. Separate 40-main-board-stock minute-account windows cover 2024 H2 (125 sessions) and 2025 (243 sessions). The 18 modeled scenarios use fee assumptions and limited historical-reference evidence, without broker-fill or own-impact calibration. The homepage selects three CNY 10m cases. Periods are not annualized or joined to the 400-stock NAV.",
         "zh": "QMR公开汇总的逐字节副本。40只主板股票的分钟账户分别覆盖2024年下半年125个交易日、2025年243个交易日，共18组模拟。费用采用研究设定，历史参考信息仍有限，券商成交与自身冲击尚未校准。首页选取三组1000万元情景，区间未年化，也未接入400只股票净值。"
       }
+    },
+    {
+      "id": "SRC-SIZE-TURNOVER-20261130",
+      "title": {
+        "en": "Reviewed actual-size and lagged-turnover diagnostic",
+        "zh": "已核对的实际市值与滞后换手诊断"
+      },
+      "url": "https://github.com/runchengxie/quant-market-research/blob/cc7805c378c100218bfe3eaa0002fb2dfa56c11b/web/src/data/size-turnover-reviewed.json",
+      "reviewedOn": "2026-11-30",
+      "sha256": "465edb7e20b059a2ca615192b306a3c3aa30fcbe9279c6f7f3f3f27e26d84273",
+      "kind": "review",
+      "scope": {
+        "en": "135 matched formations; two archived/status-support samples, three lagged windows and 25 cells each. Conditional observed-endpoint gross means, not certified PIT or executable net returns.",
+        "zh": "135个共同形成日，两个归档／状态支持样本，三个滞后窗口各25格。收益为端点可得条件下的毛均值，历史资格与可交易净收益尚未认证。"
+      },
+      "dataCutoff": "2026-07-31",
+      "revision": "cc7805c378c100218bfe3eaa0002fb2dfa56c11b"
     }
   ],
   "history": [
