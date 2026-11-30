@@ -26,9 +26,9 @@ for(const width of [1366,390])for(const lang of ['en','zh']){
   await links.nth(1).click();await expect(page).toHaveURL(/size-turnover-and-robustness\//);
  });
 }
-test('summary, route and comparison conditions remain available without JavaScript',async({browser})=>{
+test('summary, route and comparison conditions remain available without JavaScript',async({browser,baseURL})=>{
  const context=await browser.newContext({javaScriptEnabled:false});const page=await context.newPage();
- await page.goto('http://127.0.0.1:4381/a-study-in-small-caps/investigations/smallcap-style-attribution/');
+ await page.goto(new URL('investigations/smallcap-style-attribution/',baseURL).href);
  await expect(page.locator('[data-chapter-summary]')).toContainText(reading.chapters['INV-012'].scope.en);
  await expect(page.locator('[data-reading-path] ol a')).toHaveCount(4);
  await expect(page.locator('[data-comparison-context="style"]')).toContainText(reading.contexts.style.cost.en);

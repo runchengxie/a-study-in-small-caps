@@ -1,9 +1,12 @@
 ---
+import ComparisonContext from './ComparisonContext.astro';
 import Text from './Text.astro';
 import ui from '../data/exit-ui.json';
 import SourceInfo from './SourceInfo.astro';
 ---
-<section class="evidence-section" id="exit-delay"><h2><Text value={ui.title}/></h2><p class="boundary-note"><Text value={ui.scope}/></p>
+<section class="evidence-section" id="exit-delay">
+<ComparisonContext kind="nav"/>
+<h2><Text value={ui.title}/></h2><p class="boundary-note"><Text value={ui.scope}/></p>
 <label><Text value={ui.delay}/><select id="exit-delay-select">{[1,3,5].map(d=><option value={d}>{d}</option>)}</select></label>
 <div class="table-scroll"><table><thead><tr>{['threshold','date','observed','end','change'].map(k=><th><Text value={ui[k as keyof typeof ui]}/></th>)}</tr></thead><tbody id="exit-delay-rows"></tbody></table></div>
 <p><Text value={ui.limit}/></p><noscript><p><Text value={ui.nojs}/></p></noscript><SourceInfo ids={['SRC-NAV']}/></section>

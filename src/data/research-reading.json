@@ -367,6 +367,42 @@
         "en": "Historical eligibility, prices and corporate actions inherit reconstruction limits. No missing holdings are repaired here.",
         "zh": "历史资格、价格与公司行为沿用重建限制，本页未修复缺失持仓。"
       }
+    },
+    "scenario": {
+      "universe": {
+        "en": "Hypothetical inputs; no observed stock sample.",
+        "zh": "假设输入，没有实测股票样本。"
+      },
+      "clock": {
+        "en": "Holding intervals of 5/21/63 sessions, annualized arithmetically using 252 sessions.",
+        "zh": "持有间隔为5／21／63个交易日，按每年252个交易日作算术年化。"
+      },
+      "cost": {
+        "en": "One full quoted spread per complete buy-and-sell cycle, scaled by replacement fraction; fees and impact excluded.",
+        "zh": "每轮完整买卖计一个完整报价价差，按替换比例折算；不含费用与冲击。"
+      },
+      "missing": {
+        "en": "No fill, queue, signal-return or price-drift data. This is a cost hurdle, not a forecast or observed portfolio loss.",
+        "zh": "没有成交、排队、信号收益或价格漂移数据。这是成本门槛，不是预测或实测组合损失。"
+      }
+    },
+    "atlas": {
+      "universe": {
+        "en": "Separate archived panels with their own samples and filters; the panel selector does not create common support.",
+        "zh": "各归档面板保留自己的样本与筛选；切换面板不会形成共同样本。"
+      },
+      "clock": {
+        "en": "Check the selected panel’s dates, units and versioned source. No single signal or execution clock applies to the atlas.",
+        "zh": "核对所选面板的日期、单位与版本来源；证据地图没有统一的信号或执行时钟。"
+      },
+      "cost": {
+        "en": "Cost treatment is source-specific. Do not rank gross spreads, simulated net returns and cost diagnostics as one performance series.",
+        "zh": "成本口径随来源而异，不能将毛收益差、模拟净收益与成本诊断排成同一业绩序列。"
+      },
+      "missing": {
+        "en": "Retained projections do not repair historical eligibility or missing observations. Open the panel boundary and original source before comparing.",
+        "zh": "保留的投影不会修复历史资格或缺失观测；比较前需查看面板限制与原来源。"
+      }
     }
   }
 }
