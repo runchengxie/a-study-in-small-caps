@@ -1,0 +1,68 @@
+---
+import Text from './Text.astro';import Option from './Option.astro';import SourceInfo from './SourceInfo.astro';import ComparisonContext from './ComparisonContext.astro';
+import BreadthPlot from './BreadthPlot.astro';import ui from '../data/ui.json';import styles from '../data/style-ui.json';import data from '../../public/evidence/style-exposures.json';
+import {FACTORS,SIGNALS,selectBreadth,finiteValue,exposureValue,axisBound} from '../lib/breadth-explorer';
+const selected=selectBreadth(data,'smallest_20pct',SIGNALS[0]);
+const initialFactor='lowvol_score';
+const n=(v:unknown,digits=3)=>v===null||v===undefined?'—':new Intl.NumberFormat('en-US',{maximumFractionDigits:digits}).format(Number(v));
+const pct=(v:unknown)=>v===null||v===undefined?'—':new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(Number(v));
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+---
+<section data-breadth-explorer class="breadth-explorer" aria-labelledby="breadth-title">
+<h3 id="breadth-title"><Text k="breadthTitle"/></h3><p><Text k="breadthIntro"/></p><p class="small"><Text k="breadthSample"/></p>
+<fieldset disabled class="breadth-controls">
+<label><Text value={styles.scope}/><select data-breadth="scope"><Option value="smallest_20pct" text={styles.smallest_20pct}/><Option value="all" text={styles.all}/></select></label>
+<label><Text k="breadthSignal"/><select data-breadth="signal"><Option value={SIGNALS[0]} text={styles.raw}/><Option value={SIGNALS[1]} text={styles.residual}/></select></label>
+<label><Text k="breadthMetric"/><select data-breadth="metric"><Option value="effective_holdings" k="breadthEffective"/><Option value="max_weight" k="breadthMaxWeight"/></select></label>
+<label><Text k="breadthCharacteristic"/><select data-breadth="factor">{FACTORS.map(f=><Option value={f} text={styles[f]} selected={f===initialFactor}/>)}</select></label>
+<label><Text value={styles.benchmark}/><select data-breadth="basis"><Option value="local" text={styles.local}/><Option value="all" text={styles.all}/></select></label>
+</fieldset>
+<p class="breadth-legend"><span class="equal"><Text value={styles.equal}/></span><span class="rank"><Text value={styles.rank}/></span></p>
+<p class="small"><Text k="breadthKeyboard"/></p>
+<h4><Text k="breadthConcentration"/> · <span data-breadth-metric><Text k="breadthEffective"/></span></h4>
+<div data-breadth-chart="concentration" class="breadth-plot"><BreadthPlot values={selected.map(rows=>rows.map(row=>finiteValue(row,'effective_holdings')))} bound={400} title={ui.breadthConcentration.en}/></div>
+<h4><Text k="breadthExposureTitle"/> · <span data-breadth-factor><Text value={styles[initialFactor]}/></span> (<Text value={styles.exposure}/>)</h4>
+<div data-breadth-chart="exposure" class="breadth-plot"><BreadthPlot values={selected.map(rows=>rows.map(row=>exposureValue(row,initialFactor,'local')))} bound={axisBound(data,'exposure',initialFactor)} signed title={ui.breadthExposureTitle.en}/></div>
+<p class="small"><Text k="breadthSameDates"/></p>
+<p data-breadth-readout aria-live="polite"><Text k="breadthReadout"/> · K 50 · <Text value={styles.equal}/> 50 · <Text value={styles.rank}/> {n(selected[1][2].effective_holdings,1)}</p>
+<p><Text k="breadthTableNote"/></p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="breadth-table-caption"><table>
+<caption id="breadth-table-caption"><Text k="breadthExact"/></caption>
+<thead><tr>{['breadthWeight','breadthK','breadthSelected','breadthEffective','breadthMaxWeight'].map(k=><th scope="col"><Text k={k}/></th>)}<th scope="col"><Text value={styles.exposure}/></th><th scope="col"><Text value={styles.dates}/></th>{['breadthUnknownIndustry','breadthMomentumDates','breadthMomentumCoverage','breadthShortfall'].map(k=><th scope="col"><Text k={k}/></th>)}</tr></thead>
+<tbody data-breadth-table>{selected.flatMap((rows,j)=>rows.map(row=><tr data-k={row.k} data-gamma={j?'.5':'0'} data-selected={row.k===50?'true':undefined}><th scope="row"><Text value={j?styles.rank:styles.equal}/></th><td>{row.k}</td><td>{n(row.selected_count,2)}</td><td>{n(row.effective_holdings,2)}</td><td>{pct(row.max_weight)}</td><td>{n(exposureValue(row,initialFactor,'local'))}</td><td>{row[`${initialFactor}_vs_local_valid_dates`]}/134</td><td>{pct(row.industry_missing_weight)}</td><td>{row.momentum_126_21d_score_vs_all_valid_dates}/134</td><td>{pct(row.momentum_126_21d_score_coverage)}</td><td>{pct(row.shortfall)}</td></tr>))}</tbody>
+</table></div>
+<noscript><p><Text k="breadthNoJS"/></p></noscript>
+<p class="boundary-note"><Text k="breadthLimit"/></p><details><summary><Text k="breadthCalculation"/></summary><p><Text k="breadthWeightDefinition"/></p><p><Text k="breadthBoundary"/></p><ComparisonContext kind="breadth"/></details>
+<a href={`${base}evidence/style-exposures.json`} download><Text value={styles.download}/></a><SourceInfo ids={['SRC-BREADTH-EXPLORER-20261130','SRC-STYLE-EXPOSURES','SRC-STYLE-BREADTH-20261128']}/>
+</section>
+<script>
+import data from '../../public/evidence/style-exposures.json';import styles from '../data/style-ui.json';import ui from '../data/ui.json';
+import {COUNTS,selectBreadth,finiteValue,exposureValue,axisBound,chartPaths} from '../lib/breadth-explorer';import {local,format} from '../lib/i18n';
+const root=document.querySelector<HTMLElement>('[data-breadth-explorer]');
+if(root){
+ const field=(k:string)=>root.querySelector<HTMLSelectElement>(`[data-breadth="${k}"]`)!;
+ const label=(k:keyof typeof ui)=>local(ui[k]);const num=(v:unknown,d=3)=>typeof v==='number'&&Number.isFinite(v)?format(v,{maximumFractionDigits:d}):'—';
+ const percent=(v:unknown)=>typeof v==='number'&&Number.isFinite(v)?format(v,{style:'percent',maximumFractionDigits:2}):'—';
+ const ns='http://www.w3.org/2000/svg';let index=2;
+ const svgNode=(tag:string,attrs:Record<string,string|number>,parent:Element)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));parent.append(node);return node;};
+ const render=()=>{
+  const pair=selectBreadth(data,field('scope').value,field('signal').value);const factor=field('factor').value as keyof typeof styles,basis=field('basis').value,metric=field('metric').value;
+  root.querySelector('[data-breadth-metric]')!.textContent=label(metric==='max_weight'?'breadthMaxWeight':'breadthEffective');root.querySelector('[data-breadth-factor]')!.textContent=local(styles[factor]);
+  const announce=()=>{const k=COUNTS[index];root.querySelector('[data-breadth-readout]')!.textContent=`${label('breadthReadout')} · ${label('breadthK')} ${k} · `+pair.map((rows,j)=>`${local(j?styles.rank:styles.equal)}: ${label('breadthSelected')} ${num(rows[index].selected_count,2)}, ${label('breadthEffective')} ${num(rows[index].effective_holdings,2)}, ${label('breadthMaxWeight')} ${percent(rows[index].max_weight)}, ${local(styles[factor])} ${num(exposureValue(rows[index],factor,basis))}`).join(' | ');root.querySelectorAll<HTMLElement>('tbody tr').forEach(row=>row.dataset.selected=Number(row.dataset.k)===k?'true':'false');root.querySelectorAll('[data-point]').forEach(p=>p.setAttribute('r',Number(p.getAttribute('data-point'))===index?'6':'4'));};
+  for(const kind of ['concentration','exposure']){
+   const signed=kind==='exposure';const bound=axisBound(data,signed?'exposure':metric,factor);const values=pair.map(rows=>rows.map(row=>signed?exposureValue(row,factor,basis):finiteValue(row,metric)));
+   const holder=root.querySelector(`[data-breadth-chart="${kind}"]`)!;const svg=svgNode('svg',{viewBox:'0 0 700 380',role:'img',tabindex:0,'aria-label':label(signed?'breadthExposureTitle':'breadthConcentration'),'data-bound':bound},document.createElement('div'));
+   const text=(s:string,x:number,y:number,anchor='start')=>{const t=svgNode('text',{x,y,'text-anchor':anchor,fill:'currentColor'},svg);t.textContent=s;};
+   const y=(v:number)=>signed?190-v/bound*135:325-v/bound*270;
+   for(const tick of signed?[-bound,0,bound]:[0,bound/2,bound]){svgNode('line',{x1:65,x2:645,y1:y(tick),y2:y(tick),stroke:'var(--line)'},svg);text(!signed&&metric==='max_weight'?percent(tick):num(tick,2),53,y(tick)+4,'end');}
+   COUNTS.forEach((k,i)=>text(String(k),65+(k-10)/390*580,350+(i%2)*18,'middle'));
+   chartPaths(values,bound,signed).forEach((path,j)=>{svgNode('path',{d:path,fill:'none',stroke:j?'var(--accent)':'var(--plot-series)','stroke-width':2,'stroke-dasharray':j?'6 4':''},svg);values[j].forEach((v,i)=>{if(v===null)return;const p=svgNode('circle',{cx:65+(COUNTS[i]-10)/390*580,cy:y(v),r:4,fill:j?'var(--accent)':'var(--plot-series)','data-point':i},svg);p.addEventListener('pointerenter',()=>{index=i;announce();});});});
+   svg.addEventListener('keydown',event=>{const e=event as KeyboardEvent;if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();index=e.key==='Home'?0:e.key==='End'?6:Math.max(0,Math.min(6,index+(e.key==='ArrowLeft'?-1:1)));announce();});holder.replaceChildren(svg);
+  }
+  const rows=pair.flatMap((observations,j)=>observations.map(row=>{const tr=document.createElement('tr');tr.dataset.k=String(row.k);tr.dataset.gamma=j?'.5':'0';const cells=[local(j?styles.rank:styles.equal),String(row.k),num(row.selected_count,2),num(row.effective_holdings,2),percent(row.max_weight),num(exposureValue(row,factor,basis)),`${num(row[`${factor}_vs_${basis}_valid_dates`],0)}/134`,percent(row.industry_missing_weight),`${num(row.momentum_126_21d_score_vs_all_valid_dates,0)}/134`,percent(row.momentum_126_21d_score_coverage),percent(row.shortfall)];cells.forEach((value,i)=>{const td=document.createElement(i?'td':'th');if(!i)td.setAttribute('scope','row');td.textContent=value;tr.append(td);});return tr;}));root.querySelector('[data-breadth-table]')!.replaceChildren(...rows);announce();
+ };root.querySelector<HTMLFieldSetElement>('fieldset')!.disabled=false;root.querySelectorAll('select').forEach(select=>select.addEventListener('change',render));document.addEventListener('research:locale',render);render();
+}
+</script>
+<style>
+.breadth-explorer{border:1px solid var(--line);padding:1.5rem;background:var(--panel);margin:2rem 0;min-width:0}.breadth-controls{display:flex;flex-wrap:wrap;gap:1rem;padding:0;border:0;margin:1.5rem 0}.breadth-controls label{display:grid;gap:.5rem;font:13px/1.5 system-ui}.breadth-controls select{max-width:100%}.breadth-legend{display:flex;gap:1.5rem;flex-wrap:wrap;font:13px/1.6 system-ui}.equal{color:var(--plot-series)}.rank{color:var(--accent)}.equal:before,.rank:before{content:'';display:inline-block;width:1.5rem;border-top:2px solid;margin-right:.4rem;vertical-align:middle}.rank:before{border-top-style:dashed}.breadth-plot{max-width:100%;overflow-x:auto}.breadth-plot :global(svg){width:100%;min-width:550px;display:block;font:13px system-ui}.breadth-explorer table{min-width:1100px;font:12px/1.6 system-ui;width:100%;border-collapse:collapse}.breadth-explorer :global(th),.breadth-explorer :global(td){padding:.55rem;border-bottom:1px solid var(--line);text-align:left}.breadth-explorer :global(tr[data-selected=true]){background:var(--paper)}caption{text-align:left;font-weight:600;padding:.8rem 0}[data-breadth-readout]{font:13px/1.8 system-ui;overflow-wrap:anywhere}@media(max-width:600px){.breadth-explorer{padding:1rem}.breadth-controls label{max-width:100%}}
+</style>

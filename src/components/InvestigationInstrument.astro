@@ -11,6 +11,8 @@ import PathExplorer from './PathExplorer.astro';
 import ExitDelay from './ExitDelay.astro';
 import CostScenario from './CostScenario.astro';
 import ResearchFocus from './ResearchFocus.astro';
+import BreadthExplorer from './BreadthExplorer.astro';
+import EntryRecoveryExplorer from './EntryRecoveryExplorer.astro';
 interface Props {kind:string;}
 const {kind}=Astro.props;
 ---
@@ -35,3 +37,5 @@ const {kind}=Astro.props;
 {kind==='size-turnover'&&<SizeTurnoverExplorer/>}
 {kind==='evidence-map'&&<ResearchEvidenceMap kind="evidence"/>}
 {kind==='cost-map'&&<ResearchEvidenceMap kind="costs"/>}
+{kind==='breadth'&&<BreadthExplorer/>}
+{kind==='entry-recovery'&&<EntryRecoveryExplorer/>}

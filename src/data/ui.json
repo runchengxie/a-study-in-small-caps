@@ -1326,5 +1326,253 @@
   "navMethods": {
     "en": "Methods & data",
     "zh": "方法与数据"
+  },
+  "breadthTitle": {
+    "en": "What changes as the list grows?",
+    "zh": "扩大名单后，哪些变化是真的？"
+  },
+  "breadthIntro": {
+    "en": "From 10 to 400 names, how much more evenly is capital spread—and how much do size and volatility preferences change? Compare equal allocation with more weight on higher-ranked stocks.",
+    "zh": "从10只增加到400只，钱分散了多少，小市值和低波动倾向又变了多少？对比等额分配与偏重排名靠前股票的分配方式。"
+  },
+  "breadthSignal": {
+    "en": "Selection signal",
+    "zh": "筛选信号"
+  },
+  "breadthConcentration": {
+    "en": "Concentration across requested K",
+    "zh": "目标K与权重集中度"
+  },
+  "breadthMetric": {
+    "en": "Concentration measure",
+    "zh": "集中度指标"
+  },
+  "breadthEffective": {
+    "en": "Equal-weight equivalent names",
+    "zh": "相当于几只等权股票"
+  },
+  "breadthMaxWeight": {
+    "en": "Mean largest position weight",
+    "zh": "平均最大单股权重"
+  },
+  "breadthExposureTitle": {
+    "en": "Style exposure across requested K",
+    "zh": "目标K与风格暴露"
+  },
+  "breadthCharacteristic": {
+    "en": "Comparable characteristic",
+    "zh": "可比特征"
+  },
+  "breadthK": {
+    "en": "Requested K",
+    "zh": "目标持股数K"
+  },
+  "breadthSelected": {
+    "en": "Mean selected names",
+    "zh": "平均选中股票数"
+  },
+  "breadthShortfall": {
+    "en": "Dates with fewer than K names",
+    "zh": "不足K的日期比例"
+  },
+  "breadthUnknownIndustry": {
+    "en": "Mean unknown-industry weight",
+    "zh": "平均行业未知权重"
+  },
+  "breadthMomentumDates": {
+    "en": "Momentum-complete dates / 134",
+    "zh": "动量完整日期 / 134"
+  },
+  "breadthMomentumCoverage": {
+    "en": "Mean momentum weight coverage",
+    "zh": "动量权重平均覆盖率"
+  },
+  "breadthExact": {
+    "en": "Exact values and coverage for every K",
+    "zh": "各K准确数值与覆盖"
+  },
+  "breadthTableNote": {
+    "en": "Rows are equal-date means. Actual names, effective holdings and requested K differ. Momentum appears only as coverage: its original-score complete dates vary with K, so its conditional exposure means are not connected here.",
+    "zh": "各行按日期等权平均。实际名单、有效持股数与目标K不同。原始信号的动量完整日期随K变化，因此这里只展示覆盖情况，不连接其条件暴露均值。"
+  },
+  "breadthKeyboard": {
+    "en": "Focus either chart and use Left/Right or Home/End to inspect the seven observed K values. Lines connect only these published observations; they do not estimate intermediate K.",
+    "zh": "聚焦任一图后，用左右方向键或Home/End查看七个已有K值。连线只连接公开观测点，不估计中间K。"
+  },
+  "breadthBoundary": {
+    "en": "Within each signal/date the finite-score list is nested across K; the raw and residual signals may select different securities. Short lists are resized rather than funded partly in cash. Each descriptor is standardized using that formation date’s full archived cross-section mean and population SD. Local reference subtracts the cohort mean without rescaling. Historical eligibility and descriptor vintages are not certified.",
+    "zh": "各信号在同一期内按有效评分形成嵌套K名单；原始与残差信号可能选中不同股票。名单不足时按已有股票调整权重，没有留现金。各描述符使用每个形成日全归档截面的均值和总体标准差标准化；组内参照只减组均值，不重新缩放。历史资格与描述符版本尚未认证。"
+  },
+  "breadthReadout": {
+    "en": "Selected observation",
+    "zh": "当前观测"
+  },
+  "breadthWeight": {
+    "en": "Weights",
+    "zh": "权重"
+  },
+  "breadthNoJS": {
+    "en": "Without JavaScript, the default smallest-20% raw-score comparison remains readable below; download the unchanged reviewed JSON for all 56 rows.",
+    "zh": "未启用JavaScript时，下方仍可阅读默认最小20%原始信号比较；全部56行见原样保留的已审查JSON。"
+  },
+  "breadthSameDates": {
+    "en": "Five plotted characteristics have 134 complete dates at every K and weight. Their common vertical scale is measured in each formation date’s full-cross-section standard-deviation units. Changing the local reference subtracts only the cohort mean.",
+    "zh": "入图五项特征在各K与权重下均有134个完整日期。共同纵轴使用每个形成日全截面标准差单位；切换组内参照只减去分组均值。"
+  },
+  "entryTitle": {
+    "en": "What if you entered on a bad date?",
+    "zh": "如果买在历史上较差的时点？"
+  },
+  "entryIntro": {
+    "en": "The frozen 400-name rule curve can lose money for a long time after entry. These three examples separate loss depth, completed waiting time and an unfinished wait.",
+    "zh": "冻结的400只股票规则净值，在买入后也可能长期亏损。三个例子分别查看亏损深度、已经结束的等待和还没结束的等待。"
+  },
+  "entryDeepest": {
+    "en": "Deepest loss before first recovery",
+    "zh": "首次回本前亏得最深"
+  },
+  "entryLongest": {
+    "en": "Longest completed wait",
+    "zh": "已回本中等待最久"
+  },
+  "entryCensored": {
+    "en": "Longest still-unrecovered wait",
+    "zh": "尚未回本中已等最久"
+  },
+  "entryDate": {
+    "en": "Entry observation date",
+    "zh": "买入观测日期"
+  },
+  "entryRecovery": {
+    "en": "First future return to entry level",
+    "zh": "曲线首次回到买入点"
+  },
+  "entryEndpoint": {
+    "en": "Observed through",
+    "zh": "观察截至"
+  },
+  "entryLoss": {
+    "en": "Worst observed return before recovery/end",
+    "zh": "回本前／截止时最差观测收益"
+  },
+  "entryTrough": {
+    "en": "Earliest trough date",
+    "zh": "最早谷底日期"
+  },
+  "entryDays": {
+    "en": "Calendar days",
+    "zh": "日历天"
+  },
+  "entrySteps": {
+    "en": "Observation intervals",
+    "zh": "观测间隔"
+  },
+  "entryAtLeast": {
+    "en": "At least",
+    "zh": "至少"
+  },
+  "entryUnknown": {
+    "en": "Not yet observed",
+    "zh": "尚未观测到"
+  },
+  "entryCompleted": {
+    "en": "Curve reached entry level",
+    "zh": "曲线曾回到买入点"
+  },
+  "entryStatus": {
+    "en": "Recovery status",
+    "zh": "回本状态"
+  },
+  "entryAll": {
+    "en": "All entries",
+    "zh": "全部买入日"
+  },
+  "entryStill": {
+    "en": "Unrecovered at sample end",
+    "zh": "样本末尚未回本"
+  },
+  "entryChoose": {
+    "en": "Inspect entry date",
+    "zh": "查看买入日期"
+  },
+  "entryChooseButton": {
+    "en": "Show this entry",
+    "zh": "显示此买入日"
+  },
+  "entryInvalid": {
+    "en": "Choose a date present in the frozen observations; absent dates are not filled or shifted.",
+    "zh": "请选择冻结序列已有的观测日期；缺少的日期不会填补或向邻日移动。"
+  },
+  "entryGraph": {
+    "en": "Observed return from entry until first recovery or sample end",
+    "zh": "从买入到首次回本或样本末的观测收益"
+  },
+  "entryKeyboard": {
+    "en": "Focus the chart and use Left/Right or Home/End to read actual observations. The line stops at the first future touch or at the sample endpoint.",
+    "zh": "聚焦图后，用左右方向键或Home/End读取实际观测。曲线到此后首次触点或样本终点为止。"
+  },
+  "entryCurveLimit": {
+    "en": "A rule-reconstruction curve, before trading costs; not an actual investor account. First break-even does not mean the path stayed profitable afterward.",
+    "zh": "规则重建曲线，未计交易成本，不是实际投资者账户。首次回本不代表之后一直盈利。"
+  },
+  "entryDefinition": {
+    "en": "For entry i, find the first later observation j with NAVj ≥ NAVi. Plot NAVt/NAVi − 1 through j, or through the final observation if j is absent. Loss minima include the entry value; ties take the earliest date. Waiting is counted separately in calendar days and observation intervals.",
+    "zh": "对买入日i，寻找严格在后的首个观测j，使NAVj ≥ NAVi。画出NAVt/NAVi − 1，直到j；找不到时画到样本末。亏损最低值包含买入当日，同值取最早日期。等待分别按日历天与观测间隔计算。"
+  },
+  "entryCensorLimit": {
+    "en": "An unfinished wait is a lower bound, not a completed recovery time. The final entry has no later observation: zero observed waiting or decline does not mean it recovered or that future loss is zero. These historical extremes do not bound future losses or waiting.",
+    "zh": "尚未结束的等待只给出下界，不是完整回本时间。最后一个买入日没有后续观测：已观察等待或跌幅为零，不代表已经回本，也不代表未来不会亏损。历史极值不是未来损失或等待的上限。"
+  },
+  "entrySummaryCounts": {
+    "en": "2,838 overlapping entry observations: 2,822 paths first reached their entry level in a later observation; 16 had no observed recovery by the endpoint. These are not independent investors or an investment success rate.",
+    "zh": "共2,838个互相重叠的买入观测日，2,822条路径在后续观测中首次回到买入水平，另16条到样本末仍未观测到回本。它们不是独立投资者，也不能换算为投资成功率。"
+  },
+  "entryTable": {
+    "en": "Exact entry-date results",
+    "zh": "逐买入日准确结果"
+  },
+  "entryPage": {
+    "en": "Table page",
+    "zh": "表格页码"
+  },
+  "entryPrevious": {
+    "en": "Previous page",
+    "zh": "上一页"
+  },
+  "entryNext": {
+    "en": "Next page",
+    "zh": "下一页"
+  },
+  "entryNoJS": {
+    "en": "Without JavaScript, the three examples and their exact rows remain below. Download all 2,838 entries for the complete table.",
+    "zh": "未启用JavaScript时，仍可阅读这三个例子及其准确表格。全部2,838个买入日可下载查看。"
+  },
+  "entryDownload": {
+    "en": "Download all entry rows",
+    "zh": "下载全部买入日记录"
+  },
+  "entrySummaryDownload": {
+    "en": "Download summary and source identity",
+    "zh": "下载汇总与来源身份"
+  },
+  "breadthSample": {
+    "en": "134 monthly formation dates, June 2015–July 2026. Raw and residual signals each use their own ranked list; they are not matched-stock return comparisons.",
+    "zh": "2015年6月至2026年7月134个共同月度形成日。原始与残差信号各用自己的排名名单，不是逐股匹配的收益比较。"
+  },
+  "breadthLimit": {
+    "en": "More names can dilute weight concentration while leaving a shared size tilt. These curves do not tell us which K earns more after costs.",
+    "zh": "增加股票数量能分散权重，但共同的小市值倾向仍会保留。哪个K扣除成本后赚得更多，不能从这些曲线判断。"
+  },
+  "breadthCalculation": {
+    "en": "How lists, weights and comparisons are calculated",
+    "zh": "名单、权重与比较如何计算"
+  },
+  "breadthWeightDefinition": {
+    "en": "Equivalent equal-weight holdings = 1/sum(w²), calculated on each formation and then averaged. It describes weight concentration, not independent sources of risk. Square-root rank weights are proportional to sqrt(n+1−rank), for actual list size n; score magnitudes are not used.",
+    "zh": "相当于几只等权持仓＝1/sum(w²)，每期计算后再平均。它描述权重集中程度，不代表独立风险来源。排名平方根权重与sqrt(n+1−名次)成比例，n为实际名单数量，不使用原始评分幅度。"
+  },
+  "entryAxisNote": {
+    "en": "Each selected path resets the date and return ranges. Compare the stated calendar-day waits, not the drawn line lengths. Only archived observation dates are shown.",
+    "zh": "切换路径时，日期与收益范围会重新缩放。比较等待要看列出的日历天，不能看画出的线长。图中只显示归档观测日期。"
   }
 }

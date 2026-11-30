@@ -1,0 +1,14 @@
+---
+import {COUNTS,chartPaths} from '../lib/breadth-explorer';
+interface Props {values:(number|null)[][];bound:number;signed?:boolean;title:string;percent?:boolean;}
+const {values,bound,signed=false,title,percent=false}=Astro.props;
+const y=(value:number)=>signed?190-value/bound*135:325-value/bound*270;
+const ticks=signed?[-bound,0,bound]:[0,bound/2,bound];
+const n=(v:number)=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2,...(percent?{style:'percent'}:{})}).format(v);
+---
+<svg viewBox="0 0 700 380" role="img" tabindex="0" aria-label={title} data-bound={bound}>
+<title>{title}</title>
+{ticks.map(v=><g><line x1="65" x2="645" y1={y(v)} y2={y(v)} stroke="var(--line)"/><text x="53" y={y(v)+4} text-anchor="end" fill="currentColor">{n(v)}</text></g>)}
+{COUNTS.map((k,i)=><text x={65+(k-10)/390*580} y={350+(i%2)*18} text-anchor="middle" fill="currentColor">{k}</text>)}
+{chartPaths(values,bound,signed).map((path,j)=><g><path d={path} fill="none" stroke={j?'var(--accent)':'var(--plot-series)'} stroke-width="2" stroke-dasharray={j?'6 4':undefined}/>{values[j].map((v,i)=>v===null?null:<circle cx={65+(COUNTS[i]-10)/390*580} cy={y(v)} r="4" fill={j?'var(--accent)':'var(--plot-series)'}/>)}</g>)}
+</svg>
