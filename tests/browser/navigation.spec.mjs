@@ -19,7 +19,7 @@ for(const viewport of [{width:1366,height:768},{width:390,height:844}]){
     await expect(research).toHaveAttribute('aria-current','location');
     await expect(secondary.getByRole('link',{name:labels[category],exact:true})).toHaveAttribute('aria-current',/page|location/);
     await expect(secondary.locator('[aria-current]')).toHaveCount(1);
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Horizontal overflow on ${route}, ${lang}, ${viewport.width}px`).toBeTruthy();
    }
    await secondary.getByRole('link',{name:labels.topics,exact:true}).click();
    for(const route of ['reading-guide/','roadmap/','atlas/'])await expect(page.locator(`main a[href$="/${route}"]`).first()).toBeVisible();
