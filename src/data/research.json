@@ -2183,7 +2183,7 @@
         "robustness"
       ],
       "stage": "diagnostic",
-      "updated": "2026-11-29",
+      "updated": "2026-11-30",
       "claimIds": [],
       "literatureIds": [
         "LIT-021",
@@ -2311,6 +2311,69 @@
             {
               "en": "Only after coverage and attribution reconcile should past-only covariance and specific risk be evaluated as forecasts. Equal-weight estimation should be compared with capitalization weights, which may underrepresent small stocks. Broad-market and within-small-stock exposures both matter.",
               "zh": "覆盖及归因核对后，再用仅含过去信息的协方差、特质风险检验预测。市值加权可能弱化小股票影响，须与等权估计比较。广市场与小股票内部的暴露都应保留。"
+            }
+          ]
+        },
+        {
+          "id": "within-smallcap-validity",
+          "title": {
+            "en": "Factor validity within small stocks",
+            "zh": "小微盘内部的因子有效性"
+          },
+          "paragraphs": [
+            {
+              "en": "The proposed extension reuses the broad-market explorer’s organization, with factor selection, annual comparisons and correlations. Each new result must be recomputed on a declared small-stock universe. The current chapter contains archived exposure diagnostics; the extended return and machine-learning experiments below remain planned.",
+              "zh": "本页可沿用全市场页面的因子选择和逐年比较方式，并加入因子相关性。新增收益结果须在明确的小微盘股票池内重算。目前已展示的是归档暴露诊断，下面的收益与机器学习实验仍待开展。"
+            },
+            {
+              "en": "First compare turnover, volatility and reversal/momentum while controlling for size. Define the small-stock cohort from formation-date size ranks and retain a broad-universe comparator on common dates. Report exclusions, available names and later missing returns. A relative smallest-fifth cohort and an absolute microcap threshold are separate specifications.",
+              "zh": "首轮比较换手、波动与反转／动量，并控制市值差异。按形成日市值排名划分小股票组，在共同日期保留全市场对照。记录剔除规则和可用股票数，披露后续收益缺失。最小20%股票组与绝对市值门槛应分别定义。"
+            },
+            {
+              "en": "Show grouped forward returns and rolling Rank IC together with uncertainty and coverage. Inspect fine score bands within the highest-ranked group before rewarding extreme scores. Compare K = 10, 30, 50, 100, 150, 300 and 400 with equal and restrained rank weights; inspect a stable region rather than promote the best historical cell.",
+              "zh": "同时查看分组后续收益和滚动Rank IC，附上区间估计与覆盖。奖励极端分数前，先拆分头部排名，检查排序是否仍有效。持股数量沿用10、30、50、100、150、300和400，对比等权与温和排名加权，观察邻近参数是否稳定。"
+            }
+          ]
+        },
+        {
+          "id": "size-turnover-interaction",
+          "title": {
+            "en": "Does low turnover work better in small stocks?",
+            "zh": "低换手与小市值是否存在交叉效应"
+          },
+          "paragraphs": [
+            {
+              "en": "Define turnover windows separately. The broad-market legacy label uses formation-date turnover, whereas the existing small-cap archive examines a 60-session signal. Keep one-day, 20-session and 60-session descriptors as distinct versions and verify their share-count denominators. Low stock turnover and low portfolio trading turnover are different measurements.",
+              "zh": "换手窗口需要分别定义。全市场历史档案的低换手标签使用形成日换手率，现有小盘归档研究考察60个交易日信号。单日、20日和60日版本应分别登记，并核实股本分母。个股换手率与组合调仓换手率也要分别计算。"
+            },
+            {
+              "en": "Within each formation-date size group, sort stocks by turnover. Report both legs of the low-minus-high spread, then compare that spread between the small and larger size groups. This difference-in-differences is a descriptive interaction contrast, without a causal interpretation. Use common dates, disclose group membership changes and account for serial dependence.",
+              "zh": "在每个形成日的市值组内，按换手率分组，分别报告低换手和高换手收益。再比较小市值与较大市值组的低减高收益差。这个差中之差描述交叉效应，因果解释仍需额外设计。比较采用共同日期，披露成员变化，并在区间估计中处理时间相关性。"
+            },
+            {
+              "en": "Test a size-by-turnover interaction alongside the two main effects and predeclared controls; report coefficient sensitivity and collinearity. Separately compare the local equal-weight benchmark, exclusion of high-turnover stocks and a low-turnover tilt in the same long-only ledger. This identifies whether avoiding high-turnover losses accounts for the observed spread and whether the long-only tilt survives costs.",
+              "zh": "回归中同时保留市值、换手主效应与交互项，控制变量预先固定，并报告系数敏感性和共线性。多头账户另行比较组内等权基准、剔除高换手股票和偏向低换手股票，三者使用同一账本。这样可以检查收益差有多少来自高换手组亏损，以及低换手多头优势能否覆盖成本。"
+            }
+          ]
+        },
+        {
+          "id": "smallcap-ml-validation",
+          "title": {
+            "en": "What does machine learning add?",
+            "zh": "机器学习增加了多少预测价值"
+          },
+          "paragraphs": [
+            {
+              "en": "Compare a declared equal-weight baseline, single-factor ranking, a regularized linear model and one nonlinear model on identical dates and eligible names. Use chronological training and validation with an untouched test period. Purge overlapping return labels at boundaries, fit transformations on training data only and record each tuning trial. Repeatedly inspected archives remain development evidence.",
+              "zh": "在相同日期与股票池内，对比预先定义的等权基准、单因子排序、正则化线性模型和一个非线性模型。训练与验证按时间推进，另留未参与选择的测试段。边界处隔离重叠收益标签，变换参数只用训练数据拟合，并记录调参次数。反复查看过的归档样本继续作为开发证据。"
+            },
+            {
+              "en": "Remove one factor family at a time and test the turnover-by-size interaction explicitly. Feature importance and SHAP describe a fitted model; incremental value requires out-of-sample prediction and matched net account comparisons. Report prediction changes together with holdings exposures and the costs of resulting trades. Broker-calibrated microcap costs are not yet established.",
+              "zh": "逐次移除一类因子，单独检验换手与市值交互项。特征重要性和SHAP描述已拟合模型，增量价值要通过样本外预测及同口径净账户比较检验。展示预测变化时，也要检查持仓风格和新增交易成本。目前尚未建立经券商成交校准的小微盘成本模型。"
+            },
+            {
+              "en": "Admit value, profitability and leverage only after announcement-dated financial histories and missing-data rules are verified. Reuse numerical attribution and risk estimation from the existing platform. The public site publishes reviewed aggregates and evidence stages; it does not maintain another risk engine or infer results from missing inputs.",
+              "zh": "估值、盈利和杠杆因子须先核实历史公告版本与缺失处理，再进入比较。归因和风险估计复用现有平台计算。网站发布经过复核的汇总结果及证据阶段，缺少输入时保留待研究状态。"
             }
           ]
         }
