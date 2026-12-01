@@ -31,7 +31,7 @@
         "comparability"
       ],
       "stage": "methods",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "claimIds": [
         "MC-C02"
       ],
@@ -43,7 +43,8 @@
       "sourceIds": [
         "SRC-SIZE",
         "SRC-LIQ",
-        "SRC-REL"
+        "SRC-REL",
+        "SRC-COMMON-SUPPORT"
       ],
       "sections": [
         {
@@ -97,6 +98,20 @@
           ],
           "figure": "liquidity",
           "instrument": "liquidity"
+        },
+        {
+          "id": "common-support",
+          "title": {
+            "en": "Four groups have observations every common day",
+            "zh": "四个分组在每个共同日都有观察样本"
+          },
+          "paragraphs": [
+            {
+              "en": "Across 1,170 common local dates in 2020–2024, four of nine size × average traded value groups contain observations in both markets every day. Raising the minimum observed count to 50 leaves three groups; at 150, two remain. The $100m–<$1bn, ≥$10m average traded value group has a US daily minimum of 79, so it does not provide 150 observed identifiers every day.",
+              "zh": "2020至2024年的1,170个共同本地日期中，九个规模×成交额分组有四个在两市场每天都有观察样本。把每日最少观察标的数提高到50，剩三格；提高到150，剩两格。市值1亿至不足10亿美元、日均成交额至少1,000万美元这一格，美股每日最少79个观察标的，因此并非每天都有150个。"
+            }
+          ],
+          "instrument": "common-support"
         },
         {
           "id": "section-3",
@@ -4545,6 +4560,23 @@
       "scope": {
         "en": "Generic analyze_recovery implementation inspected at 208f3a4. Find first strictly future NAV>=entry; retain censored entries and their observed endpoint. This is the calculation-provider identity, not original portfolio runtime provenance. The website reads the reviewed outcomes and normalizes only the displayed selected path.",
         "zh": "在208f3a4检查的通用analyze_recovery实现：寻找严格在后的首个NAV>=买入净值触点，并保留右截尾及观测终点。这是计算提供方身份，不是原始组合运行来源。网站读取已核对结果，只对选中的展示路径按买入净值归一化。"
+      }
+    },
+    {
+      "id": "SRC-COMMON-SUPPORT",
+      "title": {
+        "en": "US–A-share size × average traded value observation counts",
+        "zh": "中美规模×成交额观察样本数量"
+      },
+      "url": "https://github.com/runchengxie/quant-market-research/blob/e29d6e79c2267ec2d572ed4641422a883c25f711/web/public/data/liquidity/common-support-grid.json",
+      "revision": "e29d6e79c2267ec2d572ed4641422a883c25f711",
+      "sha256": "dd70de565516cff373514f5cb8d17ebbf0cdc070352716f3c685a2f4796a9290",
+      "dataCutoff": "2024-12-31",
+      "reviewedOn": "2026-12-01",
+      "kind": "snapshot",
+      "scope": {
+        "en": "1,170 common local dates in 2020–2024. Retrospective source-feature eligibility, not a tradable universe or PIT certification. Identifier counts do not establish capital capacity, returns, same-instant information or continuity of the same names. US average traded value is close × volume; A-share average traded value is reported traded value. Review companion: https://github.com/runchengxie/quant-market-research/blob/e29d6e79c2267ec2d572ed4641422a883c25f711/web/public/data/liquidity/common-support-grid-review.json",
+        "zh": "2020至2024年共1,170个共同本地日期。eligible仅表示来源特征支持资格，不是可交易股票池或历史时点资格认证。标的计数不说明资金容量、收益、同一时刻信息或同名标的连续性。美股成交额为收盘价×成交量代理，A股为报告成交额。核查记录：https://github.com/runchengxie/quant-market-research/blob/e29d6e79c2267ec2d572ed4641422a883c25f711/web/public/data/liquidity/common-support-grid-review.json"
       }
     }
   ],

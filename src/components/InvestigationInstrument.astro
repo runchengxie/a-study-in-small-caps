@@ -1,4 +1,6 @@
 ---
+import CommonSupportExplorer from './CommonSupportExplorer.astro';
+import commonSupport from '../../public/evidence/common-support.json';
 import SizeTurnoverExplorer from './SizeTurnoverExplorer.astro';
 import ResearchEvidenceMap from './ResearchEvidenceMap.astro';
 import ExecutionCostEvidence from './ExecutionCostEvidence.astro';
@@ -39,3 +41,5 @@ const {kind}=Astro.props;
 {kind==='cost-map'&&<ResearchEvidenceMap kind="costs"/>}
 {kind==='breadth'&&<BreadthExplorer/>}
 {kind==='entry-recovery'&&<EntryRecoveryExplorer/>}
+
+{kind==='common-support'&&<CommonSupportExplorer data={commonSupport}/>}
