@@ -4603,8 +4603,8 @@
         "en": "Three-calendar-year endpoint summary",
         "zh": "三日历年终点汇总"
       },
-      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/main/public/evidence/three-year-holding-summary.json",
-      "revision": "calendar-holding/v1; input 6c4a09f26041cb7d47cf176e15cfc7a1181e2734",
+      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/ce64e1711621f39802b34f0994f19b590f6f55cc/public/evidence/three-year-holding-summary.json",
+      "revision": "ce64e1711621f39802b34f0994f19b590f6f55cc",
       "sha256": "fe1aaef1f51ccd60c9d8671f22213050dfe5aea6a4a9d6521ca4158864968216",
       "dataCutoff": "2026-09-04",
       "reviewedOn": "2026-12-03",
@@ -4612,7 +4612,9 @@
       "scope": {
         "en": "Reviewed descriptive outcomes of the unchanged public 400-name before-cost NAV. All 2,838 entries retained; 2,111 complete and 727 censored. Anniversary then next observation; not a financial account or future-loss probability.",
         "zh": "原样公开400只毛净值的已核对描述；2838条全部保留，2111完整、727截尾。取周年及之后首个观测，不是账户收益或未来亏损概率。"
-      }
+      },
+      "publicationRevision": "ce64e1711621f39802b34f0994f19b590f6f55cc",
+      "inputRevision": "6c4a09f26041cb7d47cf176e15cfc7a1181e2734"
     },
     {
       "id": "SRC-THREE-YEAR-ROWS-20261203",
@@ -4620,8 +4622,8 @@
         "en": "All three-calendar-year entry outcomes",
         "zh": "全部三日历年买入日结果"
       },
-      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/main/public/evidence/three-year-holding-entries.json",
-      "revision": "calendar-holding/v1; input 6c4a09f26041cb7d47cf176e15cfc7a1181e2734",
+      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/ce64e1711621f39802b34f0994f19b590f6f55cc/public/evidence/three-year-holding-entries.json",
+      "revision": "ce64e1711621f39802b34f0994f19b590f6f55cc",
       "sha256": "c43caee47b5d279da2c02268cf74d74f8abde7dfbb57c14c21c40dea026cc331",
       "dataCutoff": "2026-09-04",
       "reviewedOn": "2026-12-03",
@@ -4629,7 +4631,9 @@
       "scope": {
         "en": "Reviewed descriptive outcomes of the unchanged public 400-name before-cost NAV. All 2,838 entries retained; 2,111 complete and 727 censored. Anniversary then next observation; not a financial account or future-loss probability.",
         "zh": "原样公开400只毛净值的已核对描述；2838条全部保留，2111完整、727截尾。取周年及之后首个观测，不是账户收益或未来亏损概率。"
-      }
+      },
+      "publicationRevision": "ce64e1711621f39802b34f0994f19b590f6f55cc",
+      "inputRevision": "6c4a09f26041cb7d47cf176e15cfc7a1181e2734"
     },
     {
       "id": "SRC-THREE-YEAR-PROTOCOL-20261203",
@@ -4637,8 +4641,8 @@
         "en": "Frozen three-calendar-year endpoint protocol",
         "zh": "冻结三日历年端点协议"
       },
-      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/main/public/evidence/three-year-holding-protocol.json",
-      "revision": "calendar-holding/v1; input 6c4a09f26041cb7d47cf176e15cfc7a1181e2734",
+      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/ce64e1711621f39802b34f0994f19b590f6f55cc/public/evidence/three-year-holding-protocol.json",
+      "revision": "ce64e1711621f39802b34f0994f19b590f6f55cc",
       "sha256": "544d97b4aff9e15ac0044f2a84ae623eb20f10f6c6ee54ebf9a61b203a4949cc",
       "dataCutoff": "2026-09-04",
       "reviewedOn": "2026-12-03",
@@ -4646,7 +4650,9 @@
       "scope": {
         "en": "Reviewed descriptive outcomes of the unchanged public 400-name before-cost NAV. All 2,838 entries retained; 2,111 complete and 727 censored. Anniversary then next observation; not a financial account or future-loss probability.",
         "zh": "原样公开400只毛净值的已核对描述；2838条全部保留，2111完整、727截尾。取周年及之后首个观测，不是账户收益或未来亏损概率。"
-      }
+      },
+      "publicationRevision": "ce64e1711621f39802b34f0994f19b590f6f55cc",
+      "inputRevision": "6c4a09f26041cb7d47cf176e15cfc7a1181e2734"
     },
     {
       "id": "SRC-THREE-YEAR-CALC-20261203",
@@ -4654,15 +4660,17 @@
         "en": "Reproducible calendar endpoint verification",
         "zh": "可复现的日历终点核验"
       },
-      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/main/scripts/verify-three-year-holding.mjs",
-      "revision": "calendar-holding/v1; input 6c4a09f26041cb7d47cf176e15cfc7a1181e2734",
+      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/ce64e1711621f39802b34f0994f19b590f6f55cc/scripts/verify-three-year-holding.mjs",
+      "revision": "ce64e1711621f39802b34f0994f19b590f6f55cc",
       "sha256": "025c74f66461923a9632bff244c6410435ea2d6ca3a5466f8f6b2657ae669e0c",
       "reviewedOn": "2026-12-03",
       "kind": "review",
       "scope": {
         "en": "Independent forward-date matching of all 2,838 public NAV entries against the reviewed protocol and outcomes. No account simulation or first-recovery recalculation.",
         "zh": "按已核对协议与结果，独立向前匹配全部2838个公开净值买入日。不模拟账户或重算首次回本。"
-      }
+      },
+      "publicationRevision": "ce64e1711621f39802b34f0994f19b590f6f55cc",
+      "inputRevision": "6c4a09f26041cb7d47cf176e15cfc7a1181e2734"
     }
   ],
   "history": [
