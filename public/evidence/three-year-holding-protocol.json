@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e",
+  "sourceRevision": "6c4a09f26041cb7d47cf176e15cfc7a1181e2734",
+  "sourceURL": "https://github.com/runchengxie/quant-market-research/blob/6c4a09f26041cb7d47cf176e15cfc7a1181e2734/web/public/data/microcap_nav.json",
+  "start": "2015-01-05",
+  "end": "2026-09-04",
+  "observations": 2838,
+  "years": 3,
+  "anniversaryRule": "Add three calendar years; February 29 clips to February 28 when the target year is not leap.",
+  "endpointRule": "First retained observation on or after the anniversary; never earlier or interpolated.",
+  "offsetRule": "Report every nonnegative calendar-day offset; do not filter large offsets.",
+  "lossRule": "endpoint NAV / entry NAV - 1 < 0; zero is not a loss.",
+  "censorRule": "Keep all entries; endpoints beyond the observed horizon have null date, return and loss status.",
+  "costBasis": "Before costs; reconstructed rule curve, not an investor account.",
+  "reviewedOn": "2026-12-03"
+}
