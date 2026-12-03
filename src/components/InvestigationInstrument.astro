@@ -15,6 +15,7 @@ import CostScenario from './CostScenario.astro';
 import ResearchFocus from './ResearchFocus.astro';
 import BreadthExplorer from './BreadthExplorer.astro';
 import EntryRecoveryExplorer from './EntryRecoveryExplorer.astro';
+import ThreeYearHolding from './ThreeYearHolding.astro';
 interface Props {kind:string;}
 const {kind}=Astro.props;
 ---
@@ -43,3 +44,5 @@ const {kind}=Astro.props;
 {kind==='entry-recovery'&&<EntryRecoveryExplorer/>}
 
 {kind==='common-support'&&<CommonSupportExplorer data={commonSupport}/>}
+
+{kind==='three-year-holding'&&<ThreeYearHolding/>}

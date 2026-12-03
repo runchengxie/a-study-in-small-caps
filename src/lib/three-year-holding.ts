@@ -1,0 +1,2 @@
+export interface HoldingEntry {entry_date:string;anniversary_date:string;endpoint_date:string|null;offset_calendar_days:number|null;observed_until:string;status:string;terminal_return:number|null;loss:boolean|null;}
+export function selectHoldingEntry(rows:HoldingEntry[],date:string):HoldingEntry {const row=rows.find(r=>r.entry_date===date);if(!row)throw new Error('Entry date absent from frozen observations');return row;}

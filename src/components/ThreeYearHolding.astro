@@ -1,0 +1,59 @@
+---
+import Text from './Text.astro';import SourceInfo from './SourceInfo.astro';
+import summary from '../../public/evidence/three-year-holding-summary.json';
+const initial=summary.worst;
+const number=(v:number)=>new Intl.NumberFormat('en-US').format(v);
+const pct=(v:number)=>new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:3,signDisplay:'exceptZero'}).format(v);
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+---
+<section data-three-year class="three-year" aria-labelledby="three-year-title">
+<h3 id="three-year-title"><Text k="threeYearTitle"/></h3>
+<p><Text k="threeYearIntro"/></p>
+<p class="boundary-note" data-three-year-boundary><Text k="threeYearLimit"/></p>
+<div class="three-year-cards">
+<article><h4><Text k="threeYearComplete"/></h4><strong data-three-year-complete>{number(summary.completeEntries)} / {number(summary.totalEntries)}</strong></article>
+<article><h4><Text k="threeYearCensored"/></h4><strong data-three-year-censored>{number(summary.censoredEntries)} / {number(summary.totalEntries)}</strong></article>
+<article><h4><Text k="threeYearLoss"/></h4><strong data-three-year-loss>{number(summary.lossCount)} / {number(summary.lossDenominator)}</strong></article>
+<article><h4><Text k="threeYearWorst"/></h4><strong data-three-year-worst>{pct(initial.terminal_return)}</strong></article>
+</div>
+<p data-three-year-rule><Text k="threeYearRule"/></p>
+<fieldset disabled><form data-three-year-form novalidate><label><Text k="threeYearChoose"/><input type="date" data-three-year-date min="2015-01-05" max={summary.dataCutoff} value={initial.entry_date}/></label><button type="submit"><Text k="threeYearInspect"/></button></form></fieldset>
+<p role="alert" data-three-year-error hidden></p>
+<dl class="three-year-selected" data-three-year-selected aria-live="polite" aria-atomic="true">
+<div><dt><Text k="threeYearEntry"/></dt><dd data-selected-entry>{initial.entry_date}</dd></div>
+<div><dt><Text k="threeYearAnniversary"/></dt><dd data-selected-anniversary>{initial.anniversary_date}</dd></div>
+<div><dt><Text k="threeYearEndpoint"/></dt><dd data-selected-endpoint>{initial.endpoint_date}</dd></div>
+<div><dt><Text k="threeYearOffset"/></dt><dd data-selected-offset>{initial.offset_calendar_days}</dd></div>
+<div><dt><Text k="threeYearReturn"/></dt><dd data-selected-return>{pct(initial.terminal_return)}</dd></div>
+<div><dt><Text k="threeYearStatus"/></dt><dd data-selected-status><Text k="threeYearCompleteStatus"/></dd></div>
+</dl>
+<details><summary data-three-year-definition><Text k="threeYearDefinition"/></summary>
+<p><Text k="threeYearDenominator"/></p><p><Text k="threeYearLeapRule"/></p>
+<div class="table-scroll" tabindex="0" role="region" aria-labelledby="three-year-offset-caption"><table><caption id="three-year-offset-caption"><Text k="threeYearOffsetTable"/></caption><thead><tr><th><Text k="threeYearOffset"/></th><th><Text k="threeYearCount"/></th></tr></thead><tbody>{Object.entries(summary.offsets.distribution).map(([days,count])=><tr><th scope="row">{days}</th><td>{number(count)}</td></tr>)}</tbody></table></div>
+</details>
+<noscript><p><Text k="threeYearNoJS"/></p></noscript>
+<p><a href={`${base}evidence/three-year-holding-entries.json`} download><Text k="threeYearAllDownload"/></a> · <a href={`${base}evidence/three-year-holding-protocol.json`} download><Text k="threeYearProtocolDownload"/></a></p>
+<SourceInfo ids={['SRC-THREE-YEAR-SUMMARY-20261203','SRC-THREE-YEAR-ROWS-20261203','SRC-THREE-YEAR-PROTOCOL-20261203','SRC-THREE-YEAR-CALC-20261203','SRC-NAV']}/>
+</section>
+<script>
+import summary from '../../public/evidence/three-year-holding-summary.json';import data from '../../public/evidence/three-year-holding-entries.json';
+import {selectHoldingEntry} from '../lib/three-year-holding';import {text,format} from '../lib/i18n';
+const root=document.querySelector<HTMLElement>('[data-three-year]');
+if(root){
+ let current=selectHoldingEntry(data.entries,summary.worst.entry_date),invalid=false;
+ const field=root.querySelector<HTMLInputElement>('[data-three-year-date]')!,error=root.querySelector<HTMLElement>('[data-three-year-error]')!;
+ const put=(selector:string,value:string)=>{root.querySelector<HTMLElement>(selector)!.textContent=value;};
+ const number=(n:number)=>format(n,{maximumFractionDigits:0}),pct=(n:number)=>format(n,{style:'percent',maximumFractionDigits:3,signDisplay:'exceptZero'});
+ const render=()=>{
+  put('[data-three-year-complete]',`${number(summary.completeEntries)} / ${number(summary.totalEntries)}`);put('[data-three-year-censored]',`${number(summary.censoredEntries)} / ${number(summary.totalEntries)}`);put('[data-three-year-loss]',`${number(summary.lossCount)} / ${number(summary.lossDenominator)}`);put('[data-three-year-worst]',pct(summary.worst.terminal_return));
+  put('[data-selected-entry]',current.entry_date);put('[data-selected-anniversary]',current.anniversary_date);put('[data-selected-endpoint]',current.endpoint_date??text('threeYearUnknown'));put('[data-selected-offset]',current.offset_calendar_days===null?'—':number(current.offset_calendar_days));put('[data-selected-return]',current.terminal_return===null?'—':pct(current.terminal_return));put('[data-selected-status]',text(current.status==='complete'?'threeYearCompleteStatus':current.status==='tail_censored'?'threeYearCensoredStatus':'threeYearOtherStatus'));
+  error.hidden=!invalid;if(invalid)error.textContent=text('threeYearInvalid');
+ };
+ root.querySelector<HTMLFieldSetElement>('fieldset')!.disabled=false;
+ root.querySelector<HTMLFormElement>('[data-three-year-form]')!.addEventListener('submit',event=>{event.preventDefault();try{current=selectHoldingEntry(data.entries,field.value);invalid=false;}catch{invalid=true;}render();});
+ document.addEventListener('research:locale',render);render();
+}
+</script>
+<style>
+.three-year{margin:2rem 0;padding:1.5rem;border:1px solid var(--line);background:var(--panel);min-width:0}.three-year-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.three-year-cards article{padding:1rem;border:1px solid var(--line);min-width:0}.three-year-cards h4{font:14px/1.6 system-ui;margin:0 0 .6rem}.three-year-cards strong{font:27px var(--serif)}.three-year .boundary-note{font:14px/1.8 system-ui;border-left:3px solid var(--accent);padding-left:1rem}.three-year fieldset{border:0;padding:0;margin:1.5rem 0}.three-year form{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;font:13px/1.6 system-ui}.three-year label{display:grid;gap:.4rem}.three-year button{font:13px system-ui;padding:.5rem;background:var(--paper);border:1px solid var(--line)}.three-year-selected{font:14px/1.8 system-ui}.three-year-selected>div{display:grid;grid-template-columns:minmax(130px,1fr) 2fr;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--line)}.three-year-selected dt{color:var(--muted)}.three-year-selected dd{margin:0;overflow-wrap:anywhere}.three-year details{font:14px/1.8 system-ui}.three-year table{border-collapse:collapse;min-width:260px}.three-year th,.three-year td{text-align:left;padding:.4rem 1rem;border-bottom:1px solid var(--line)}.three-year caption{text-align:left;font-weight:600;padding:.5rem 0}@media(max-width:600px){.three-year{padding:1rem}.three-year-cards{grid-template-columns:1fr}.three-year-selected>div{grid-template-columns:1fr;gap:.2rem}}
+</style>

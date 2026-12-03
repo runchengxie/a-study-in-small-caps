@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "sourceSha256": "9d8a7366a0d5fe6ea98d1f082ece15d95f586d49505b7ba117dc98779ba9bf3e",
+  "sourceRevision": "6c4a09f26041cb7d47cf176e15cfc7a1181e2734",
+  "protocolSha256": "544d97b4aff9e15ac0044f2a84ae623eb20f10f6c6ee54ebf9a61b203a4949cc",
+  "reviewedOn": "2026-12-03",
+  "dataCutoff": "2026-09-04",
+  "totalEntries": 2838,
+  "completeEntries": 2111,
+  "censoredEntries": 727,
+  "otherMissingEntries": 0,
+  "lossCount": 0,
+  "lossDenominator": 2111,
+  "lossFraction": 0,
+  "worst": {
+    "entry_date": "2019-04-23",
+    "anniversary_date": "2022-04-23",
+    "endpoint_date": "2022-04-25",
+    "offset_calendar_days": 2,
+    "observed_until": "2022-04-25",
+    "status": "complete",
+    "terminal_return": 0.22592999186606288,
+    "loss": false
+  },
+  "completeEntryRange": {
+    "start": "2015-01-05",
+    "end": "2023-09-04"
+  },
+  "offsets": {
+    "count": 2111,
+    "distribution": {
+      "0": 1213,
+      "1": 415,
+      "2": 415,
+      "3": 26,
+      "4": 11,
+      "5": 4,
+      "6": 4,
+      "7": 4,
+      "8": 7,
+      "9": 8,
+      "10": 4
+    },
+    "minimum": 0,
+    "median": 0,
+    "maximum": 10
+  },
+  "basis": "before_cost_reconstruction",
+  "independentRowsChecked": 2838,
+  "notFutureProbability": true
+}

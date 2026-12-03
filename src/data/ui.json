@@ -1654,5 +1654,121 @@
   "supportAShareShort": {
     "en": "A-share",
     "zh": "A股"
+  },
+  "threeYearTitle": {
+    "en": "What happens at the third anniversary?",
+    "zh": "持有到三周年，终点会怎样？"
+  },
+  "threeYearIntro": {
+    "en": "A fixed holding endpoint answers a different question from the first recovery date.",
+    "zh": "固定持有终点，与首次回本日期回答的是不同问题。"
+  },
+  "threeYearComplete": {
+    "en": "Complete endpoints",
+    "zh": "终点完整"
+  },
+  "threeYearCensored": {
+    "en": "Still unknown at the sample end",
+    "zh": "样本末仍未知"
+  },
+  "threeYearLoss": {
+    "en": "Negative terminal outcomes",
+    "zh": "终点亏损"
+  },
+  "threeYearWorst": {
+    "en": "Lowest completed terminal return",
+    "zh": "最差完整终点回报"
+  },
+  "threeYearRule": {
+    "en": "Use the anniversary or the first observation after it. Observed offsets are 0–10 calendar days.",
+    "zh": "取三周年当日或之后的首个观测；本样本偏移为0—10个日历天。"
+  },
+  "threeYearLimit": {
+    "en": "This is one reconstructed curve before costs. Windows overlap; losses can occur during the holding period. Positive historical endpoints do not establish future protection.",
+    "zh": "这是一条未计成本的重建曲线，窗口互相重叠，持有期间仍可能亏损。历史终点为正，不代表未来保本。"
+  },
+  "threeYearChoose": {
+    "en": "Inspect an observed entry date",
+    "zh": "查看一个已有买入日"
+  },
+  "threeYearInspect": {
+    "en": "Inspect endpoint",
+    "zh": "查看终点"
+  },
+  "threeYearEntry": {
+    "en": "Entry date",
+    "zh": "买入日"
+  },
+  "threeYearAnniversary": {
+    "en": "Third anniversary",
+    "zh": "三周年日期"
+  },
+  "threeYearEndpoint": {
+    "en": "Observed endpoint",
+    "zh": "实际观测终点"
+  },
+  "threeYearOffset": {
+    "en": "Calendar-day offset",
+    "zh": "偏移日历天"
+  },
+  "threeYearReturn": {
+    "en": "Terminal return",
+    "zh": "终点回报"
+  },
+  "threeYearStatus": {
+    "en": "Outcome status",
+    "zh": "结果状态"
+  },
+  "threeYearUnknown": {
+    "en": "Not yet observed",
+    "zh": "尚未观测到"
+  },
+  "threeYearCompleteStatus": {
+    "en": "Complete",
+    "zh": "完整"
+  },
+  "threeYearCensoredStatus": {
+    "en": "Tail-censored; outcome unknown",
+    "zh": "末端截尾，结果未知"
+  },
+  "threeYearOtherStatus": {
+    "en": "Other missing evidence",
+    "zh": "其他证据缺失"
+  },
+  "threeYearInvalid": {
+    "en": "Choose a date in the frozen observations; missing dates are not filled.",
+    "zh": "请选择冻结序列中的日期；缺失日期不会补齐。"
+  },
+  "threeYearDefinition": {
+    "en": "Endpoint rule and denominator",
+    "zh": "端点规则与统计分母"
+  },
+  "threeYearDenominator": {
+    "en": "All 2,838 entries are retained. The loss fraction uses 2,111 complete endpoints; 727 censored entries are not counted as non-losses. Completed entry dates end on 4 September 2023.",
+    "zh": "全部2838个买入日均保留。亏损比例的分母为2111个完整终点，727个截尾条目不算未亏损；完整买入日截至2023年9月4日。"
+  },
+  "threeYearLeapRule": {
+    "en": "Add three calendar years. A 29 February anniversary becomes 28 February in a non-leap target year. When that date has no observation, use the next retained date and report its delay. Do not take an earlier point or fill a price.",
+    "zh": "增加三个日历年：目标非闰年时，2月29日落到2月28日。当日无观测就向后取首个已有日期并报告偏移，不提前取点、不补价。"
+  },
+  "threeYearOffsetTable": {
+    "en": "Offsets among complete endpoints",
+    "zh": "完整终点的偏移分布"
+  },
+  "threeYearCount": {
+    "en": "Entries",
+    "zh": "条目数"
+  },
+  "threeYearAllDownload": {
+    "en": "Download all entry outcomes",
+    "zh": "下载全部买入日结果"
+  },
+  "threeYearProtocolDownload": {
+    "en": "Download the endpoint protocol",
+    "zh": "下载端点协议"
+  },
+  "threeYearNoJS": {
+    "en": "The reviewed summary and default endpoint remain available without JavaScript. Download all rows for the complete record.",
+    "zh": "关闭JavaScript后仍可阅读汇总和默认端点；完整记录可下载。"
   }
 }

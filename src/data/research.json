@@ -716,7 +716,7 @@
         "robustness"
       ],
       "stage": "diagnostic",
-      "updated": "2026-11-30",
+      "updated": "2026-12-03",
       "claimIds": [
         "MC-C01",
         "MC-C03"
@@ -730,7 +730,11 @@
         "SRC-NAV-DIAG",
         "SRC-ENTRY-RECOVERY-SUMMARY-20261130",
         "SRC-ENTRY-RECOVERY-ROWS-20261130",
-        "SRC-RECOVERY-PROVIDER-20261130"
+        "SRC-RECOVERY-PROVIDER-20261130",
+        "SRC-THREE-YEAR-SUMMARY-20261203",
+        "SRC-THREE-YEAR-ROWS-20261203",
+        "SRC-THREE-YEAR-PROTOCOL-20261203",
+        "SRC-THREE-YEAR-CALC-20261203"
       ],
       "sections": [
         {
@@ -750,6 +754,20 @@
             }
           ],
           "instrument": "entry-recovery"
+        },
+        {
+          "id": "three-calendar-year-endpoints",
+          "title": {
+            "en": "Hold to an anniversary, not the first recovery",
+            "zh": "持有到周年，而非首次回本"
+          },
+          "paragraphs": [
+            {
+              "en": "A separate fixed-endpoint diagnostic keeps every entry, including those with no three-year outcome yet. Its terminal returns do not measure losses along the way.",
+              "zh": "另一项固定终点诊断保留所有买入日，包括尚无三年终点的条目。终点回报没有度量持有途中亏损。"
+            }
+          ],
+          "instrument": "three-year-holding"
         },
         {
           "title": {
@@ -4577,6 +4595,73 @@
       "scope": {
         "en": "1,170 common local dates in 2020–2024. Retrospective source-feature eligibility, not a tradable universe or PIT certification. Identifier counts do not establish capital capacity, returns, same-instant information or continuity of the same names. US average traded value is close × volume; A-share average traded value is reported traded value. Review companion: https://github.com/runchengxie/quant-market-research/blob/e29d6e79c2267ec2d572ed4641422a883c25f711/web/public/data/liquidity/common-support-grid-review.json",
         "zh": "2020至2024年共1,170个共同本地日期。eligible仅表示来源特征支持资格，不是可交易股票池或历史时点资格认证。标的计数不说明资金容量、收益、同一时刻信息或同名标的连续性。美股成交额为收盘价×成交量代理，A股为报告成交额。核查记录：https://github.com/runchengxie/quant-market-research/blob/e29d6e79c2267ec2d572ed4641422a883c25f711/web/public/data/liquidity/common-support-grid-review.json"
+      }
+    },
+    {
+      "id": "SRC-THREE-YEAR-SUMMARY-20261203",
+      "title": {
+        "en": "Three-calendar-year endpoint summary",
+        "zh": "三日历年终点汇总"
+      },
+      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/main/public/evidence/three-year-holding-summary.json",
+      "revision": "calendar-holding/v1; input 6c4a09f26041cb7d47cf176e15cfc7a1181e2734",
+      "sha256": "fe1aaef1f51ccd60c9d8671f22213050dfe5aea6a4a9d6521ca4158864968216",
+      "dataCutoff": "2026-09-04",
+      "reviewedOn": "2026-12-03",
+      "kind": "review",
+      "scope": {
+        "en": "Reviewed descriptive outcomes of the unchanged public 400-name before-cost NAV. All 2,838 entries retained; 2,111 complete and 727 censored. Anniversary then next observation; not a financial account or future-loss probability.",
+        "zh": "原样公开400只毛净值的已核对描述；2838条全部保留，2111完整、727截尾。取周年及之后首个观测，不是账户收益或未来亏损概率。"
+      }
+    },
+    {
+      "id": "SRC-THREE-YEAR-ROWS-20261203",
+      "title": {
+        "en": "All three-calendar-year entry outcomes",
+        "zh": "全部三日历年买入日结果"
+      },
+      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/main/public/evidence/three-year-holding-entries.json",
+      "revision": "calendar-holding/v1; input 6c4a09f26041cb7d47cf176e15cfc7a1181e2734",
+      "sha256": "c43caee47b5d279da2c02268cf74d74f8abde7dfbb57c14c21c40dea026cc331",
+      "dataCutoff": "2026-09-04",
+      "reviewedOn": "2026-12-03",
+      "kind": "review",
+      "scope": {
+        "en": "Reviewed descriptive outcomes of the unchanged public 400-name before-cost NAV. All 2,838 entries retained; 2,111 complete and 727 censored. Anniversary then next observation; not a financial account or future-loss probability.",
+        "zh": "原样公开400只毛净值的已核对描述；2838条全部保留，2111完整、727截尾。取周年及之后首个观测，不是账户收益或未来亏损概率。"
+      }
+    },
+    {
+      "id": "SRC-THREE-YEAR-PROTOCOL-20261203",
+      "title": {
+        "en": "Frozen three-calendar-year endpoint protocol",
+        "zh": "冻结三日历年端点协议"
+      },
+      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/main/public/evidence/three-year-holding-protocol.json",
+      "revision": "calendar-holding/v1; input 6c4a09f26041cb7d47cf176e15cfc7a1181e2734",
+      "sha256": "544d97b4aff9e15ac0044f2a84ae623eb20f10f6c6ee54ebf9a61b203a4949cc",
+      "dataCutoff": "2026-09-04",
+      "reviewedOn": "2026-12-03",
+      "kind": "review",
+      "scope": {
+        "en": "Reviewed descriptive outcomes of the unchanged public 400-name before-cost NAV. All 2,838 entries retained; 2,111 complete and 727 censored. Anniversary then next observation; not a financial account or future-loss probability.",
+        "zh": "原样公开400只毛净值的已核对描述；2838条全部保留，2111完整、727截尾。取周年及之后首个观测，不是账户收益或未来亏损概率。"
+      }
+    },
+    {
+      "id": "SRC-THREE-YEAR-CALC-20261203",
+      "title": {
+        "en": "Reproducible calendar endpoint verification",
+        "zh": "可复现的日历终点核验"
+      },
+      "url": "https://github.com/runchengxie/a-study-in-small-caps/blob/main/scripts/verify-three-year-holding.mjs",
+      "revision": "calendar-holding/v1; input 6c4a09f26041cb7d47cf176e15cfc7a1181e2734",
+      "sha256": "025c74f66461923a9632bff244c6410435ea2d6ca3a5466f8f6b2657ae669e0c",
+      "reviewedOn": "2026-12-03",
+      "kind": "review",
+      "scope": {
+        "en": "Independent forward-date matching of all 2,838 public NAV entries against the reviewed protocol and outcomes. No account simulation or first-recovery recalculation.",
+        "zh": "按已核对协议与结果，独立向前匹配全部2838个公开净值买入日。不模拟账户或重算首次回本。"
       }
     }
   ],
