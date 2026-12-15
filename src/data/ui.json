@@ -1770,5 +1770,41 @@
   "threeYearNoJS": {
     "en": "The reviewed summary and default endpoint remain available without JavaScript. Download all rows for the complete record.",
     "zh": "关闭JavaScript后仍可阅读汇总和默认端点；完整记录可下载。"
+  },
+  "bookFeature": {
+    "en": "In the order book",
+    "zh": "盘口观察"
+  },
+  "bookQuestion": {
+    "en": "What changes when the sell order grows tenfold?",
+    "zh": "卖单放大十倍，买盘还够吗？"
+  },
+  "bookLimit": {
+    "en": "A snapshot shows what buyers offered at one instant. Orders can disappear before a sale, and our own trade can move the price.",
+    "zh": "快照只记录当时挂出的买单。下单前对方可能撤单，卖出本身也可能改变价格。图中比例不能当作实际成交率。"
+  },
+  "bookLink": {
+    "en": "See the sample and method",
+    "zh": "查看样本和计算方法"
+  },
+  "bookMetric": {
+    "en": "Share of snapshots with enough displayed bids, not actual fills",
+    "zh": "买盘足以接下整笔卖单的快照占比"
+  },
+  "bookOne": {
+    "en": "CNY 1 million",
+    "zh": "卖出 100 万元"
+  },
+  "bookTen": {
+    "en": "CNY 10 million",
+    "zh": "卖出 1,000 万元"
+  },
+  "bookDates": {
+    "en": "selected trading days",
+    "zh": "个选定交易日"
+  },
+  "bookSamples": {
+    "en": "snapshots",
+    "zh": "个盘口快照"
   }
 }
