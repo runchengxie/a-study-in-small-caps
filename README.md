@@ -22,3 +22,5 @@ Open the local address printed in the terminal. Press `Ctrl+C` to stop the serve
 ## Make a change
 
 See [development and configuration](docs/development.md) for checks, configuration files and publication. The [authoring guide](docs/architecture.md) explains where chapters and charts live. [Source records](docs/source-provenance.md) and [publication rules](docs/publication.md) explain what can be shared.
+
+[Save a research figure or prepare another edition](docs/figure-editions.md)
