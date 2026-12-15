@@ -22,3 +22,5 @@ npm run dev
 ## 想修改内容
 
 [开发与配置说明](docs/development.zh-CN.md)介绍检查命令、配置文件和发布方式。[写作指南](docs/architecture.md)说明章节与图表放在哪里。[来源记录](docs/source-provenance.md#来源说明)和[发布规则](docs/publication.md)说明哪些材料可以公开，后两份技术文档以英文为主。
+
+[保存研究图文或编排下一期](docs/figure-editions.zh-CN.md)

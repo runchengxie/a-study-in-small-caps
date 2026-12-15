@@ -1,10 +1,12 @@
 ---
+import BookDownloads from './BookDownloads.astro';
+import {sellComparison} from '../lib/book-figures';
 import Text from './Text.astro';
 import research from '../data/research.json';
 import evidence from '../../public/evidence/execution-costs.json';
 const chapter=research.investigations.find(c=>c.id==='INV-007')!;
 const book=evidence.static;
-const amounts=book.rows.filter(r=>r.side==='sell' && [1000000,10000000].includes(r.notionalCNY));
+const amounts=sellComparison(book);
 const base=import.meta.env.BASE_URL.replace(/\/$/,'');
 const pct=(n:number)=>new Intl.NumberFormat('en',{style:'percent',minimumFractionDigits:2}).format(n);
 ---
@@ -23,6 +25,7 @@ const pct=(n:number)=>new Intl.NumberFormat('en',{style:'percent',minimumFractio
       <div aria-hidden="true"><i style={{width:(100*row.coverage)+'%'}}/></div>
     </div>)}
     <small>{book.days.length} <Text k="bookDates"/> · {book.books.toLocaleString('en')} <Text k="bookSamples"/></small>
+    <BookDownloads/>
   </figure>
 </section>
 <style>

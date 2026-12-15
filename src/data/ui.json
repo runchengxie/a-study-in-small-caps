@@ -1806,5 +1806,105 @@
   "bookSamples": {
     "en": "snapshots",
     "zh": "个盘口快照"
+  },
+  "bookExport": {
+    "en": "Save the three figures",
+    "zh": "保存三页图文"
+  },
+  "bookDownload": {
+    "en": "Download PNG",
+    "zh": "下载 PNG"
+  },
+  "bookOriginal": {
+    "en": "Open SVG",
+    "zh": "打开矢量图"
+  },
+  "bookFailure": {
+    "en": "PNG export failed. Open the SVG instead.",
+    "zh": "图片生成失败，可打开矢量图。"
+  },
+  "bookCover": {
+    "en": "Question",
+    "zh": "问题"
+  },
+  "bookData": {
+    "en": "Evidence",
+    "zh": "样本对比"
+  },
+  "bookBoundary": {
+    "en": "Limits",
+    "zh": "解读限制"
+  },
+  "bookLarge": {
+    "en": "What if the order",
+    "zh": "卖单放大十倍，"
+  },
+  "bookLargeEnd": {
+    "en": "is ten times larger?",
+    "zh": "买盘还够吗？"
+  },
+  "bookSnapshot": {
+    "en": "A day of trading adds up many orders.",
+    "zh": "全天成交额汇总了一天的交易。"
+  },
+  "bookSnapshotEnd": {
+    "en": "At one instant, how much is on offer?",
+    "zh": "此刻能卖出多少，要看当时的买盘。"
+  },
+  "bookEnough": {
+    "en": "How often were",
+    "zh": "多少快照里，"
+  },
+  "bookEnoughEnd": {
+    "en": "the bids enough?",
+    "zh": "买盘足够接单？"
+  },
+  "bookCoverage": {
+    "en": "Share of snapshots with sufficient visible bids",
+    "zh": "实色表示买盘足以接下整笔卖单的快照占比"
+  },
+  "bookCaution": {
+    "en": "Displayed bids do not guarantee a fill.",
+    "zh": "挂出的买单随时可能撤掉，快照占比不等于实际成交率。"
+  },
+  "bookRisk": {
+    "en": "Why a sale can",
+    "zh": "为什么挂着买单，"
+  },
+  "bookRiskEnd": {
+    "en": "still fall short",
+    "zh": "仍可能卖不完？"
+  },
+  "bookWait": {
+    "en": "Time",
+    "zh": "时间差"
+  },
+  "bookWaitBody": {
+    "en": "A bid can disappear before an order arrives.",
+    "zh": "卖单抵达前，对方可能已经撤单。"
+  },
+  "bookPrices": {
+    "en": "Price",
+    "zh": "成交价格"
+  },
+  "bookPricesBody": {
+    "en": "A large sale can reach lower bids.",
+    "zh": "大单可能要以更低的价格才能卖完。"
+  },
+  "bookOther": {
+    "en": "Sample",
+    "zh": "样本范围"
+  },
+  "bookOtherBody": {
+    "en": "These dates cannot represent every market.",
+    "zh": "选定的交易日不能代表所有行情。"
+  },
+  "bookReview": {
+    "en": "Reviewed",
+    "zh": "复核"
+  },
+  "bookRange": {
+    "en": "Selected dates within",
+    "zh": "抽样区间"
   }
 }
