@@ -25,3 +25,23 @@ test('entry table clamps or resets pages without losing the censored records',()
  const censored=entryPage(data.entries,'censored',56);assert.equal(censored.page,0);assert.equal(censored.total,16);assert.equal(censored.rows.length,16);assert(censored.rows.every(r=>r.censored));
  const completed=entryPage(data.entries,'completed',999);assert.equal(completed.page,completed.pages-1);assert(completed.rows.every(r=>!r.censored));assert.throws(()=>entryPage(data.entries,'unknown',0));
 });
+
+test('each recovery record agrees with the first subsequent NAV at or above entry', () => {
+  assert.equal(data.entries.length, nav.length);
+  for (const [i, start] of nav.entries()) {
+    const row = data.entries[i];
+    let j = i + 1;
+    let low = start.nav;
+    while (j < nav.length && nav[j].nav < start.nav) {
+      low = Math.min(low, nav[j++].nav);
+    }
+    const end = Math.min(j, nav.length - 1);
+    assert.equal(row.entry_date, start.date);
+    assert.equal(row.censored, j === nav.length, start.date);
+    assert.equal(row.breakeven_date, nav[j]?.date ?? null, start.date);
+    assert.equal(row.observed_until, nav[end].date, start.date);
+    assert.equal(row.trading_sessions, end - i, start.date);
+    assert.equal(row.calendar_days, (Date.parse(nav[end].date) - Date.parse(start.date)) / 86400000, start.date);
+    assert.ok(Math.abs(row.worst_return_before_breakeven - (low / start.nav - 1)) < 1e-9, start.date);
+  }
+});
