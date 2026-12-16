@@ -1,7 +1,12 @@
 import {test,expect} from '@playwright/test';
 test('third homepage question uses reviewed minute cases and nests the deeper cost evidence',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('./');const root=page.locator('#home-cost');await expect(root.locator('[data-home-cost-model]')).toHaveCount(1);await expect(page.locator('main>[data-scroll-chapter]')).toHaveCount(3);await expect(page.locator('main>[data-execution-cost-evidence]')).toHaveCount(0);
+ const fees=root.locator('[data-cost-period]:visible');
+ await expect(fees).toHaveCount(3);
+ await expect(fees.first()).toContainText('107,661');
  await expect(root.locator('[data-home-cost-table]')).toContainText('1.08%');await expect(root.locator('[data-home-cost-table]')).toContainText('94.38%');await root.locator('#home-cost-window').selectOption('2024h2');await expect(root.locator('[data-home-cost-table]')).toContainText('0.74%');await expect(root.locator('[data-home-cost-table]')).toContainText('96.27%');
+ await expect(fees.first()).toContainText('73,624');
+ await expect(fees.last()).toContainText('96.96%');
  await expect(root.locator('[data-home-cost-tick="zero"]')).toHaveText('0%');await expect(root.locator('[data-home-cost-tick="upper"]')).toHaveText('1.25%');await root.locator('details[data-cost-evidence-detail]>summary').click();await expect(root.locator('[data-book-tick="zero"]')).toHaveText('0');await expect(root.locator('[data-book-tick="upper"]')).toHaveText('150');await root.locator('[data-cost-evidence="side"]').selectOption('sell');await expect(root.locator('[data-book-tick="upper"]')).toHaveText('150');
  await page.locator('#locale-toggle').click();await expect(root).toContainText('历史分钟数据');await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

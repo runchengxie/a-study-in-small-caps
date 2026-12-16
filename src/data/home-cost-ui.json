@@ -1,11 +1,11 @@
 {
-  "window": {
-    "en": "Independent research window",
-    "zh": "独立研究区间"
-  },
   "2025": {
     "en": "2025 · 243 sessions",
     "zh": "2025年，243个交易日"
+  },
+  "window": {
+    "en": "Independent research window",
+    "zh": "独立研究区间"
   },
   "2024h2": {
     "en": "2024 H2 · 125 sessions",
@@ -80,8 +80,8 @@
     "zh": "已复核的分钟账户来源"
   },
   "scope": {
-    "en": "Minute-data simulation · 40 main-board stocks · CNY 10m per case. Funded, volume-constrained fills and assumed fees; broker execution unverified.",
-    "zh": "历史分钟数据模拟，40只主板股票、每组1000万元。成交受资金与交易量约束，券商执行待核验。"
+    "en": "Fills use historical minute data and have not been checked against broker records.",
+    "zh": "用历史分钟数据模拟成交，尚未用券商成交记录核实。"
   },
   "readout": {
     "en": "{case} · modeled fees {fees} CNY, {fraction} of initial capital · target completion {completion}.",
@@ -106,5 +106,9 @@
   "chartCaption": {
     "en": "Fees / initial capital (%) · Not annualized",
     "zh": "费用支出／初始资金（%），未年化"
+  },
+  "compare": {
+    "en": "Simulated fees came to CNY {fees}. The account traded {completion} of the target amount.",
+    "zh": "模拟费用 {fees} 元，完成目标交易金额的 {completion}。"
   }
 }
