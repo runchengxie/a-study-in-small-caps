@@ -80,8 +80,8 @@
           },
           "paragraphs": [
             {
-              "en": "Use the absolute buckets to ask how much daily trading activity accompanies a given dollar size. Switch to within-market quintiles to ask how the smallest local segment differs from larger local companies. A bottom quintile in one market need not fit the same dollar bucket in another.",
-              "zh": "绝对市值分组用来观察给定美元规模对应多少日常交易活动。市场内五分组用来比较当地最小一端与较大公司。一个市场的最小五分之一，未必落在另一个市场相同的美元区间。"
+              "en": "The bottom fifth in one market can include much larger companies than the bottom fifth in another. To compare daily trading activity at a given company size, group stocks in both markets into the same dollar ranges.",
+              "zh": "比较两地最小的五分之一时，我们按各自市场的市值排名选股。这样选出的公司可能相差好几个市值档。要看规模相近的公司每天交易多少，就把两地股票按同一套美元市值区间重新分组。"
             },
             {
               "en": "The chart keeps one lagged traded-value measure while changing the grouping rule. That isolates a useful descriptive choice, but it does not harmonize listing rules, share classes or source histories. Common dates remove one obvious mismatch; they do not make the underlying samples identical.",
@@ -240,8 +240,8 @@
               "zh": "回撤的分母是此前最高净值，年初以来收益使用另一个起始值。同一天的两个百分比可能都算得正确，却回答不同问题。引用损失时，应一起保留日期和分母。"
             },
             {
-              "en": "Recovery is asymmetric. A value that falls from 100 to 50 needs a 100% gain to return to 100. This arithmetic does not forecast a rebound; it explains why a positive subsequent return can coexist with an account that remains below its earlier high.",
-              "zh": "恢复并不对称。一个数值从100跌到50，需要上涨100%才能回到100。这只是算术关系，没有预测反弹。它解释了为什么后续收益为正，账户仍可能低于以前的高点。"
+              "en": "A fall from 100 to 50 followed by a 50% gain leaves the portfolio at 75. Getting back to 100 takes a 100% gain from the low.",
+              "zh": "净值从100跌到50，再涨50%，也只回到75。要回到100，得从谷底涨一倍。"
             }
           ],
           "instrument": "risk-summary"
@@ -254,8 +254,8 @@
           },
           "paragraphs": [
             {
-              "en": "The count selector describes early risk summaries. The actual NAV curve comes from a separate published 400-name reconstruction beginning in 2015. We have not filled missing curves from summary statistics, joined the two periods or inferred unobserved daily returns. Changing count therefore changes the early summary, not the later curve.",
-              "zh": "数量切换展示早期风险汇总。实际净值曲线来自另一份2015年开始的400只公开重建。我们没有根据汇总补造曲线、拼接区间或推断未观察的日收益。因此切换股票数改变早期汇总，不改变后期曲线。"
+              "en": "Changing the stock count updates the risk figures for 2008–2014. The chart stays put because the daily series starts in 2015 and covers only the 400-stock reconstruction. The earlier summaries lack the daily values needed to extend the line.",
+              "zh": "切换持股数量，图上的曲线为什么没动？能切换的是2008至2014年的风险汇总。曲线从2015年开始，只有持有400只股票这一种重建结果。早期汇总缺少逐日净值，两个时期没法连成一条曲线。"
             },
             {
               "en": "In the early source, the longest underwater duration counts completed episodes only. Every count also has one episode still underwater at the sample end. That is right censoring: the eventual recovery is unknown, so the completed maximum cannot be read as a guaranteed waiting-time bound.",
@@ -435,8 +435,8 @@
           },
           "paragraphs": [
             {
-              "en": "The available common periods include a shared 2025 snapshot and historical windows. The 2026 common period includes Hong Kong, China equities, China A-shares and Japan, ending in April; it does not contain US observations. The source retains different latest snapshots by market, which we do not combine into a same-day comparison.",
-              "zh": "可用共同区间包括2025年的同日快照及若干历史窗口。2026年共同区间包括中国香港港股、中国 A 股与日股，止于四月，不含美股观测。来源还保留各市场日期不同的最新快照，本页未把它们拼成同日比较。"
+              "en": "The 2025 snapshots let us compare markets on the same date. In 2026 the overlap ends in April and covers Hong Kong, mainland A shares and Japan. There are no US observations in that window. The latest snapshots for individual markets fall on different dates.",
+              "zh": "2025年可以在同一天比较各市场。到了2026年，共同样本只覆盖港股、A股和日股，最晚到4月。美股缺少同期观测。各市场另有更新的快照，但日期不同，不能拿来补齐同一天的比较。"
             },
             {
               "en": "Mainland coverage is Shanghai and Shenzhen, not every Chinese exchange. Japanese historical shares are incomplete and have not been certified against historical revisions. Even on common dates, listing coverage and valuation definitions differ. Use the chart to frame questions, not rank whole national markets as permanently liquid or illiquid.",
@@ -598,8 +598,8 @@
           },
           "paragraphs": [
             {
-              "en": "The reviewed China manuscript excludes the smallest 30% by lagged size before constructing its factors. Its 2000–2016 setting therefore differs from a portfolio devoted to that tail. The exclusion can motivate a matched sensitivity test, but the paper’s shell-value interpretation cannot simply be assigned to every later microcap return. The literature record retains the construction references on pages 4–5, 12 and 25–28.",
-              "zh": "所读中国研究先按滞后市值排除最小30%的股票，再构造因子，样本覆盖2000至2016年。我们专门研究最小市值一端，两者的股票池不同。可以借用这项排除规则检验结果是否敏感，壳价值解释还需本地证据。构造依据见论文第4至5、12、25至28页。"
+              "en": "The authors ranked Chinese stocks by lagged market cap and dropped the smallest 30% before constructing factors for 2000–2016 (pp. 4–5, 12, 25–28). That screen removes much of the group we want to study. Repeating it here would tell us how sensitive the result is to the cutoff. Attributing any change to shell value would take separate evidence.",
+              "zh": "在2000至2016年的中国样本中，作者按滞后市值排名，先剔除最小的30%，再构造因子（第4至5、12、25至28页）。我们想研究的股票恰好集中在被剔除的那一端。可以按论文的规则重算一次，看看结果变多少。要把差异归因于壳价值，还得另找证据。"
             },
             {
               "en": "Our exclusion panel removes fractions of eligible stock counts and rebuilds signals. A positive result after exclusion would describe that reconstructed candidate. Establishing the underlying mechanism would additionally require dated corporate events and a design that distinguishes shell exposure from correlated characteristics.",
@@ -615,8 +615,8 @@
           },
           "paragraphs": [
             {
-              "en": "Amihud’s ILLIQ combines absolute daily returns with dollar trading value. A stock can trade a small amount without moving much, or move sharply on similar turnover. Its construction therefore contains information absent from a simple average traded-value ranking. The reviewed measurement and sample rules are recorded on pages 34–41.",
-              "zh": "Amihud 的 ILLIQ 把每日绝对收益与美元成交额放在一起。股票可能成交很少但价格变化不大，也可能在相近成交额下大幅变动。这个构造包含平均成交额排名没有直接表达的信息。所读版本第34至41页记录了指标和样本规则。"
+              "en": "For Amihud’s ILLIQ, divide each day’s absolute return by that day’s dollar volume, then average the ratios over valid days (pp. 34–41). Two stocks can have the same average dollar volume. The one that often moves sharply on quiet days can have a much higher ILLIQ.",
+              "zh": "Amihud 的 ILLIQ 先用每天收益率的绝对值除以当天的美元成交额，再对有效交易日的比值取平均（第34至41页）。两只股票的日均成交额可以一样。如果其中一只常在成交清淡时大涨大跌，它的 ILLIQ 就可能高得多。"
             },
             {
               "en": "A test on our stocks needs security-level daily returns, currency-consistent traded values and enough past observations. Zero volume, suspensions and missing prices require explicit handling. The archived conditional-spread panel is useful for comparison, while reproducing the paper still requires its full sample and regression contract.",
@@ -745,8 +745,8 @@
           },
           "paragraphs": [
             {
-              "en": "The deepest observed loss before first recovery is not the longest completed wait. The 11 June 2015 entry reaches −51.27% on 7 July and first touches its entry NAV on 19 November. The 10 November 2017 entry waits until 5 March 2019, 480 calendar days or 318 observation intervals; its worst loss before that touch is −33.92%.",
-              "zh": "首次回本前亏得最深，不等于等待最久。2015年6月11日买入，7月7日曾跌51.27%，11月19日才首次触及买入净值。2017年11月10日买入，则一直等到2019年3月5日，历时480个日历天、318个观测间隔；触点之前最深亏损为33.92%。"
+              "en": "An entry on 11 June 2015 was down 51.27% by 7 July and first broke even on 19 November, 161 days after entry. The longest completed wait began on 10 November 2017. That entry lost at most 33.92% but took until 5 March 2019 to recover, a span of 480 calendar days or 318 trading intervals.",
+              "zh": "2015年6月11日买入，到7月7日亏了51.27%，11月19日首次回本，等了161天。等得最久的一笔发生在两年后。2017年11月10日买入，期间最多亏33.92%，到2019年3月5日才回本。两次观测相隔480个日历天，共318个交易日间隔。这是样本内已回本的记录中最长的一次。"
             },
             {
               "en": "An unfinished wait has a different endpoint. The 24 February 2026 entry remains below its entry NAV on 4 September, after at least 192 calendar days or 133 observation intervals, with a worst observed loss of 29.33%. Its eventual recovery time is unknown. The final entry has no future observation and stays censored even though its recorded waiting is zero.",
@@ -763,8 +763,8 @@
           },
           "paragraphs": [
             {
-              "en": "A separate fixed-endpoint diagnostic keeps every entry, including those with no three-year outcome yet. Its terminal returns do not measure losses along the way.",
-              "zh": "另一项固定终点诊断保留所有买入日，包括尚无三年终点的条目。终点回报没有度量持有途中亏损。"
+              "en": "An entry can break even after six months and be underwater again on its third anniversary. The three-year return compares only the two endpoints. Entries with less than three years of follow-up stay in the table without a three-year result.",
+              "zh": "如果买入后半年回本，三周年当天又跌破买入价，首次回本和三年收益会给出不同答案。三年收益只比较首尾两天。买入还不到三年的记录也列在表里，三年收益留空。"
             }
           ],
           "instrument": "three-year-holding"
@@ -972,8 +972,8 @@
           },
           "paragraphs": [
             {
-              "en": "The NAV peaked on 3 January 2024 and reached its episode trough on 6 February, falling 37.9416% across 24 observation steps. It first regained the January peak on 30 September, 179 steps after the peak. Steps count adjacent retained observations, not calendar days. The trough-to-recovery return is measured from a different denominator than the preceding loss.",
-              "zh": "净值在2024年1月3日达到高点，2月6日跌至本轮谷底，24个观测间隔内下跌37.9416%。9月30日首次重回1月高点，距高点179个观测间隔。这里按相邻观测计数，日历天数需另算。反弹涨幅以谷底为分母，前期跌幅以前高为分母。"
+              "en": "From the peak on 3 January 2024 to the low on 6 February, NAV fell 37.9416% in 34 calendar days. By 30 September it had gained 73.59% from the low and finally regained the January peak, 271 days after setting it. Counting intervals between observations gives 24 from peak to trough and 179 from peak to recovery.",
+              "zh": "从2024年1月3日的高点到2月6日的谷底，净值在34个日历天内跌了37.9416%。从谷底反弹73.59%后，净值才在9月30日首次回到或超过1月高点。按高点起算，回本用了271个日历天。按相邻净值记录计数，下跌和从高点到回本分别跨了24和179个间隔。"
             },
             {
               "en": "The next two recorded returns were +6.07% on 7 February and +5.31% on 8 February. Those rebounds left the earlier peak unrecovered. The interactive path lets readers inspect the daily series and change the interval; the February trough is selected retrospectively after observing the full episode.",
@@ -1046,8 +1046,8 @@
           },
           "paragraphs": [
             {
-              "en": "The exit study develops a shared measurement checklist for this episode and the US quote pilot. Historical constituent lists, financing and flows remain missing here. The NAV path supports loss chronology; execution and causal mechanisms require additional inputs.",
-              "zh": "退出调查为本次事件与美股报价试验整理了共同的测量问题。本章仍缺历史成分名单、融资与资金流。净值路径支持损失时间线，执行和因果机制还需要更多输入。"
+              "en": "To replay a sale, we need to know which stocks the portfolio held and how many shares it could offer against the bids at the time. Without the historical constituents we can still measure how far NAV fell after crossing a threshold.",
+              "zh": "要重放一次卖出，先得知道当天手里有哪些股票、每只持有多少股，再去查当时的买盘。这里缺少历史成分名单，只能先算净值跌过门槛后又走了多远。"
             },
             {
               "en": "In a retrospective diagnostic with a running peak starting on 29 December 2023, the first 20% drawdown crossing occurred on 29 January 2024. Five retained observation steps later, on 5 February, the NAV was another 16.53% lower. This is a labelled change in the reconstructed path; it supplies no executable exit price.",
@@ -1338,8 +1338,8 @@
           },
           "paragraphs": [
             {
-              "en": "The comparison below uses selected China A-share books and a separate snapshot-path scenario. Read costs alongside depth coverage and uncompleted orders. These samples do not map measured costs to the homepage NAV holdings.",
-              "zh": "下方使用选定的中国A股盘口，以及另一组快照成交情景。成本需要连同挂单覆盖率和未完成订单一起阅读。当前样本与首页净值持仓尚未逐项匹配。"
+              "en": "Of 306,483 A-share order books, 207,415 (67.68%) showed enough bids for a CNY 1 million sale. Median price deviation in that subset was 19.83 basis points. At CNY 10 million, only 31,520 books (10.28%) qualified, with a median of 43.94 basis points. The two medians cover different books. The snapshot fill simulation below is a separate exercise. Neither sample has been matched holding by holding to the NAV on the home page.",
+              "zh": "在306,483份A股盘口中，显示的买盘足以接下100万元卖单的有207,415份（67.68%），价格偏离中位数为19.83个基点。卖单增至1,000万元，只剩31,520份（10.28%）满足条件，中位数为43.94个基点。两个中位数对应的盘口不同。下方另列快照成交模拟，两组数据都还没和首页净值的逐笔持仓对上。"
             }
           ],
           "instrument": "execution-cost-evidence"
@@ -1490,8 +1490,8 @@
           },
           "paragraphs": [
             {
-              "en": "Historical eligibility is the first gate for the US study. The bounded private audit retains missing, inactive and ambiguous matches across explicit dates. Quote availability can change within a fixed candidate cohort.",
-              "zh": "美股研究先核对历史资格。有限范围的私有审计按日期保留未匹配、失效与歧义记录。固定候选名单中，报价可用性也会变化。"
+              "en": "Starting with today’s US listings can leave out firms that later delisted. We check eligibility as of each historical date. The limited private audit keeps unmatched, inactive and ambiguous records. Even on a fixed list, a stock with a quote today may have none tomorrow.",
+              "zh": "如果从今天的美股名单往回查，后来退市的公司就可能漏掉。我们按当时的日期核对入选资格。在已核查的部分非公开记录里，找不到匹配、代码已失效或有多个可能匹配的条目都留了下来。即使固定名单，同一只股票也未必每天都有报价。"
             },
             {
               "en": "Next, reconcile listing identifiers, corporate actions and delisting treatment. Publish exclusions and the denominator before interpreting spread differences. The cohort is retrospective and is not certified as a historical common-stock universe.",
@@ -1691,8 +1691,8 @@
           },
           "paragraphs": [
             {
-              "en": "In the retained eligible universe, the common-sample small-minus-large monthly gross return spread is about 1.47 percentage points. It falls to 0.43 within illiquidity groups and 0.35 within trading-activity groups. Both conditional intervals include zero. These comparisons show how the description changes under controls; they do not identify a causal liquidity effect.",
-              "zh": "在保留的合格股票池中，共同样本小减大月度毛收益差约为1.47个百分点。在非流动性组内为0.43，成交活跃度组内为0.35，两项条件区间均包含零。它们说明控制后描述发生了什么变化，不能据此识别流动性的因果作用。"
+              "en": "On the common sample, small stocks averaged about 1.47 percentage points more per month than large stocks before costs. Comparing stocks within illiquidity groups cut the spread to 0.43 points. Grouping by trading activity gave 0.35 points. Both intervals include zero, leaving the causal contribution of liquidity unresolved.",
+              "zh": "在共同样本里，小市值组每月毛收益平均比大市值组高约1.47个百分点。先按非流动性分组，再在组内比较大小公司，差距缩到0.43个百分点。改按成交活跃度分组，差距为0.35个百分点。后两项估计的区间都包含零，无法据此确定流动性造成了多少收益差。"
             },
             {
               "en": "Within size groups, the low-minus-high turnover spread is about 1.25 percentage points, with a reported 95% interval from 0.62 to 1.88. The comparison covers 136 formation dates from March 2015 through June 2026, with a final return endpoint in July 2026. The 24 exploratory estimates do not carry a simultaneous multiple-testing guarantee.",
@@ -1882,8 +1882,8 @@
           },
           "paragraphs": [
             {
-              "en": "The archived capital ladder runs the combined candidate at seven account sizes under a 5% participation assumption. At CNY100,000, annual return is 5.28%, reported fill rate 13.82% and mean cash 38.25%. At CNY1 million, the figures are 11.85%, 43.89% and 2.54%. A comparison of returns alone hides this large difference in how much capital the simulated accounts put to work.",
-              "zh": "归档资金梯度在5%参与率假设下，模拟复合候选的七档账户。10万元账户年化收益5.28%，报告成交率13.82%，平均现金38.25%。100万元账户对应11.85%、43.89%与2.54%。只比较收益，会漏掉两档模拟账户实际投入股票的资金比例差异。"
+              "en": "With the same composite stock selection rule, cash averaged 38.25% of the CNY 100,000 account and 2.54% of the CNY 1 million account. The smaller account filled 13.82% and returned 5.28% annualized. The larger one filled 43.89% and returned 11.85% annualized. Both came from a simulation of seven account sizes at 5% participation.",
+              "zh": "同一套复合选股规则，10万元账户平均有38.25%的资金留在现金里，100万元账户只有2.54%。前者的模拟成交率为13.82%，年化收益为5.28%。后者的成交率为43.89%，年化收益为11.85%。这两个账户来自同一组七档资金模拟，参与率都设为5%。"
             },
             {
               "en": "At CNY50 million the recorded annual return reaches 15.07%, with a −51.70% drawdown and 6.18% mean cash. The simulator has not calibrated market impact. Higher return at a larger capital setting therefore remains a feature of this recorded simulation. Estimating capacity requires matched target dates and a decomposition of unfilled orders, cash exposure and impact.",
@@ -2117,8 +2117,8 @@
           },
           "paragraphs": [
             {
-              "en": "Define the eligible universe before scoring, using both absolute free-float or total market capitalization where relevant and within-market percentiles. Retain board, trading eligibility, listing age and liquidity information as available at formation. Report results relative to both the eligible-universe equal-weight benchmark and a specified cap-weighted benchmark.",
-              "zh": "在评分前确定可投资股票池，按需要保留总市值或流通市值的绝对值，同时记录市场内市值分位。使用形成日已知的板块、交易资格、上市时间和流动性信息。分别报告相对股票池等权基准及指定市值加权基准的结果。"
+              "en": "Before ranking stocks, screen them using the board, trading eligibility, listing history and liquidity known on the selection date. Record each company’s total or free-float market cap and its local percentile. Compare the same picks with both an equal investment in every eligible stock and the designated cap-weighted benchmark.",
+              "zh": "排名前，先按选股日已知的板块、交易资格、上市时间和流动性筛选股票。记录每家公司的总市值或流通市值，再算它在本地市场排第几。比较收益时，同一份名单要分别和股票池等权组合、指定的市值加权基准比。"
             },
             {
               "en": "Increasing K need not mechanically increase or decrease size exposure: the effect depends on the ranks added and their weights. Record weighted log market cap, size percentiles, ADV and industry exposures, with the same standardization convention in every comparison. Equal weighting can tilt toward smaller names relative to cap weighting.",
@@ -2359,8 +2359,8 @@
           },
           "paragraphs": [
             {
-              "en": "Exposure measures a holding’s characteristics relative to a declared benchmark. Realized attribution uses prior exposures and interval-aligned factor returns. Risk prediction additionally needs past-only factor covariance and specific risk, validated against later outcomes. Sorted factor returns answer a different question.",
-              "zh": "风格暴露描述持仓相对基准偏向哪些特征。计算已实现收益归因时，要将事前暴露与同一收益区间的因子收益配对。风险预测还需要用过去数据估计协方差和特质风险，再检查后续实际损失。排序因子组合提供的是分组收益证据。"
+              "en": "Suppose a portfolio tilts toward low-volatility stocks. How much did that tilt contribute to its return? Pair the exposure at the start of the period with the factor return over that same period. Group returns alone cannot answer the question for this portfolio. A risk forecast also needs historical estimates of covariance and stock-specific risk, tested against subsequent losses.",
+              "zh": "如果组合比基准多持有低波动股票，这项偏好为当期收益贡献了多少？要把期初的风格暴露和当期因子收益配起来算。单看分组收益，算不出这只组合的贡献。要预测下期风险，还得用历史数据估计协方差和个股特有风险，再用后来的实际损失检验。"
             },
             {
               "en": "The earlier market-research work has a descriptor dictionary and risk-input adapter. Numerical estimation already belongs to quant-platform. Reuse that provider; a public model should disclose its own definitions and limitations rather than claim commercial Barra equivalence.",
