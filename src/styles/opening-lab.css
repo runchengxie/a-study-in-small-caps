@@ -1,0 +1,68 @@
+/* The comparison rail replaces only the lab's primary navigation. */
+.cover-page:has(#opening-lab) .site-header{height:58px}
+body:has(#opening-lab) .site-header nav,#opening-lab [hidden]{display:none!important}
+#opening-lab{--rail:50px;--screen:calc(100svh - 58px - var(--rail));--edge:var(--cover-gutter)}
+.lab-tools{height:var(--rail);display:flex;position:sticky;z-index:12;top:0;align-items:center;gap:1rem;padding:0 var(--edge);border-bottom:1px solid var(--line);background:var(--paper)}
+.lab-name{font-size:.85rem;letter-spacing:.08em}
+.lab-tools [role=group]{display:flex;margin:auto;gap:clamp(.4rem,2vw,2rem);height:100%}
+.lab-tools button,.tide-foot button,#orbit select{font:inherit;font-size:.86rem;background:none;color:var(--ink);border:1px solid var(--line);padding:.48rem .8rem;cursor:pointer}
+.lab-tools [data-mode-choice]{border:none;border-bottom:2px solid transparent;color:var(--muted);padding:0 .45rem;white-space:nowrap}
+.lab-tools [data-mode-choice]>span:first-child{font:italic 1.14em var(--serif);margin-right:.25em}
+.lab-tools [aria-pressed=true],.lab-tools button:hover{border-color:var(--accent);color:var(--accent)}
+#tune:disabled{opacity:.45;cursor:default}
+#knobs{position:absolute;top:100%;right:var(--edge);width:min(320px,calc(100vw - 2 * var(--edge)));background:var(--paper);border:1px solid var(--line);padding:1.1rem;box-shadow:0 12px 32px #190d061c;max-height:calc(100svh - 115px);overflow:auto;font-size:.85rem}
+#knobs label{display:grid;grid-template-columns:1fr auto;align-items:center}
+#knobs output{font-variant-numeric:tabular-nums;color:var(--accent)}
+#opening-lab input[type=range]{accent-color:var(--accent)}
+#knobs input[type=range]{width:100%;grid-column:span 2;margin:.25rem 0 .85rem;height:24px}
+#knobs input[type=color]{border:0;background:none;cursor:pointer}
+#knobs p{line-height:1.5;color:var(--muted)}
+#done{float:right}
+#tide-stage{height:var(--screen);min-height:330px}
+#tide{height:100%;position:relative;overflow:hidden;isolation:isolate;background:var(--paper)}
+#tide canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y pinch-zoom}
+.tide-copy{position:absolute;left:var(--edge);right:var(--edge);top:13%;text-align:center;pointer-events:none}
+.tide-copy h1,#orbit h1{max-width:none;font:400 clamp(3rem,8.8vw,10rem)/1.05 var(--serif);letter-spacing:-.055em;margin:0}
+.tide-copy em{font-weight:400;color:var(--accent)}
+html[data-lang=zh] .tide-copy em{font-style:normal}
+.tide-copy p,.tide-foot,#orbit small{font-size:.88rem;line-height:1.55;color:var(--muted)}
+.tide-foot{position:absolute;inset:auto var(--edge) 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.tide-foot small{font-size:.76rem}
+#opening-lab:not([data-mode=C]) #dive-hint,#opening-lab[data-mode=C] #tide-hint{display:none}
+#opening-lab #overview{position:relative;background:var(--paper);scroll-margin-top:calc(var(--rail) - 2rem)}
+#opening-lab[data-mode=C][data-animate=true] #tide-stage{height:calc(var(--screen) + 55svh);margin-bottom:-55svh}
+#opening-lab[data-mode=C][data-animate=true] #tide{position:sticky;top:var(--rail);height:var(--screen);min-height:300px}
+#orbit{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:4vw;min-height:var(--screen);padding:1.5rem var(--edge)}
+#orbit canvas{width:min(100%,var(--screen) - 3rem);aspect-ratio:1;justify-self:center;cursor:crosshair;touch-action:pan-y pinch-zoom}
+#orbit h1{font-size:clamp(2.2rem,5vw,5.25rem);margin:.7rem 0}
+#orbit p{font-size:.98rem;line-height:1.7;color:var(--muted)}
+#orbit output{display:block;font-size:clamp(.83rem,1.2vw,1.1rem);margin:1rem 0 .25rem;font-variant-numeric:tabular-nums}
+#orbit select{background:var(--paper)}
+#orbit input{width:100%;height:30px;margin:0}
+#orbit a{display:block;margin-top:1rem;font-size:.86rem}
+@media(max-width:760px){
+ .lab-name{display:none}
+ .lab-tools{gap:.4rem;padding:0 .55rem}
+ .lab-tools [role=group]{gap:.25rem;flex:1;justify-content:space-evenly}
+ .lab-tools button{font-size:.75rem;padding-inline:.3rem}
+ .lab-tools [data-mode-choice]{padding-inline:.12rem}
+ .lab-tools [data-mode-choice]>span:first-child{display:block;margin:0}
+ .tide-copy{top:18%}
+ .tide-copy h1{font-size:clamp(2.7rem,12vw,5.5rem)}
+ .tide-foot{gap:.3rem;font-size:.76rem}
+ .tide-foot small{font-size:.66rem}
+ .tide-foot button{font-size:.72rem;padding:.45rem}
+ #orbit{grid-template-columns:1fr;gap:1rem;padding-top:1rem}
+ #orbit canvas{grid-row:1;width:min(100%,43svh)}
+ #orbit p,#orbit small{font-size:.8rem}
+ #orbit h1{font-size:1.75rem}
+ #orbit output{margin-top:.6rem}
+}
+
+#opening-lab[data-mode=C][data-animate=true] #overview::before{
+ content:"";position:absolute;inset:0 calc(-1 * (100vw - 100%)/2);
+ background:var(--paper);box-shadow:0 -1.5rem 2rem .5rem var(--paper);pointer-events:none;z-index:-1;
+}
+#opening-lab[data-mode=C] #overview{isolation:isolate}
+#opening-lab{overflow-x:clip}
+#orbit-play{font:inherit;font-size:.82rem;background:none;color:var(--accent);border:1px solid var(--line);padding:.5rem .7rem;margin-left:.4rem;cursor:pointer}

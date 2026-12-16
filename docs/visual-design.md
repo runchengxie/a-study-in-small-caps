@@ -29,3 +29,11 @@ Browser checks cover locale defaults, manual override, restoration after navigat
 Investigation articles use a centred 45rem reading column, approximately 17px serif body text and sans-serif section headings. The title aligns with that column. The section navigation sits outside the column on wide screens and becomes an inline index on smaller screens. Interactive evidence remains full width.
 
 The homepage investigation directory and the investigations index use rule-separated article rows. Each row preserves the stable investigation ID, evidence stage, current conclusion, date and chapter link. These replace boxed chapter cards while keeping key findings and evidence limitations visually distinct. This borrows reading conventions from the personal publication without introducing a runtime dependency.
+
+## Opening comparison
+
+The separate [motion lab](https://runchengxie.github.io/a-study-in-small-caps/motion-lab/) defaults to B. A shares the live cover. B and C project a decorative particle grid and use the same settings. C adds scroll-driven camera movement as the independently drawn historical chart enters. Pause or reduced motion removes the sticky sequence. The lab never writes a homepage preference.
+
+D shows one point per published observation in the reconstructed portfolio, with no synthetic trading days. The spiral makes one turn per UTC calendar year. Angular position is elapsed fraction of the year, starting at twelve o'clock. Radius increases with time. Dot size encodes depth below the running high. Highlighting identifies the selected year. Playback advances one observation per 100 ms and pauses on interaction. No security-level positions or trade execution are implied.
+
+Use the URL after tuning or pausing to reproduce a view, e.g. `?v=C&density=100&speed=60` or `?v=D&date=2015-07-07`. The data are the [published NAV series](../public/evidence/microcap_nav.json).

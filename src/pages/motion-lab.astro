@@ -1,0 +1,63 @@
+---
+import Site from '../layouts/Site.astro';
+import WaveCover from '../components/WaveCover.astro';
+import HistoryCover from '../components/HistoryCover.astro';
+import Text from '../components/Text.astro';
+import {settings} from '../lib/opening-model';
+import ui from '../data/ui.json';
+import '../vendor/enrichr/particle-wave.css';
+import '../styles/opening-lab.css';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
+---
+<Site cover active="lab">
+<div id="opening-lab" data-mode="A">
+ <div class="lab-tools" hidden>
+  <span class="lab-name"><Text k="labName"/></span>
+  <div role="group" data-aria="labName" aria-label={ui.labName.en}>
+   {['A','B','C','D'].map(m=><button data-mode-choice={m} aria-pressed={m==='A'}><span>{m}</span> <Text k={'lab'+m}/></button>)}
+  </div>
+  <button id="tune" aria-expanded="false" aria-controls="knobs"><Text k="labTune"/></button>
+  <div id="knobs" hidden>
+   {settings.map(s=><label><Text k={s.label}/><output for={'lab-'+s.key}>{s.initial}%</output>
+    <input type="range" id={'lab-'+s.key} min={s.min} max={s.max} value={s.initial}/></label>)}
+   <label><Text k="labColor"/><input id="lab-color" type="color" value="#ae6137"/></label>
+   <p><Text k="labHint"/></p>
+   <button id="reset"><Text k="labReset"/></button><button id="done"><Text k="labDone"/></button>
+  </div>
+ </div>
+ <noscript><Text k="labNoScript"/></noscript>
+ <WaveCover/>
+ <div id="tide-stage" hidden>
+  <section id="tide">
+   <canvas aria-hidden="true"></canvas>
+   <div class="tide-copy">
+    <h1><Text k="coverLine1"/> <em><Text k="coverLine2"/></em></h1>
+    <p id="tide-hint"><Text k="labTide"/></p>
+    <p id="dive-hint"><Text k="labDive"/></p>
+   </div>
+   <div class="tide-foot"><a href="#overview"><Text k="labRead"/> ↓</a><small><Text k="labDecor"/></small>
+    <button id="tide-pause" aria-pressed="false"><Text k="pauseMotion"/></button><small id="still" hidden><Text k="labReduced"/></small>
+   </div>
+  </section>
+ </div>
+ <section id="orbit" hidden>
+  <div class="orbit-copy">
+   <small>2015 — 2026</small>
+   <h1><Text k="labOrbitTitle"/></h1>
+   <p><Text k="labOrbitNote"/></p>
+   <label><Text k="labYear"/> <select id="orbit-year"></select></label>
+   <button id="orbit-play"><Text k="labPlay"/></button>
+   <output aria-live="off" id="orbit-value" for="orbit-date"></output>
+   <input type="range" min="0" id="orbit-date" data-aria="historyDate" aria-label={ui.historyDate.en}/>
+   <small><Text k="labOrbitHint"/></small>
+   <a href={base+'evidence/microcap_nav.json'}><Text k="labSource"/> ↗</a>
+  </div>
+  <canvas role="img" data-aria="labOrbitLabel" aria-label={ui.labOrbitLabel.en}></canvas>
+ </section>
+ <HistoryCover researchHref={base+'#research'}/>
+</div>
+</Site>
+<script>
+ import {startLab} from '../lib/opening-lab';
+ startLab();
+</script>
