@@ -1,5 +1,6 @@
 {
   "historyScope": {"en": "400 A-shares · reconstructed before costs. Top: growth of 1 on a log scale. Below: decline from the running high.", "zh": "400 只 A 股，按规则重建，未扣交易成本。上图为从 1 起算的净值（对数刻度），下图为相对前高的跌幅。"},
+  "historyContinue": {"en": "Explore the return history", "zh": "查看历年收益"},
   "historyQuestion": {"en": "How long did it take to recover?", "zh": "跌下去以后，多久才涨回来？"},
   "historyNav": {"en": "Value", "zh": "净值"},
   "historyLoss": {"en": "Drawdown", "zh": "回撤"},

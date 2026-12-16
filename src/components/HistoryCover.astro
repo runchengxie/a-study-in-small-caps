@@ -7,17 +7,13 @@ const {points,trough,x,navY,lossY}=linkedHistory(evidence.microcap.series[0].row
 const start=points[0],end=points.at(-1)!,low=points[trough];
 const path=(y:(i:number)=>number)=>'M'+points.map((_,i)=>x(i).toFixed(2)+','+y(i).toFixed(2)).join(' ');
 ---
-<section class="history-cover" aria-labelledby="cover-title">
+<section id="overview" class="history-cover" aria-labelledby="history-question">
  <div>
-  <h1 id="cover-title"><span class="sr-only"><Text k="brand"/></span>
-   <span aria-hidden="true" class="cover-line"><span class="lang-en">{ui.coverLine1.en}</span><span class="lang-zh" lang="zh-CN">{Array.from(ui.coverLine1.zh).map(c=>c===ui.coverSmallGlyph.zh?<span class="cover-micro">{c}</span>:c)}</span></span>
-   <span aria-hidden="true" class="cover-line"><Text k="coverLine2"/></span>
-  </h1>
+  <h2 id="history-question"><span class="lang-en">{ui.historyQuestion.en}</span><span class="lang-zh" lang="zh-CN">{ui.historyQuestion.zh.split(/(?<=，)/).map(part=><span class="phrase">{part}</span>)}</span></h2>
   <p><Text k="historyScope"/></p>
-  <a class="cover-enter text-link" href="#research"><Text k="enterResearch"/> ↓</a>
+  <a class="text-link" href="#research"><Text k="historyContinue"/> ↓</a>
  </div>
- <figure id="history">
-  <figcaption><Text k="historyQuestion"/></figcaption>
+ <figure id="history" aria-labelledby="history-question">
   <div class="values"><time>{low.date}</time><span><Text k="historyNav"/> <b id="history-nav">{low.multiple.toFixed(2)}×</b></span><span><Text k="historyLoss"/> <b id="history-loss">{(100*low.loss).toFixed(2)}%</b></span></div>
   <div class="plot">
   <svg viewBox="0 0 1000 336" preserveAspectRatio="none" aria-hidden="true">
@@ -78,13 +74,23 @@ const path=(y:(i:number)=>number)=>'M'+points.map((_,i)=>x(i).toFixed(2)+','+y(i
  root.querySelectorAll('button').forEach((b,j)=>b.addEventListener('click',()=>show(j?points.length-1:trough)));
  document.addEventListener('research:locale',()=>show(slider.valueAsNumber));
  show(trough);
+ if ('IntersectionObserver' in window) {
+  const reveal=new IntersectionObserver(entries=>{
+   if(!entries.some(entry=>entry.isIntersecting))return;
+   root.classList.add('entered');
+   reveal.disconnect();
+  },{threshold:.15});
+  reveal.observe(root);
+ }
 </script>
 <style>
-.history-cover{min-height:calc(100svh - 108px);padding:3vh var(--cover-gutter);display:grid;align-items:center;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:5vw;border-bottom:1px solid var(--line)}
-h1{margin:0;font:400 clamp(3rem,6.6vw,8rem)/1.04 var(--serif);letter-spacing:-.045em}
-.cover-line{display:block}.cover-line:last-child,b{color:var(--accent)}.cover-micro{font-size:.82em}
+/* Cancel the shared two-rem scroll padding so the cover controls leave the viewport. */
+#overview{scroll-margin-top:-2rem}
+.history-cover{width:min(1200px,calc(100% - 2 * var(--cover-gutter)));margin:auto;padding-block:clamp(3rem,9svh,7rem);display:grid;align-items:center;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:5vw;border-bottom:1px solid var(--line)}
+h2{margin:0;font:400 clamp(2rem,3.6vw,3.6rem)/1.22 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.phrase{display:inline-block}
+b{color:var(--accent)}
 figure{margin:0;min-width:0;font-variant-numeric:tabular-nums}
-figcaption{font:500 clamp(1.3rem,2.3vw,2.6rem)/1.25 var(--serif);text-wrap:balance}
 p{font-size:clamp(.8rem,1.1vw,1rem);line-height:1.65;color:var(--muted);max-width:42ch}
 #episode-note{max-width:none;min-height:3.4em;margin:.55rem 0 0}
 svg{display:block;width:100%;height:clamp(110px,29svh,340px);touch-action:pan-y pinch-zoom;cursor:crosshair}
@@ -98,13 +104,13 @@ input{width:100%;height:30px;accent-color:var(--accent);margin:0;padding:0}
 button{font:inherit;font-size:.8rem;color:var(--ink);padding:6px 10px;background:none;border:1px solid var(--line);cursor:pointer}
 button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 @media(max-width:800px){
- .history-cover{grid-template-columns:1fr;gap:1rem;align-content:center;padding-block:1rem}
- h1{font-size:clamp(1.9rem,8vw,3.5rem)}.cover-line{display:inline}.cover-line+.cover-line{margin-left:.16em}
- p{font-size:.76rem;margin:.5rem 0}.cover-enter{font-size:.84rem}
+ .history-cover{grid-template-columns:1fr;gap:1rem;padding-block:2.5rem}
+ h2{font-size:clamp(1.6rem,6.8vw,2.2rem)}
+ p{font-size:.76rem;margin:.5rem 0}.text-link{font-size:.84rem}
  svg{height:clamp(100px,20svh,210px)}.values{margin:.5rem 0}
 }
 @media(prefers-reduced-motion:no-preference){
- .plot{animation:ink-in 500ms ease-out}
+ .entered .plot{animation:ink-in 500ms ease-out}
  @keyframes ink-in{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
 }
 </style>

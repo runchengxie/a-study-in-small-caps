@@ -18,16 +18,25 @@
 .cover-page #locale-toggle,.cover-page .theme-control select{border:0;font-size:11px;padding-top:6px;padding-bottom:6px}
 .cover-page main{width:100%}
 .cover-page main>.section,.cover-page main>.reading-note{width:min(1200px,calc(100% - 64px));margin-left:auto;margin-right:auto}
-
+.cover-page .hero.ef-pwave{max-width:none;padding:0;min-height:0;height:calc(100svh - 126px);border-radius:0}
+.ef-pwave .ef-pwave__title{max-width:none}
+.ef-pwave .ef-pwave__hud a,.ef-pwave .ef-pwave__hud button{pointer-events:auto;text-decoration:none;color:inherit}
+.ef-pwave .ef-pwave__hud a:hover{color:var(--ef-pw-acc)}
+.ef-pwave .motion-toggle{border:0;background:transparent;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.ef-pwave.motion-paused .ef-pwave__hint{animation:none}
 .cover-page #research{padding-top:70px}
-@media(max-width:700px){.cover-page .site-header{height:128px;padding-top:18px}.cover-page .masthead{gap:10px}.cover-page .header-controls{flex-direction:row;gap:4px}.cover-page .site-header nav{gap:23px;scrollbar-width:none}.cover-page #locale-toggle{max-width:none;padding-right:0}.cover-page .theme-control select{padding-left:0;max-width:90px}.cover-page main>.section,.cover-page main>.reading-note{width:calc(100% - 40px)}}
+@media(max-width:700px){.cover-page .site-header{height:128px;padding-top:18px}.cover-page .masthead{gap:10px}.cover-page .header-controls{flex-direction:row;gap:4px}.cover-page .site-header nav{gap:23px;scrollbar-width:none}.cover-page #locale-toggle{max-width:none;padding-right:0}.cover-page .theme-control select{padding-left:0;max-width:90px}.cover-page .hero.ef-pwave{height:calc(100svh - 128px)}.cover-page main>.section,.cover-page main>.reading-note{width:calc(100% - 40px)}}
 /* The research anchor remains available on narrow screens. */
+.ef-pwave .ef-pwave__bl.cover-enter{display:block}
 @media(max-width:560px){body:not(.cover-page) .header-controls{gap:5px;align-items:flex-end;flex-direction:column}body:not(.cover-page) .theme-control select{font-size:10px;padding:5px 20px 5px 7px}}
 
 /* Warm cover palettes; original author CSS and source snapshots stay intact. */
+:root .ef-pwave{--ef-pw-ink:#392d26;--ef-pw-dim:#6f6156;--ef-pw-bg:#f5f2ea;--ef-pw-acc:#955c39;background:radial-gradient(120% 70% at 50% 72%,rgba(167,122,89,.10),transparent 60%),var(--ef-pw-bg)}
+:root[data-theme=dark] .ef-pwave{--ef-pw-ink:#f3eade;--ef-pw-dim:#beac9a;--ef-pw-bg:#211b18;--ef-pw-acc:#edc88a}
 :root{--plot-neutral:#c6b6a4}:root[data-theme=dark]{--plot-neutral:#75614e}
 
 /* Keep the smaller Chinese glyph on the shared title baseline. */
+.ef-pwave .cover-micro{font-size:.82em;vertical-align:baseline}
 
 .chart-key{display:flex;align-items:center;flex-wrap:wrap;gap:12px 22px;margin:18px 0;font-size:12px;color:var(--muted)}.chart-key-item{display:inline-flex;align-items:center;gap:7px}.chart-key i{display:inline-block;width:18px;height:3px}.chart-key-positive{background:var(--plot-positive)}.chart-key-negative{background:var(--plot-negative)}.chart-key summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px}.chart-key details[open]{flex-basis:100%;padding:14px;border:1px solid var(--line);background:var(--panel)}.chart-key label{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.chart-key p{max-width:720px;line-height:1.8;margin-bottom:0}.chart-key select{max-width:100%}
 
@@ -64,8 +73,8 @@ svg[data-chart-motion] :is(path,rect,circle,polyline):hover:not(defs *) { filter
 .site-header nav,.cover-page .site-header nav{gap:clamp(16px,3vw,28px);padding:10px 0;font-size:13px;line-height:24px}
 .site-header nav a[data-active=true]{color:var(--accent);font-weight:700}
 .section-nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding:16px 0 0;font-size:13px;line-height:24px}.section-nav a{text-decoration:none;color:var(--muted)}.section-nav a[aria-current]{color:var(--accent);font-weight:700}
-.cover-page .site-header{height:108px;padding-top:18px}.cover-page .masthead{padding-bottom:10px}
-@media(max-width:700px){.site-header nav,.cover-page .site-header nav{gap:18px;overflow-x:auto}.site-header nav a{flex-shrink:0}.cover-page .site-header{height:108px}}
+.cover-page .site-header{height:108px;padding-top:18px}.cover-page .masthead{padding-bottom:10px}.cover-page .hero.ef-pwave{height:calc(100svh - 108px)}
+@media(max-width:700px){.site-header nav,.cover-page .site-header nav{gap:18px;overflow-x:auto}.site-header nav a{flex-shrink:0}.cover-page .site-header{height:108px}.cover-page .hero.ef-pwave{height:calc(100svh - 108px)}}
 
 @media(prefers-reduced-motion:no-preference){
  @view-transition{navigation:auto}
