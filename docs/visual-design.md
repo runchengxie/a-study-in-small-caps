@@ -4,7 +4,7 @@ The publication uses warm paper and brown ink in light mode, and coffee surfaces
 
 ## Site review
 
-The cover opens at the deepest drawdown. Pointer, range and keyboard input share one observation. The sell-order selector uses only the four reviewed static book aggregates. It cannot infer individual depth levels or actual fills.
+The decorative particle wave fills one screen. Scrolling or following the reading link leads directly to the linked chart, which opens at the deepest drawdown. Pointer, range and keyboard input share one observation. The sell-order selector uses only the four reviewed static book aggregates. It cannot infer individual depth levels or actual fills.
 
 Body text, muted text, card borders, form borders and callout surfaces now use the warm theme palette. The favicon and browser theme colour follow the same direction. Risk comparison bars and the NAV axis use theme tokens instead of fixed light-mode colours.
 
@@ -14,7 +14,7 @@ Charts retain their established positive/negative colour semantics, numerical la
 
 Reviewed both cover palettes and a representative investigation page visually. Checked headings and 390-pixel viewport overflow on the investigation, evidence, atlas, literature, history and methods routes in both themes. Checked nine text/background token pairs per theme at a minimum contrast of 4.5:1. This checks the selected solid-colour combinations, not every pixel over the moving particle field or a full accessibility audit.
 
-Browser checks cover language, theme, viewport size, linked dates, snapshot counts and reduced motion. The [former wave source](particle-wave-source.md) is retained for attribution.
+Browser checks cover language, theme, viewport size, linked dates, snapshot counts and reduced motion. The [wave source](particle-wave-source.md) is retained for attribution.
 
 ## Chart colour preferences
 

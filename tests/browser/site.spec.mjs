@@ -20,11 +20,13 @@ test('homepage keeps static artwork when WebGL is unavailable',async({page})=>{
  await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl'?null:original.call(this,type,...args);};});
  await page.goto('./');await expect(page.locator('#particle-terrain')).toBeHidden();
  await expect(page.locator('#history svg')).toBeVisible();
+ await expect(page.locator('.ef-pwave')).toHaveCSS('background-color','rgb(245, 242, 234)');
  await expect(page.locator('#motion-toggle')).toBeHidden();
  await expect(page.locator('h1')).toBeVisible();
 });
 test('reduced motion keeps both paths static',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});await page.goto('./');
+ await expect(page.locator('#motion-toggle')).toBeHidden();
  expect(await page.locator('#history svg').evaluate(el=>el.getAnimations({subtree:true}).length)).toBe(0);
  await page.setViewportSize({width:390,height:844});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
