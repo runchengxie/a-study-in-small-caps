@@ -1,11 +1,11 @@
 {
   "returnTitle": {
-    "en": "What draws investors to microcaps?",
+    "en": "How much did microcaps return in this sample?",
     "zh": "小微盘的历史收益有多高？"
   },
   "returnIntro": {
-    "en": "This reconstructed 400-stock China A-share series compounds rapidly over the published period. Explore its path, then inspect the losses along the way.",
-    "zh": "这份中国 A 股400只股票的规则重建序列，在样本期内增长很快。沿着曲线查看历史净值，再看看期间经历的损失。"
+    "en": "A reconstruction of a 400-stock A-share portfolio grew at an annualized 50.4% before trading costs from early 2015 through September 4, 2026.",
+    "zh": "按同一套选股规则重建 400 只 A 股的组合，从 2015 年初到 2026 年 9 月 4 日，净值年化增长约 50.4%。这条曲线还没扣交易成本。"
   },
   "cagr": {
     "en": "Annualized return in this reconstruction",
@@ -48,12 +48,12 @@
     "zh": "完整样本的最大回撤"
   },
   "costTitle": {
-    "en": "What would trading cost?",
-    "zh": "交易要花掉多少？"
+    "en": "A separate test with 40 stocks. What does rebalancing cost?",
+    "zh": "换一组 40 只股票，调仓要花多少钱？"
   },
   "costIntro": {
-    "en": "The third question follows reviewed minute-account simulations, with actual historical prices and volume but modeled fills and fees. Expand the underlying book evidence or the independent hypothetical calculator below. Neither revises the NAV above.",
-    "zh": "第三问使用已复核的分钟账户模拟，历史价格和成交量来自数据，成交与费用仍按研究设定计算。下方可展开盘口证据，或另行试算假设价差，均未用于修正上方净值。"
+    "en": "The first two charts track 400 stocks. This separate simulation starts each account with CNY 10 million and trades 40 main-board stocks. Its fees cannot be deducted from the earlier returns.",
+    "zh": "前两张图用 400 只股票重建净值。这里另用 40 只主板股票做模拟，每组从 1,000 万元现金开始。下图的费用不能直接从前面的收益里扣除。"
   },
   "continue": {
     "en": "Continue exploring",
@@ -96,28 +96,28 @@
     "zh": "现在可以独立查看图表，开启跟随滚动可继续导览。"
   },
   "earlyTitle": {
-    "en": "Start with the first year",
-    "zh": "先看第一个年份"
+    "en": "Losing half in less than a month in 2015",
+    "zh": "2015 年，不到一个月跌去一半"
   },
   "earlyBody": {
-    "en": "The curve begins in January 2015. Its initial published value is rebased to 1 here. Scrolling reveals the observations already in the source; the axes stay fixed.",
-    "zh": "曲线从2015年1月开始，首个已发布净值在图中归一为1。随着滚动，图中逐步显示已有观测，坐标范围保持不变。"
+    "en": "The chart starts at 1 on January 5. Between June 11 and July 7 the portfolio lost 51.27% in less than a month.",
+    "zh": "把 1 月 5 日的净值记为 1。6 月 11 日到 7 月 7 日，不到一个月，净值下跌了 51.27%。"
   },
   "middleTitle": {
-    "en": "Continue through 2020",
-    "zh": "接着走到2020年"
+    "en": "Did the deepest loss take the longest to recover?",
+    "zh": "跌得最深的那次，等得最久吗？"
   },
   "middleBody": {
-    "en": "The path extends through 2020. A logarithmic scale gives the same height to the same proportional gain, so early movements remain visible.",
-    "zh": "曲线延伸到2020年。对数刻度让相同涨跌比例占据相同高度，早期波动仍然看得清。"
+    "en": "A June 11, 2015 entry took 161 calendar days to break even. For a November 10, 2017 entry, the wait was 480 days.",
+    "zh": "2015 年 6 月 11 日买入，等了 161 天才回本。2017 年 11 月 10 日买入，回本却花了 480 天。这里按日历天数算。"
   },
   "wholeTitle": {
-    "en": "Read the complete period",
-    "zh": "看完整段历史"
+    "en": "What the annualized figure measures",
+    "zh": "把整段收益折算到每年"
   },
   "wholeBody": {
-    "en": "The full period ends on September 4, 2026. The figure below annualizes the endpoint change across that entire period. Trading costs and executable portfolio accounting remain unverified.",
-    "zh": "完整样本截至2026年9月4日。下方数字按整段样本的首尾变化计算年化收益率，交易成本和可成交组合账目仍待核验。"
+    "en": "The calculation uses the first and last values and the days between them. The series ends on September 4, 2026. We still need trade records to check how much could change hands at those prices.",
+    "zh": "计算只用首尾两天的净值和相隔的天数。样本截至 2026 年 9 月 4 日。按这些价格能买卖多少股票，还需要成交记录来核对。"
   },
   "riskWholeTitle": {
     "en": "Measure the distance from a previous peak",
@@ -128,44 +128,44 @@
     "zh": "每个点表示当日净值相对此前最高净值的跌幅。回到零，表示净值到达历史高点。下方是完整样本的最大回撤。"
   },
   "risk2024Title": {
-    "en": "Pause in 2024",
-    "zh": "停在2024年看一看"
+    "en": "Up 31.71% for the year after a fall of nearly 40%",
+    "zh": "全年涨了 31.71%，年初却跌去近四成"
   },
   "risk2024Body": {
-    "en": "This window selects 2024 while retaining earlier peaks and the same vertical scale. The early-year plunge and later movements belong to one continuous series.",
-    "zh": "这里选出2024年的观测，保留此前高点和相同的纵轴刻度。年初下跌与后续走势仍属于同一条连续序列。"
+    "en": "From January 3 to February 6, 2024, the portfolio fell 37.94%. On this curve, CNY 1 million fell to about CNY 620,000 and only returned to its January peak on September 30.",
+    "zh": "从 2024 年 1 月 3 日到 2 月 6 日，组合净值下跌 37.94%。按这条曲线算，1 月 3 日的 100 万元一度只剩约 62 万元，直到 9 月 30 日才回到原来的水平。"
   },
   "riskContextTitle": {
-    "en": "Return to the longer view",
-    "zh": "再把时间拉长"
+    "en": "Could you sell at the prices on the chart?",
+    "zh": "下跌时能按图上的价格卖出吗？"
   },
   "riskContextBody": {
-    "en": "The full sample returns to view. Compare the 2024 episode with earlier drawdowns. Reaching a new high in this reconstruction does not establish that every holding could be sold on the way.",
-    "zh": "图表重新展示完整样本，可以把2024年与此前的回撤放在一起看。重建净值后来创出新高，也不能证明当时每只持仓都能卖出。"
+    "en": "The chart gives a value for each observation. How much could be sold depends on the prices and quantities buyers offered at the time.",
+    "zh": "图里每一天都有一个净值。要知道当时能卖出多少，还得看买方愿意出什么价、买多少股。"
   },
   "costBaseTitle": {
     "en": "Begin with daily rebalancing",
     "zh": "先看每日调仓"
   },
   "costBaseBody": {
-    "en": "Each case starts with CNY 10m and selects 40 main-board stocks. The daily scenario reports funded modeled trades and fee expenditure in the chosen window. Use the table to inspect target completion and arrival shortfall alongside fees.",
-    "zh": "每组从1000万元开始，研究40只主板股票。每日调仓情景记录所选区间的模拟成交和费用，表格同时保留目标完成比例与到达价损耗。"
+    "en": "The account submits orders daily. Cash on hand and market volume limit how much it can trade.",
+    "zh": "每天按目标持仓下单，账户里的现金和市场成交量都会限制成交。"
   },
   "costWideTitle": {
     "en": "Rebalance every five sessions",
     "zh": "改为每五个交易日调仓"
   },
   "costWideBody": {
-    "en": "The second case uses the same capital and fee assumptions with five-session rebalancing. Holdings and subsequent funded orders can change too, so fee savings alone do not establish a better net strategy.",
-    "zh": "第二组保持资金与费率设定，改为每五个交易日调仓。持仓和后续订单也会变化，费用节省还需与净账户结果一起评价。"
+    "en": "With the same starting capital and fee rates, trading every fifth session changes the amount traded and the fees paid.",
+    "zh": "改成每五个交易日调一次仓，起始资金和费率不变。省下多少费用，还要看实际模拟成交的金额。"
   },
   "costHalfTitle": {
-    "en": "Keep a holding buffer",
-    "zh": "加入持有缓冲"
+    "en": "Keep existing holdings a little longer",
+    "zh": "给原有持仓留一点余地"
   },
   "costHalfBody": {
-    "en": "The third case retains five-session rebalancing and adds a wider retention rank for existing holdings. Compare fees with target completion. Each scenario follows its own funded path; no fixed percentage is subtracted from the old NAV.",
-    "zh": "第三组仍每五个交易日调仓，让旧持仓在更宽的排名范围内保留。费用与目标完成比例放在一起比较。各组独立计算资金和成交，未从旧净值扣去固定比例。"
+    "en": "Stocks can slip further down the ranking before the account sells them. The portfolios diverge, so the lowest fees need not mean the highest net return.",
+    "zh": "排名稍有下降的股票可以继续持有。三组账户后来持有的股票不同，费用最低的一组未必赚得最多。"
   },
   "costDetails": {
     "en": "Calculation and limits",

@@ -1,0 +1,4 @@
+# Keep published files byte-identical to their reviewed hashes on Windows.
+/public/evidence/*.json text eol=lf
+/public/downloads/*.md text eol=lf
+/public/third-party-notices/enrichr/* text eol=lf

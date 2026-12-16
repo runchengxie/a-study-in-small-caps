@@ -8,8 +8,8 @@
         "zh": "同样叫小盘股，不同市场差在哪？"
       },
       "summary": {
-        "en": "Dollar size and within-market ranks choose different companies before any return is calculated.",
-        "zh": "按美元市值还是市场内排名划分，会先改变入选的公司。"
+        "en": "The smallest 400 firms in one market may be much larger than their peers elsewhere. A common dollar cutoff changes the list.",
+        "zh": "同样选市值最小的 400 只股票，在不同市场会买到多大的公司？改用统一的美元市值门槛，名单也会变。"
       },
       "question": {
         "en": "Are we comparing companies of similar dollar size, or similar rank within each market?",
@@ -162,12 +162,12 @@
       ],
       "opening": [
         {
-          "en": "A fixed count makes a portfolio easy to describe: take the smallest 400 eligible stocks. The count alone says little about what those companies look like. Their dollar values change over time, and the same count can cover very different fractions of two markets. The definition determines which economic question the portfolio can answer.",
-          "zh": "选出合格股票中市值最小的400只，很容易写成一条规则。研究还需记录它们有多小。这个组合的美元市值会随时间变化，在不同市场也会覆盖不同的上市公司比例。"
+          "en": "Suppose a company’s dollar value stays flat while a wave of smaller firms lists. It may move out of the bottom ranks even though a fixed dollar threshold would leave it in the same group.",
+          "zh": "假设一家公司的市值一直没变，市场里却新上市了一批更小的公司。按市值排名，它可能就此离开小盘组。按固定的美元门槛划分，只要美元市值不变，它还在原来那一组。"
         },
         {
-          "en": "The retained liquidity aggregates let us examine this difference directly. The instrument below keeps the trading-activity measure fixed while changing the size grouping. Begin with a common period and inspect the sample counts as well as the bars. A change in the grouping rule can change both the companies selected and the conclusion drawn from them.",
-          "zh": "保留的流动性汇总可以直接检查这个区别。下方互动保持成交活跃度指标不变，只改变规模分组。可以先选同一时期，再一起查看柱形与样本数量。换一种分组规则，入选企业和由此得出的判断都可能改变。"
+          "en": "Hold the date and market fixed and switch between definitions. Check how many companies remain in each group alongside the median value traded.",
+          "zh": "先选定日期和市场，再切换分组方式。除了看成交额中位数，也看看每组还剩多少家公司。"
         }
       ]
     },
@@ -179,8 +179,8 @@
         "zh": "小盘组合曾跌多深，多久才回前高？"
       },
       "summary": {
-        "en": "The early 50–800-name reconstructions lost about 59.9%–68.8% from their peaks. Ending wealth does not describe the wait along the way.",
-        "zh": "早期50至800只股票的重建组合，最大回撤约59.9%至68.8%。期末收益没有写出中途的损失和等待。"
+        "en": "From 2008 to 2014, maximum drawdowns ranged from about 59.9% to 68.8% across reconstructions holding 50 to 800 stocks.",
+        "zh": "2008 至 2014 年，几组持有 50 至 800 只股票的模拟组合最多曾从高点跌去约 59.9% 至 68.8%。"
       },
       "question": {
         "en": "How much did each reconstructed portfolio lose below a peak, and how long did it remain there?",
@@ -339,12 +339,12 @@
       ],
       "opening": [
         {
-          "en": "A high ending NAV compresses years of very different experiences into one number. The retained microcap reconstruction makes those experiences visible. It contains sharp falls and long periods below a previous peak, so the first task is to describe the path before attributing its return to a premium.",
-          "zh": "这条微盘重建曲线经历过急跌，也曾长期低于此前高点。期末净值只记录起点和终点的差别。本篇沿着中间的日期查看损失，再讨论收益能否归于某种溢价。"
+          "en": "A fall from 100 to 40 costs 60%. Getting back to 100 takes a 150% gain. How long that takes matters to anyone who stays invested.",
+          "zh": "一笔钱从 100 元跌到 40 元，亏了六成。要让这 40 元重新变成 100 元，接下来得涨 150%。衡量这段损失，还得看等了多久。"
         },
         {
-          "en": "This investigation keeps two source periods separate. Early risk summaries compare several portfolio sizes, while the later interactive path contains only the published 400-name series. The difference is visible in the figures and remains part of every conclusion drawn below.",
-          "zh": "本篇把两段来源分开。早期风险汇总可以比较多种持仓数量，后面的互动路径则只有已发布的400只序列。图中会显示这个区别，下面的判断也都保留这项范围限制。"
+          "en": "The early report compares portfolio sizes. The later daily series covers only the 400-stock rule. Dates in the interactive chart come from that series alone.",
+          "zh": "早期报告比较了几种持股数量。后来的逐日净值只公布了 400 只股票这一组，图中只用它来计算每次下跌和恢复的日期。两段样本分开看。"
         }
       ]
     },
@@ -364,8 +364,8 @@
         "zh": "市值分组和市场改变后，日均成交额相差多少？"
       },
       "conclusion": {
-        "en": "In the common 30 September 2025 snapshot, the smallest 20% groups have median prior-20-session daily trading value of $148,823 for 884 US stocks and $3,744 for 486 Hong Kong stocks. These are distinct stocks on one date, not pooled security-days. They describe activity, not immediately executable orders.",
-        "zh": "在2025年9月30日共同快照中，各市场最小20%组的此前20日日均成交额中位数，美股约148,823美元、港股约3,744美元，分别包含884只和486只不同股票。这是同一天的股票数，不是跨日证券观测数；成交活跃度也不等于订单能立即成交的金额。"
+        "en": "On September 30, 2025, the smallest fifth of each market had a median daily value traded of $148,823 for 884 U.S. stocks and $3,744 for 486 Hong Kong stocks. Counts refer to distinct stocks on that date. The preceding 20 sessions measure activity, not the amount immediately available to an order.",
+        "zh": "2025 年 9 月 30 日，分别取各市场市值最小的 20% 股票。按此前 20 个交易日的日均成交额排序，884 只美股的中位数是 148,823 美元，486 只港股是 3,744 美元。这里数的是当天不同的股票。日均成交额不能告诉我们一笔订单能立刻成交多少。"
       },
       "markets": [
         "A-share",
@@ -520,12 +520,12 @@
       ],
       "opening": [
         {
-          "en": "In the common 30 September 2025 snapshot, the smallest 20% groups have median prior-20-session daily trading value of $148,823 for 884 US stocks and $3,744 for 486 Hong Kong stocks. These are distinct stocks on one date, not pooled security-days. They describe activity, not immediately executable orders.",
-          "zh": "在2025年9月30日共同快照中，各市场最小20%组的此前20日日均成交额中位数，美股约148,823美元、港股约3,744美元，分别包含884只和486只不同股票。这是同一天的股票数，不是跨日证券观测数；成交活跃度也不等于订单能立即成交的金额。"
+          "en": "A sale of tens of thousands of dollars can exceed a thinly traded stock’s usual daily volume. How far apart are companies that occupy similar ranks in different markets?",
+          "zh": "如果一只股票平时一天只成交几千美元，一笔几万美元的卖单就可能超过它平常一整天的成交额。把不同市场里排名靠后的公司放在一起，这个差别有多大？"
         },
         {
-          "en": "Start with the cross-market instrument below. The same dollar-size group can contain very different traded-value distributions across markets. The dates and group counts matter as much as the level of the bars, especially where coverage is absent.",
-          "zh": "可以先看下方跨市场互动。同一个美元规模组，在不同市场中可能对应很不一样的成交额分布。日期和分组数量与柱形高低同样重要，尤其要看哪些地方缺少覆盖。"
+          "en": "For each stock, average the daily value traded over the preceding 20 sessions. Then take the group median. Switch to a common dollar size band to see how much of the gap remains. Empty groups indicate missing coverage.",
+          "zh": "对每只股票，先算此前 20 个交易日平均每天成交多少钱，再取组内中位数。切换到相同的美元市值区间，可以看看成交额的差距还剩多少。没有数据的组留空。"
         }
       ]
     },
@@ -678,12 +678,12 @@
       ],
       "opening": [
         {
-          "en": "A paper can change the research question before it changes a trading rule. The three editions read here point to different problems: the historical universe used to construct size factors, the measurement of illiquidity, and the effect of holding buffers on costs. Keeping those questions separate makes the comparison with our own evidence more useful.",
-          "zh": "本篇读过三份论文版本，分别讨论规模因子的股票池、非流动性指标和持有缓冲。下文逐篇说明它们检验了什么，再查看本地数据能支持哪项对照。"
+          "en": "Does the size effect survive when researchers drop the smallest stocks? A separate question concerns liquidity. How much does the price move for a given value traded?",
+          "zh": "把最小的一批股票从样本里拿掉，规模效应还在吗？这和另一道题很容易混在一起。买入这些股票时，同样的成交金额会让价格变动多少？"
         },
         {
-          "en": "The notes below retain the actual editions and page references. Their conclusions guide specific tests rather than becoming labels attached to any attractive small-cap curve. The inline comparison shows how a control changes an archived spread while preserving its uncertainty.",
-          "zh": "下文保留实际版本和页码。论文结论用于指导具体检验，不能直接贴到一条表现吸引人的小盘曲线上。文中互动展示控制后归档收益差怎样改变，并保留相应不确定性。"
+          "en": "The third paper changes the sell rule, letting an existing holding stay after its rank slips. The comparisons below identify the editions and pages used and show how controls affect the return spread in our own data.",
+          "zh": "第三篇论文还改了卖出规则，允许原有持仓在排名下滑后多留一段时间。下文给出三篇论文的版本和页码，再用本站已有的收益差做对照。"
         }
       ]
     },
@@ -695,16 +695,16 @@
         "zh": "只看年度收益，会漏掉多少亏损与等待？"
       },
       "summary": {
-        "en": "An entry on 11 June 2015 lost 51.27% before first breaking even that November. The longest completed historical wait began in November 2017 and lasted 480 calendar days.",
-        "zh": "2015年6月11日买入的路径，在当年11月首次回本前曾亏51.27%；已经回本的历史买入日中，最长一次等了480个日历天。"
+        "en": "A June 11, 2015 purchase lost as much as 51.27% before breaking even. The longest completed wait across entry dates was 480 calendar days.",
+        "zh": "2015 年 6 月 11 日买入，首次回本前最多亏了 51.27%。在后来回本的记录里，等得最久的一次用了 480 个日历天。"
       },
       "question": {
         "en": "If an investor entered at a historically poor time, how much could the observed path lose, and how long until it first broke even?",
         "zh": "如果买在历史上较差的时点，可能亏损多少，又要等多久才能回本？"
       },
       "conclusion": {
-        "en": "For the frozen 400-name rule NAV, the deepest pre-recovery loss begins on 11 June 2015: −51.27%, with first recovery on 19 November after 161 calendar days. The longest completed wait is 480 days from 10 November 2017. An entry on 24 February 2026 is still unrecovered after at least 192 days at the 4 September endpoint. These are curve observations before costs, not investor-account returns or future bounds.",
-        "zh": "冻结400只股票规则净值中，首次回本前亏得最深的买入日为2015年6月11日：曾跌51.27%，161个日历天后于11月19日首次回本。已经回本的买入日中，最长一次从2017年11月10日等了480天。2026年2月24日买入的路径，到9月4日仍未回本，已至少等待192天。这是未计成本的曲线观测，不是投资账户收益或未来上限。"
+        "en": "The largest loss before recovery on the reconstructed 400-stock curve was 51.27% for a June 11, 2015 entry. It broke even on November 19 after 161 days. The longest completed wait was 480 days from November 10, 2017. A February 24, 2026 entry was still underwater on September 4 after 192 days. These are calendar days before trading costs. Future waits could be longer.",
+        "zh": "在这组 400 只股票的重建净值中，2015 年 6 月 11 日买入后亏得最深，最多跌了 51.27%，161 天后于 11 月 19 日回本。已经回本的记录中，2017 年 11 月 10 日买入等得最久，用了 480 天。2026 年 2 月 24 日买入，到 9 月 4 日已等了 192 天，仍未回本。以上均按日历天计算，未扣交易成本。未来可能等得更久。"
       },
       "markets": [
         "A-share"
@@ -882,12 +882,12 @@
       ],
       "opening": [
         {
-          "en": "A calendar year supplies a convenient reporting boundary. Investors can enter in any month, and the capital committed on that date has its own path. The frozen NAV lets us examine that mismatch without inventing a new strategy or a second price history.",
-          "zh": "自然年是方便的报告边界，投资者却可能在任何月份进入。那一天投入的资金，会经历自己的路径。冻结净值可以用来检查这个错位，无须另造策略或补一段价格历史。"
+          "en": "A year-end return would hide what happened to a June 11, 2015 buyer. By July, half the starting value was gone. Moving the purchase date changes the break-even date too.",
+          "zh": "如果在 2015 年 6 月 11 日买入，到年底只看年度涨幅，就看不出这笔钱在 7 月已经亏掉了一半。把买入日往前或往后挪，回本的日期也会变。"
         },
         {
-          "en": "A wait below a previous running peak and a wait to recover a particular entry are different measures. The 84.7% historical underwater share remains a whole-path description. The new entry view instead starts separately on every observed date and keeps unfinished recoveries as censored records, not losses filled with zero.",
-          "zh": "低于此前峰值的等待，与某个买入日回本的等待，是两种计量。原有84.7%水下比例仍描述整条路径。新增买入日视图则逐日重新设起点，把未完成回本保留为右截尾记录，不用零收益补齐。"
+          "en": "The series spent 84.7% of observations below its running peak. Someone who entered later only needs to regain their own purchase price. We restart the calculation each day and record a minimum wait when the sample ends before recovery.",
+          "zh": "整条曲线有 84.7% 的观测低于此前高点。对后来才买入的人，回本只需要回到自己的买入价。我们逐日换一个买入价，到样本结束还没回本的，只记录已经等了多久。"
         }
       ]
     },
@@ -895,8 +895,8 @@
       "id": "INV-006",
       "slug": "2024-microcap-drawdown",
       "title": {
-        "en": "The 2024 microcap drawdown and recovery",
-        "zh": "2024年微盘急跌与恢复"
+        "en": "How long did it take to recover from the early 2024 slide?",
+        "zh": "2024 年初跌掉近四成，多久才回本？"
       },
       "summary": {
         "en": "The 400-name rule reconstruction fell 37.94% from its January peak and first regained it in September, despite a positive full-year return.",
@@ -907,8 +907,8 @@
         "zh": "在选定的2024年急跌区间，这条重建净值跌了多深，又花多久回到前高？"
       },
       "conclusion": {
-        "en": "The selected 2024 episode in the 400-name rule reconstruction lost 37.94% from peak to trough and took 179 observation intervals to regain the peak. A positive year did not remove that within-year loss. The path alone cannot identify forced deleveraging, redemptions or ETF transmission.",
-        "zh": "400只股票规则重建的选定2024年区间，从高点到谷底下跌37.94%，经历179个观测间隔回到前高，并非179个自然日。全年盈利没有抹去年内损失。仅凭净值不能识别去杠杆、赎回或ETF交易的作用。"
+        "en": "The reconstructed 400-stock portfolio fell 37.94% between January 3 and February 6. It regained the January peak on September 30, 179 observation intervals later. The series cannot isolate the effects of deleveraging, redemptions or ETF trades.",
+        "zh": "400 只股票的重建组合从 1 月 3 日到 2 月 6 日下跌 37.94%，9 月 30 日才回到 1 月高点。两次高点相隔 179 个观测间隔。单凭净值看不出去杠杆、赎回或 ETF 交易各起了多大作用。"
       },
       "markets": [
         "A-share"
@@ -1100,12 +1100,12 @@
       ],
       "opening": [
         {
-          "en": "The retained reconstruction earns a positive return for 2024, but the route to that ending value includes a 37.94% drawdown and a recovery spanning 179 observation intervals. This investigation follows that route at its actual retained dates, then places verified policy announcements beside it.",
-          "zh": "400只股票重建净值在2024年上涨，年内曾从高点下跌37.94%，经历179个观测间隔才恢复。本篇沿实际日期查看这段过程，同时列出已经核实的政策公告。"
+          "en": "Measured from year-end to year-end, the portfolio gained 31.71% in 2024. Measured from the January peak to early February, each 100 yuan shrank to about 62. Both figures come from the same reconstructed series.",
+          "zh": "只对比两个年末，2024 年这组股票涨了 31.71%。如果在 1 月 3 日买入，到了春节前，模拟组合里每 100 元一度只剩约 62 元。两个数字对应同一条重建曲线。"
         },
         {
-          "en": "The timeline can establish sequence at daily resolution. It cannot determine which investor sold a stock or how a different policy path would have changed prices. That distinction matters most near the trough, where a memorable narrative is easy to form after the outcome is visible.",
-          "zh": "这份日度时间线能排出日期先后。文件缺少逐股订单和投资者仓位，尚不能确定谁在卖出，也无法估计另一种政策安排下的价格路径。解释谷底附近的反弹需要补齐这些观测。"
+          "en": "Placing regulatory announcements beside daily values shows what came before and after the rebound. Without orders and investor positions, we cannot identify the sellers or estimate how prices would have moved under a different policy.",
+          "zh": "把证监会公告和每日净值按日期排在一起，可以看清反弹前后发生了什么。没有逐股订单和持仓记录，我们还不知道是谁在卖，也无法估算假如政策不同，股价会怎么走。"
         }
       ]
     },
@@ -1113,20 +1113,20 @@
       "id": "INV-007",
       "slug": "exit-liquidity-and-turnover",
       "title": {
-        "en": "How much can the visible book absorb as sell size grows?",
-        "zh": "卖出金额变大，盘口还能接住多少？"
+        "en": "How often could visible bids cover a CNY 1 million or 10 million sale?",
+        "zh": "卖出 100 万元和 1,000 万元，买盘各能接住多少？"
       },
       "summary": {
-        "en": "The displayed ten-level books support 67.68% of CNY 1 million sell scenarios and 10.28% of CNY 10 million scenarios. Price estimates must be read beside that coverage.",
-        "zh": "十档显示盘口支持的样本比例，在100万元卖出规模为67.68%，1000万元为10.28%。读价格偏离时，要一起看还有多少盘口支持该金额。"
+        "en": "Across ten trading days, visible bids at the best ten levels covered 67.68% of CNY 1 million sell cases and 10.28% at CNY 10 million.",
+        "zh": "在十个交易日的盘口快照里，前十档买单足够覆盖 100 万元卖单的比例为 67.68%。卖单增至 1,000 万元，比例降到 10.28%。"
       },
       "question": {
         "en": "At a stated sell size, how often is displayed depth sufficient, and what price deviation is measured on that supported subset?",
         "zh": "固定卖出金额后，多少显示盘口有足够深度，这部分样本的价格偏离是多少？"
       },
       "conclusion": {
-        "en": "Across the selected ten-day static-book sample, displayed depth supports 67.68% of CNY 1 million sell cases and 10.28% of CNY 10 million cases. Conditional median deviations from the contemporaneous midpoint are 19.83 and 43.94 bp. These are different supported subsets, not actual fill rates or a paired cost increase; fees and own impact are excluded.",
-        "zh": "在所选十个交易日的静态盘口样本中，100万元卖出规模有67.68%的显示盘口支持，1000万元为10.28%；各自支持子集相对当时中间价的偏离中位数为19.83和43.94基点。这不是实际成交率，也不是同一组盘口的配对成本增量，未含费用与自身冲击。"
+        "en": "Over ten sessions, visible bids covered 67.68% of CNY 1 million sales and 10.28% of CNY 10 million sales. Within each covered subset, the median deviation from the midpoint was 19.83 and 43.94 basis points respectively. The subsets differ, so subtraction cannot isolate the cost of a larger order. Quotes can disappear. Fees and own impact are excluded.",
+        "zh": "十个交易日的快照中，前十档买单足以覆盖 100 万元卖单的占 67.68%，足以覆盖 1,000 万元的占 10.28%。只看各自能覆盖的快照，卖出均价相对当时买卖中间价的偏离中位数分别为 19.83 和 43.94 个基点。两组快照不同，不能直接相减来估算加大卖单的代价。挂单可能撤走，模拟未计费用和自身冲击。"
       },
       "markets": [
         "US",
@@ -1388,12 +1388,12 @@
       ],
       "opening": [
         {
-          "en": "A sell decision is complete only when the position has actually left the account. A narrow quoted spread can make the visible part look cheap while most of the order remains unfinished. This investigation keeps price, quantity and time in the same discussion.",
-          "zh": "卖出决策要到持仓实际离开账户时才算完成。很窄的报价价差，可能让可见的一小部分显得便宜，同时大部分订单仍未处理。本篇把价格、数量与时间放在一起讨论。"
+          "en": "The best bid may sit close to the ask. How many shares does it cover? A small sale might fit at that price. A larger one may have to reach successively lower bids.",
+          "zh": "最好的买价离卖价很近，可这个价格上有多少股在等着买？如果第一档买单就够卖，后面的报价无关紧要。卖单更大时，成交均价就要看下一档、再下一档。"
         },
         {
-          "en": "The evidence comes in different resolutions. Cross-market traded-value aggregates describe activity, short US event windows support quote scenarios, and the retained A-share account reviews test specific bookkeeping rules. Reading their scopes together prevents a number from one layer being presented as the answer to another.",
-          "zh": "跨市场成交额汇总描述交易活跃度。美股短事件窗口用于模拟报价情景，中国A股账户复查则检查股数和现金核算。阅读时需要保留各自的市场、日期与测量单位。"
+          "en": "Start with a single snapshot and add the bids across ten levels. Separate work uses short U.S. quote windows to simulate trades and A-share accounts to reconcile shares and cash. Each covers a different market and period.",
+          "zh": "这里先看静止的一刻，把买方前十档的挂单加起来。另两项研究分别用美股短时段报价模拟交易、用 A 股账户核对股票和现金，市场和时间范围都不同。"
         }
       ]
     },
@@ -1401,8 +1401,8 @@
       "id": "INV-008",
       "slug": "next-research-tests",
       "title": {
-        "en": "Which tests could change the current conclusions?",
-        "zh": "哪些检验最可能改变现在的判断？"
+        "en": "What records would let us test whether microcap positions could be sold?",
+        "zh": "还缺哪些记录，才能判断小微盘股票卖不卖得掉？"
       },
       "summary": {
         "en": "Keep disappeared securities in historical lists, retain unsold inventory, then compare exits in normal and stressed periods.",
@@ -1616,12 +1616,12 @@
       ],
       "opening": [
         {
-          "en": "The next study should be chosen by the uncertainty it can resolve. More securities or a longer price history can add observations without fixing the missing link between a trading rule and an account. The retained work now makes several of those links explicit enough to test in order.",
-          "zh": "下一轮优先补齐历史名单和账户记录。现有价格与目标权重已经能支持部分诊断，连续持仓怎样变化、未成交订单怎样处理，还缺可核对的记录。"
+          "en": "If a company later delisted, can we still find it in earlier stock lists? If only half a sell order filled, did the other half remain in the next day’s holdings?",
+          "zh": "一只股票后来退市了，几年前的选股名单里还能找到它吗？如果当年的卖单只成交了一半，第二天的账户还留着另外一半吗？"
         },
         {
-          "en": "This chapter sets out that order and the evidence each step must leave behind. It is a research protocol, not a new performance result. The window-rerun comparison later in the article provides a concrete example of how a seemingly minor input rule can change the accepted conclusion.",
-          "zh": "本篇说明这个顺序，以及每一步需要留下什么证据。它是一份研究方案，没有新增业绩结果。后面的窗口复算对照提供了具体例子，一项看起来很小的输入规则，也可能改变能够接受的结论。"
+          "en": "Rebuild the lists and balances before comparing exits in ordinary and stressed markets. Each proposed test specifies the records needed and what would change our judgment. The recalculation below shows why even a data inclusion rule can matter.",
+          "zh": "先核对名单和账户，再比较平时和市场急跌时的卖出情况。下文列出每一步需要的记录和改变判断的条件。后面的复算例子说明，光是改动数据纳入规则就可能改变结果。"
         }
       ]
     },
@@ -1629,20 +1629,20 @@
       "id": "INV-009",
       "slug": "size-turnover-and-robustness",
       "title": {
-        "en": "How much of the low-turnover result survives changed rules?",
-        "zh": "低换手的历史优势，换一套规则还剩多少？"
+        "en": "How did a wider sell threshold affect turnover and gross returns?",
+        "zh": "放宽卖出条件，换手率和毛收益怎样变化？"
       },
       "summary": {
-        "en": "Buffers reduced turnover in all 24 archived pairs, but annualized gross returns increased in only eight. Fewer trades and better returns were different outcomes.",
-        "zh": "归档24组配对中，缓冲全部降低换手，但只有8组年化毛收益提高。少交易和收益更好，是两件事。"
+        "en": "Keeping holdings longer cut turnover in all 24 comparisons. Annualized gross returns rose in eight.",
+        "zh": "在 24 组对照中，放宽卖出条件后，换手率全部下降，年化毛收益只在 8 组里提高。"
       },
       "question": {
         "en": "What changes when the sample, turnover window, weighting or holding buffer changes?",
         "zh": "换样本、换手窗口、权重或持有缓冲后，结果怎样变化？"
       },
       "conclusion": {
-        "en": "All 24 archived buffer pairs reduced turnover; only eight increased annualized gross return. The 120-session replay also differs from its original snapshot under different observation gates. These repeatedly examined constructions show sensitivity to rules, not a ranking of independently validated strategies.",
-        "zh": "归档24组缓冲配对全部降低换手，只有8组年化毛收益提高。120日重放在不同观测门槛下也与原快照不同。这些反复查看过的构造显示结果对规则敏感，不能据此排列独立验证后的策略优劣。"
+        "en": "A wider retention threshold reduced turnover in all 24 pairs. Annualized gross returns rose in eight. Changing the minimum observation count also changed the 120-session calculation. We have examined these samples repeatedly, so ranking rules requires fresh data.",
+        "zh": "放宽卖出条件后，24 组对照的换手率都下降了，只有 8 组年化毛收益提高。重新计算 120 日指标时，改动最低观测数也会改变结果。这些样本已经反复用于比较规则，哪套规则更好还要用新数据验证。"
       },
       "markets": [
         "A-share"
@@ -1674,8 +1674,8 @@
           },
           "paragraphs": [
             {
-              "en": "The original report contains a long-short cross-sectional spread, a long-only low-turnover candidate and a combined size/turnover portfolio. Their return numbers use different denominators and holding rules. A positive low-minus-high turnover spread can come from the weak high-turnover leg without producing the same gain in a long-only account.",
-              "zh": "旧报告同时讨论截面低减高换手收益差、纯多头低换手候选和小盘加低换手复合组合。收益数字对应不同的分母与持仓规则。低减高为正，可能来自高换手端较弱，不能直接换算成低换手多头账户的收益。"
+              "en": "Low-turnover stocks can beat high-turnover stocks simply by losing less. To see what a long-only investor earned, look at the low-turnover group on its own. The earlier report also imposed a size filter in a separate portfolio.",
+              "zh": "低换手股票跑赢高换手股票，可能只是因为高换手那组跌得更多。要看只买低换手股票赚了多少，得单算这一组的收益。旧报告还测过同时挑小市值和低换手股票的组合，选股条件又多了一条。"
             },
             {
               "en": "The 40-name monthly candidate with a 60-name retention buffer must also be distinguished from the 400-name smallest-cap NAV on the homepage. Their position counts, ranking rules and accounting assumptions are different.",
@@ -1820,20 +1820,20 @@
       "id": "INV-010",
       "slug": "targets-shares-and-cash",
       "title": {
-        "en": "Why is a stock list not an account return?",
-        "zh": "为什么目标名单不能直接算成账户收益？"
+        "en": "Why can’t a stock list tell us what the account earned?",
+        "zh": "有了选股名单，为什么还算不出账户收益？"
       },
       "summary": {
-        "en": "Target weights, fills and remaining shares are different records. A 21-session constructed replay reconciles shares and cash explicitly.",
-        "zh": "目标权重、成交和剩余股数是不同记录。一段21个交易日的构造重放，逐项核对了股份与现金。"
+        "en": "A 21-session simulation reconciles cash and shares each day and shows how actual simulated positions depart from targets.",
+        "zh": "用 21 个交易日的模拟逐日核对现金和股数，可以看到目标持仓与成交后的持仓有什么差别。"
       },
       "question": {
         "en": "How do orders, cash and corporate actions turn a target list into a return that can be reconciled?",
         "zh": "怎样把订单、现金和公司行动接起来，得到能对账的收益？"
       },
       "conclusion": {
-        "en": "The 21-session constructed replay reconciles its shares and cash. Its rejected predecessors show why target weights cannot stand in for fills or inventory. That bounded accounting result does not certify full-history returns or real execution.",
-        "zh": "21个交易日的构造重放勾稽了股份与现金，此前被拒绝的版本也说明：目标权重不能代替成交和库存。这段有限核算结果不等于完整历史收益或真实成交认证。"
+        "en": "We reconciled shares and cash over 21 simulated sessions. An earlier version failed the checks described below. This exercise cannot verify market fills or establish returns over the full history.",
+        "zh": "我们在 21 个交易日的模拟中逐日核对了股数和现金。早先有个版本没通过检查，原因见下文。核对这段账目还不能证明订单能在市场上成交，也不足以推算全期收益。"
       },
       "markets": [
         "A-share"
@@ -1865,8 +1865,8 @@
           },
           "paragraphs": [
             {
-              "en": "The historical work first reconstructed frozen targets, then attempted to replay them from cash. A target weight specifies what the strategy wants to own. Suspensions, missing quotes and trade-size rules determine what the constructed account can actually acquire. Replacing holdings with target weights at each rebalance skips those constraints.",
-              "zh": "历史工作先重建冻结目标，再尝试从现金重放。目标权重描述策略想持有什么，停牌、缺失报价和交易单位规则会影响构造账户实际取得什么。每次调仓直接用目标权重替换持仓，会跳过这些约束。"
+              "en": "If a stock is suspended when the model calls for a purchase, the cash stays in the account. Applying tomorrow’s return to the target would count shares never bought. Missing quotes and minimum trading lots can also prevent a fill.",
+              "zh": "假设今天要买的股票停牌了，账户里的钱就还在。直接按目标权重计算明天的收益，会把没买到的股票也算进去。缺少报价或股数不够一个交易单位时，同样要核对订单。"
             },
             {
               "en": "The same distinction matters at corporate-action record dates. A stock appearing in a target file does not establish that the account held it on the entitlement date. The report retains unknown inventory and prior failed checks instead of assigning the entitlement automatically.",
@@ -2016,8 +2016,8 @@
       "id": "INV-011",
       "slug": "signal-strength-and-portfolio-breadth",
       "title": {
-        "en": "How many small stocks should a signal select?",
-        "zh": "小微盘选股需要持有多少只股票？"
+        "en": "Does going from 10 to 400 stocks reduce the tilt toward small companies?",
+        "zh": "从 10 只股票增加到 400 只，小市值倾向会减弱吗？"
       },
       "summary": {
         "en": "Within the archived smallest 20%, expanding the equal-weight raw low-turnover list from 10 to 400 weakens its low-volatility tilt but barely changes its small-size tilt.",
@@ -2082,12 +2082,12 @@
       ],
       "opening": [
         {
-          "en": "Ten equal positions put 10% in each name; a requested 400-name list spreads the weight far more widely. Yet the added names can keep the same small-size tendency. The charts below compare that mechanical diversification with the characteristics of the actual archived selections.",
-          "zh": "十只等权股票，每只占10%；目标四百只时，资金分得更散，但新增股票可能仍带有相同的小市值倾向。下图把权重分散与实际归档名单的股票特征放在一起看。"
+          "en": "Ten equally weighted stocks get 10% each. With all 400 slots filled, each gets 0.25%. One company matters less, but all 400 may still be small.",
+          "zh": "10 只股票等权分配，每只占 10%。如果能买足 400 只，每只只占 0.25%。一家公司对组合的影响小了，但这 400 家公司可能仍然都很小。"
         },
         {
-          "en": "This chapter now plots the existing archived K grid: weight concentration, five common-date characteristics and missing-data coverage. The separate early holding-count risk summaries provide historical context; they are not outcomes from these same selected names.",
-          "zh": "本章把已有归档K网格展开为权重集中度、五项共同日期股票特征和缺失覆盖。早期持股数量风险汇总只作历史背景，不是这些入选名单的同期结果。"
+          "en": "Compare five characteristics on common dates and check how many slots were filled. An earlier drawdown study also varied portfolio size, but its dates differ from those of these lists.",
+          "zh": "在相同日期比较五项股票特征，同时核对名单有没有选满。早期报告也比较过持股数量和回撤，样本日期不同，不能拿来当作这几组股票的同期表现。"
         }
       ],
       "sections": [
@@ -2328,12 +2328,12 @@
       ],
       "opening": [
         {
-          "en": "In the full-archive Top 50 comparison, raw low turnover favours lower-volatility names while the controlled residual selects the opposite volatility tail. Removing a broad linear relation in scores did not impose a constraint on the names selected at the top.",
-          "zh": "在全归档Top50对照中，原始低换手偏向低波动股票，控制后残差却选中了另一端波动特征。对评分去掉全截面的线性关系，并没有约束排名最前面的实际名单。"
+          "en": "After removing the linear effects of size and other characteristics from turnover, do the 50 highest-ranked stocks still have volatility close to the market average?",
+          "zh": "先扣除市值等因素对换手率的线性影响，再选出排名最靠前的 50 只股票。这 50 只股票的波动率还会接近市场平均水平吗？"
         },
         {
-          "en": "The exposure grid shows which characteristics survive selection. The separate capitalization/turnover returns keep their own sample and missing-endpoint rules. They answer different questions; neither substitutes for a shares-and-cash account.",
-          "zh": "暴露网格查看筛选后留下哪些股票特征。另一套实际市值与换手收益继续保留自身样本及缺失端点规则。两者回答不同问题，股份与现金账户还须另外核对。"
+          "en": "A regression residual can be uncorrelated with the controls across the full universe. That need not hold among the highest-ranked stocks. A separate return study has its own sample and missing-data rules and cannot establish account returns for these picks.",
+          "zh": "把整个股票池放在一起计算时，残差和控制变量之间没有线性关系。只取排在最前面的股票，这个条件就未必成立。另一组收益检验另有样本和缺失值处理规则，不能用它直接推算这些股票的账户收益。"
         }
       ],
       "sections": [
@@ -3494,8 +3494,8 @@
         "zh": "规模与流动性之外的低换手关联"
       },
       "statement": {
-        "en": "A retained conditional association is exploratory; genuinely new frozen observations are needed for stronger inference.",
-        "zh": "保留的条件关联仍属于探索结果。更强的推断需要新增并事先冻结的观测。"
+        "en": "The association appears in samples already studied. Set the test in advance and check it on fresh observations.",
+        "zh": "已有样本中能看到这种关联。要检验它是否稳定，需先定好方法，再用未分析过的新数据验证。"
       },
       "stage": "exploratory",
       "investigationIds": [
@@ -3519,8 +3519,8 @@
         "zh": "可执行容量"
       },
       "statement": {
-        "en": "Full-history raw-share capacity remains unestablished; synthetic accounting and assumed costs do not certify it.",
-        "zh": "完整历史真实股份容量尚未确立。合成核算与假设成本不能认证容量。"
+        "en": "We still lack a full trading history in shares to estimate how much capital the strategy could handle. Simulated balances and assumed costs cannot settle that question.",
+        "zh": "整个样本期内，这套策略能容纳多少资金？还缺按实际股数核对的交易记录，仅靠模拟账目和假设费用无法确定。"
       },
       "stage": "unestablished",
       "investigationIds": [

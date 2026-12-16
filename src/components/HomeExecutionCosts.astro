@@ -31,6 +31,9 @@ if(root){
  const label=(id:string,short=false)=>local(ui[(short?'short_':'')+id as keyof typeof ui]);
  const n=(v:number|null)=>v===null?'—':format(v,{maximumFractionDigits:2});const pct=(v:number)=>format(v,{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
  const render=()=>{const {rows}=selectHomeCosts(data,windowField.value);const selected=rows.find(r=>r.scenario===caseField.value)!;
+ root.closest('#home-cost')?.querySelectorAll<HTMLElement>('[data-cost-period]').forEach(note => {
+   note.hidden = note.dataset.costPeriod !== windowField.value;
+ });
  const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 720 240');svg.setAttribute('role','img');svg.setAttribute('tabindex','0');svg.setAttribute('aria-label',local(ui.fraction));svg.dataset.axisBound=String(bound);svg.dataset.selectedCase=selected.scenario;
  const text=(value:string,x:number,y:number)=>{const t=document.createElementNS(ns,'text');t.setAttribute('x',String(x));t.setAttribute('y',String(y));t.setAttribute('fill','currentColor');t.textContent=value;svg.append(t);return t;};
  [0,bound].forEach(v=>{const x=140+v/bound*410,line=document.createElementNS(ns,'line');Object.entries({x1:x,x2:x,y1:25,y2:205,stroke:'var(--line)'}).forEach(([k,v])=>line.setAttribute(k,String(v)));svg.append(line);const t=text(format(v,{style:'percent',maximumFractionDigits:2}),x,230);t.dataset.homeCostTick=v===0?'zero':'upper';t.setAttribute('text-anchor',v===0?'start':'end');});
