@@ -41,7 +41,7 @@ export function startGrowth(svg:SVGSVGElement,format:(value:number,options:Intl.
   if(line){const index=observedIndex(line.points.length,p),point=line.points[index];line.onIndex?.(index);line.clip.setAttribute('width',String(Math.max(0,point.x-line.left)));line.dot.setAttribute('cx',String(point.x));line.dot.setAttribute('cy',String(point.y));line.label.textContent=point.label;line.dot.style.display='';line.label.style.display=line.readout?'none':'';if(line.cursor){line.cursor.setAttribute('x1',String(point.x));line.cursor.setAttribute('x2',String(point.x));}if(line.readout){if(p<1)line.readout.setAttribute('aria-live','off');else if(line.live!==null)line.readout.setAttribute('aria-live',line.live);else line.readout.removeAttribute('aria-live');line.readout.textContent=point.label;}}
  };
  paint(0);
- const tick=(time:number)=>{if(cancelled)return;start??=time;const linear=Math.min(1,(time-start)/900);paint(1-(1-linear)**3);if(linear<1)handle=requestAnimationFrame(tick);};
+ const tick=(time:number)=>{if(cancelled)return;start??=time;const linear=Math.min(1,(time-start)/(svg.closest('[data-scroll-chapter]')?550:900));paint(1-(1-linear)**3);if(linear<1)handle=requestAnimationFrame(tick);};
  handle=requestAnimationFrame(tick);
  return ()=>{cancelled=true;cancelAnimationFrame(handle);paint(1);if(line){line.clip.setAttribute('width',String(line.width));line.dot.style.display=line.label.style.display='none';}};
 }

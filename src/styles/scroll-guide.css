@@ -4,7 +4,7 @@
 .scroll-step{padding:2rem 0;border-top:1px solid var(--line)}
 .scroll-step h3{font-size:clamp(1.5rem,2.4vw,2rem);margin:.8rem 0 1rem}
 .scroll-step p{line-height:1.85;max-width:40ch}
-.scroll-chapter[data-scroll-enhanced=true] .scroll-step{min-height:75svh;padding:15svh 0 8svh}
+.scroll-chapter[data-scroll-enhanced=true] .scroll-step{min-height:clamp(18rem,52svh,38rem);padding:8svh 0 5svh}
 .scroll-chapter[data-sticky=true] .scroll-figure{position:sticky;top:1rem}
 .scroll-step[aria-current=step]{border-color:var(--accent)}
 .scroll-controls:not([hidden]){display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.5rem;font-size:12px;color:var(--muted)}
@@ -24,7 +24,7 @@
 .scroll-figure .chart-key{margin:.7rem 0;font-size:12px}
 @media(max-width:800px){
  .scroll-layout{display:block}.scroll-chapter[data-sticky=true] .scroll-figure{top:0;z-index:2;border-bottom:1px solid var(--line);box-shadow:0 12px 16px -16px var(--ink)}
- .scroll-chapter[data-scroll-enhanced=true] .scroll-step{min-height:65svh;padding:8svh 0}
+ .scroll-chapter[data-scroll-enhanced=true] .scroll-step{min-height:48svh;padding:5svh 0}
  .scroll-figure #home-return-chart,.scroll-figure #home-drawdown-chart svg{max-height:24svh}
  .scroll-figure .chart svg{max-height:17svh}
  .scroll-step p{max-width:unset}
@@ -33,3 +33,10 @@
 @media print{.scroll-chapter .scroll-figure{position:static!important}.scroll-chapter .scroll-step{min-height:0!important;padding:1rem 0!important}.scroll-controls,.scroll-hint{display:none!important}}
 
 .scroll-controls button:disabled{opacity:.6;cursor:default}
+
+.scroll-step[aria-current=step] h3{color:var(--accent)}
+.scroll-step[aria-current=step] .eyebrow::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--accent);margin-right:.5rem}
+@media(prefers-reduced-motion:no-preference){
+ .scroll-step h3{transition:color 160ms ease}
+ #period-band{transition:x 280ms ease,width 280ms ease}
+}
