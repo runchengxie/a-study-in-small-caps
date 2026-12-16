@@ -1,7 +1,7 @@
 /** Typed publication adapter for the directly adopted Enrichr element. */
-import { mount, type WaveOptions } from '../vendor/enrichr/particle-wave.js';
+import { mount, type Study, type WaveOptions } from '../vendor/enrichr/particle-wave.js';
 import { text } from './i18n';
-export function initializeTerrain(): void {
+export function initializeTerrain(study?:Study) {
  const root = document.querySelector<HTMLElement>('#particle-wave-root');
  const canvas = root?.querySelector<HTMLCanvasElement>('canvas');
  const hero = root?.querySelector<HTMLElement>('.ef-pwave');
@@ -19,9 +19,17 @@ export function initializeTerrain(): void {
   const red = dark ? '#c78c79' : '#a76c5c', green = dark ? '#a2b596' : '#758c70';
   return {up:redUp ? red : green,down:redUp ? green : red};
  };
- const options = (): WaveOptions => ({...palette(),...candlePalette(),preserveTitleMarkup:true,title1:text('coverLine1'),title2:text('coverLine2'),caption:text('coverNote'),next:text('exploreResearch'),labels:[text('waveDive'),text('waveGoing'),text('waveAlmost'),text('waveWelcome')]});
+ const options = (): WaveOptions => ({
+  study,...palette(),...candlePalette(),preserveTitleMarkup:true,
+  title1:text('coverLine1'),title2:text('coverLine2'),
+  caption:text(!media.matches&&(study==='A3'||study==='A5')?'waveTouch':'coverNote'),
+  next:text(study==='A4'||study==='A5'?'waveRecovery':'exploreResearch'),
+  labels:[text('waveDive'),text('waveGoing'),text('waveAlmost'),text('waveWelcome')]
+ });
  const effect = mount(root, options());
  const controls = (): void => {
+  const fallback=document.querySelector<HTMLElement>('#wave-fallback');
+  if(fallback)fallback.hidden=canvas.style.display!=='none';
   button.hidden = media.matches || canvas.style.display === 'none';
   button.textContent = text(paused ? 'resumeMotion' : 'pauseMotion');
   button.setAttribute('aria-pressed', String(paused));
@@ -49,4 +57,5 @@ export function initializeTerrain(): void {
   canvas.removeEventListener('webglcontextlost',lost);
   canvas.removeEventListener('webglcontextrestored',lost);
  });
+ return (next:Study)=>{study=next;effect.update(options());};
 }

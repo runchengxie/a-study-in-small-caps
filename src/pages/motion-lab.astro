@@ -26,6 +26,11 @@ const base=import.meta.env.BASE_URL.replace(/\/$/,'')+'/';
   </div>
  </div>
  <noscript><Text k="labNoScript"/></noscript>
+ <div id="wave-options" role="group" data-aria="waveCompare" aria-label={ui.waveCompare.en} hidden>
+  {['A1','A2','A3','A4','A5'].map(v=>
+    <button data-wave={v} aria-pressed={v==='A1'}><i>{v}</i> <Text k={'wave'+v}/></button>)}
+ </div>
+ <small id="wave-fallback" hidden><Text k="waveFallback"/></small>
  <WaveCover/>
  <div id="tide-stage" hidden>
   <section id="tide">
