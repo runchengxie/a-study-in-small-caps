@@ -1,5 +1,5 @@
 import ui from '../data/home-story-ui.json';
-import {local} from './i18n';
+import {local,text} from './i18n';
 
 /** Progressive enhancement: native scrolling selects documented chart states. */
 export function initializeScrollGuide() {
@@ -11,7 +11,7 @@ export function initializeScrollGuide() {
  const selected=new Map<HTMLElement,string>();
  let follow=!reduced.matches,frame=0;
  const updateControls=()=>{
-  for(const button of buttons){button.setAttribute('aria-pressed',String(follow));button.textContent=local(ui.follow);button.closest<HTMLElement>('.scroll-controls')!.hidden=reduced.matches;button.disabled=button.closest<HTMLElement>('[data-scroll-chapter]')!.dataset.sticky!=='true';if(button.disabled)button.setAttribute('aria-pressed','false');}
+  for(const button of buttons){button.setAttribute('aria-pressed',String(follow));button.textContent=follow?local(ui.follow):text("guideResume");button.closest<HTMLElement>('.scroll-controls')!.hidden=reduced.matches;button.disabled=button.closest<HTMLElement>('[data-scroll-chapter]')!.dataset.sticky!=='true';if(button.disabled)button.setAttribute('aria-pressed','false');}
   for(const hint of document.querySelectorAll<HTMLElement>('[data-scroll-hint]')){hint.hidden=reduced.matches;hint.textContent=local(hint.closest<HTMLElement>('[data-scroll-chapter]')!.dataset.sticky!=='true'?ui.staticHint:follow?ui.followHint:ui.freeHint);}
  };
  const fit=()=>{

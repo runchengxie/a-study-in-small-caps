@@ -1,0 +1,110 @@
+---
+import Text from './Text.astro';
+import ui from '../data/ui.json';
+import evidence from '../data/evidence.json';
+import {linkedHistory} from '../lib/linked-history';
+const {points,trough,x,navY,lossY}=linkedHistory(evidence.microcap.series[0].rows);
+const start=points[0],end=points.at(-1)!,low=points[trough];
+const path=(y:(i:number)=>number)=>'M'+points.map((_,i)=>x(i).toFixed(2)+','+y(i).toFixed(2)).join(' ');
+---
+<section class="history-cover" aria-labelledby="cover-title">
+ <div>
+  <h1 id="cover-title"><span class="sr-only"><Text k="brand"/></span>
+   <span aria-hidden="true" class="cover-line"><span class="lang-en">{ui.coverLine1.en}</span><span class="lang-zh" lang="zh-CN">{Array.from(ui.coverLine1.zh).map(c=>c===ui.coverSmallGlyph.zh?<span class="cover-micro">{c}</span>:c)}</span></span>
+   <span aria-hidden="true" class="cover-line"><Text k="coverLine2"/></span>
+  </h1>
+  <p><Text k="historyScope"/></p>
+  <a class="cover-enter text-link" href="#research"><Text k="enterResearch"/> ↓</a>
+ </div>
+ <figure id="history">
+  <figcaption><Text k="historyQuestion"/></figcaption>
+  <div class="values"><time>{low.date}</time><span><Text k="historyNav"/> <b id="history-nav">{low.multiple.toFixed(2)}×</b></span><span><Text k="historyLoss"/> <b id="history-loss">{(100*low.loss).toFixed(2)}%</b></span></div>
+  <div class="plot">
+  <svg viewBox="0 0 1000 336" preserveAspectRatio="none" aria-hidden="true">
+   <rect id="episode" x={x(low.high)} y="0" width={x(trough)-x(low.high)} height="336" fill="var(--accent)" opacity=".09"/>
+   <path d="M0 222H1000" stroke="var(--line)"/>
+   <path class="trace" d={path(navY)} stroke="var(--ink)" fill="none"/>
+   <path class="trace" d={path(lossY)+' L1000 222H0Z'} fill="var(--plot-negative)" fill-opacity=".36" stroke="var(--plot-negative)"/>
+   <line id="history-cursor" x1={x(trough)} x2={x(trough)} y1="0" y2="336" stroke="var(--accent)" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <i class="mark" style={{left:x(trough)/10+'%',top:navY(trough)/3.36+'%'}}></i>
+  <i class="mark" style={{left:x(trough)/10+'%',top:lossY(trough)/3.36+'%'}}></i>
+  </div>
+  <div class="axis"><span>{start.date}</span><span>{end.date}</span></div>
+  <input hidden type="range" data-aria="historyDate" aria-label={ui.historyDate.en} min="0" max={points.length-1} value={trough}/>
+  <div class="actions" hidden><button type="button"><Text k="historyWorst"/></button><button type="button"><Text k="historyEnd"/></button></div>
+  <p id="episode-note"><Text k="historyWorst"/> · {low.date}</p>
+ </figure>
+</section>
+<script>
+ import {linkedHistory} from '../lib/linked-history';
+ import evidence from '../data/evidence.json';
+ import {text,format} from '../lib/i18n';
+ const {points,trough,x,navY,lossY}=linkedHistory(evidence.microcap.series[0].rows);
+ const root=document.querySelector<HTMLElement>('#history')!;
+ const slider=root.querySelector('input')!,svg=root.querySelector('svg')!;
+ const first=points[0].time,span=points.at(-1)!.time-first;
+ const cursor=root.querySelector('#history-cursor')!,band=root.querySelector('#episode')!;
+ const days=(a:number,b:number)=>format((points[b].time-points[a].time)/86400000);
+ function show(i:number){
+  const p=points[i];
+  slider.value=String(i);
+  root.querySelector('time')!.textContent=p.date;
+  root.querySelector('#history-nav')!.textContent=format(p.multiple,{minimumFractionDigits:2,maximumFractionDigits:2})+'×';
+  root.querySelector('#history-loss')!.textContent=format(p.loss,{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
+  cursor.setAttribute('x1',String(x(i)));cursor.setAttribute('x2',String(x(i)));
+  band.setAttribute('x',String(x(p.high)));band.setAttribute('width',String(x(i)-x(p.high)));
+  root.querySelectorAll<HTMLElement>('.mark').forEach((mark,j)=>{
+   mark.style.left=x(i)/10+'%';
+   mark.style.top=(j?lossY(i):navY(i))/3.36+'%';
+  });
+  const note=p.high===i?text('historyHigh'):text('historyWait').replace('{date}',points[p.high].date).replace('{days}',days(p.high,i))+' · '+
+    (p.recovery<0?text('historyOpen'):text('historyRecovered').replace('{date}',points[p.recovery].date).replace('{days}',days(i,p.recovery)));
+  root.querySelector('#episode-note')!.textContent=note;
+  slider.setAttribute('aria-valuetext',root.querySelector<HTMLElement>('.values')!.innerText+' '+note);
+  root.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===(j?points.length-1:trough))));
+ }
+ function inspect(e:PointerEvent){
+  const rect=svg.getBoundingClientRect(),t=first+(e.clientX-rect.left)/rect.width*span;
+  let a=0,b=points.length-1;
+  while(b-a>1){const m=(a+b)>>1;if(points[m].time<t)a=m;else b=m;}
+  show(t-points[a].time<points[b].time-t?a:b);
+ }
+ svg.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons)inspect(e);});
+ svg.addEventListener('pointerdown',inspect);
+ slider.hidden=false;
+ slider.addEventListener('input',()=>show(slider.valueAsNumber));
+ root.querySelector<HTMLElement>('.actions')!.hidden=false;
+ root.querySelectorAll('button').forEach((b,j)=>b.addEventListener('click',()=>show(j?points.length-1:trough)));
+ document.addEventListener('research:locale',()=>show(slider.valueAsNumber));
+ show(trough);
+</script>
+<style>
+.history-cover{min-height:calc(100svh - 108px);padding:3vh var(--cover-gutter);display:grid;align-items:center;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:5vw;border-bottom:1px solid var(--line)}
+h1{margin:0;font:400 clamp(3rem,6.6vw,8rem)/1.04 var(--serif);letter-spacing:-.045em}
+.cover-line{display:block}.cover-line:last-child,b{color:var(--accent)}.cover-micro{font-size:.82em}
+figure{margin:0;min-width:0;font-variant-numeric:tabular-nums}
+figcaption{font:500 clamp(1.3rem,2.3vw,2.6rem)/1.25 var(--serif);text-wrap:balance}
+p{font-size:clamp(.8rem,1.1vw,1rem);line-height:1.65;color:var(--muted);max-width:42ch}
+#episode-note{max-width:none;min-height:3.4em;margin:.55rem 0 0}
+svg{display:block;width:100%;height:clamp(110px,29svh,340px);touch-action:pan-y pinch-zoom;cursor:crosshair}
+.plot{position:relative}
+.mark{position:absolute;pointer-events:none;transform:translate(-50%,-50%);background:var(--accent);border:1px solid var(--paper);width:9px;height:9px;border-radius:50%}
+.trace{vector-effect:non-scaling-stroke;stroke-width:1.3}
+.values,.axis{display:flex;justify-content:space-between;font-size:clamp(.72rem,1.1vw,1rem);align-items:baseline;gap:.4rem}
+.values{margin:1rem 0 .4rem;flex-wrap:wrap}
+.axis{font-size:.73rem;color:var(--muted)}
+input{width:100%;height:30px;accent-color:var(--accent);margin:0;padding:0}
+button{font:inherit;font-size:.8rem;color:var(--ink);padding:6px 10px;background:none;border:1px solid var(--line);cursor:pointer}
+button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+@media(max-width:800px){
+ .history-cover{grid-template-columns:1fr;gap:1rem;align-content:center;padding-block:1rem}
+ h1{font-size:clamp(1.9rem,8vw,3.5rem)}.cover-line{display:inline}.cover-line+.cover-line{margin-left:.16em}
+ p{font-size:.76rem;margin:.5rem 0}.cover-enter{font-size:.84rem}
+ svg{height:clamp(100px,20svh,210px)}.values{margin:.5rem 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .plot{animation:ink-in 500ms ease-out}
+ @keyframes ink-in{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+</style>

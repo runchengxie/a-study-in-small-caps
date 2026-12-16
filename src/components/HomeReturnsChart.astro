@@ -14,12 +14,12 @@ const y=(log:number)=>270-(log-low)/(high-low)*240;
 const path=rows.map((r,i)=>`${i?'L':'M'}${x(r.date).toFixed(2)} ${y(logs[i]).toFixed(2)}`).join(' ');
 ---
 <section id="research" class="section story-panel scroll-chapter" data-scroll-chapter="returns" aria-labelledby="returns-heading">
- <nav class="story-nav" aria-labelledby="returns-heading"><a href="#research">01 <Text value={ui.returnStep}/></a><a href="#home-risk">02 <Text value={ui.drawdownStep}/></a><a href="#home-cost">03 <Text value={ui.costStep}/></a><a href="#explore"><Text value={ui.jump}/> ↓</a></nav>
+ <nav class="story-nav" aria-labelledby="returns-heading"><a href="#research">01 <Text value={ui.returnStep}/></a><a href="#home-risk">02 <Text value={ui.drawdownStep}/></a><a href="#home-cost">03 <Text value={ui.costStep}/></a><a href="#book-feature">04 <Text k="bookStep"/></a><a href="#explore"><Text value={ui.jump}/> ↓</a></nav>
  <h2 id="returns-heading"><Text value={ui.returnTitle}/></h2>
  <div class="scroll-layout"><div class="scroll-figure"><ScrollGuideControls/><p class="small muted"><Text value={ui.period}/></p>
  <svg id="home-return-chart" viewBox="0 0 1000 320" role="img" tabindex="0" aria-labelledby="return-chart-title" aria-describedby="return-chart-desc"><title id="return-chart-title">{ui.nav.en}</title><desc id="return-chart-desc">{ui.scale.en}</desc>
  {Array.from({length:Math.floor(high)-Math.ceil(low)+1},(_,i)=>Math.ceil(low)+i).map(log=><g><line x1="70" x2="950" y1={y(log)} y2={y(log)} stroke="var(--line)"/><text x="8" y={y(log)+5}>{10**log}×</text></g>)}
- <defs><clipPath id="return-reveal"><rect id="return-reveal-width" x="70" y="0" width="880" height="320"/></clipPath></defs><path clip-path="url(#return-reveal)" d={path} fill="none" stroke="var(--plot-series)" stroke-width="2.5"/><line id="return-cursor" x1="950" x2="950" y1="30" y2="270" stroke="var(--accent)" stroke-dasharray="4 4"/>
+ <rect id="period-band" y="30" height="240" fill="var(--accent)" opacity=".09" width="0"/><defs><clipPath id="return-reveal"><rect id="return-reveal-width" x="70" y="0" width="880" height="320"/></clipPath></defs><path clip-path="url(#return-reveal)" d={path} fill="none" stroke="var(--plot-series)" stroke-width="2.5"/><line id="return-cursor" x1="950" x2="950" y1="30" y2="270" stroke="var(--accent)" stroke-dasharray="4 4"/>
  <text x="70" y="310">{rows[0].date}</text><text x="950" y="310" text-anchor="end">{rows.at(-1)!.date}</text></svg>
  <p id="home-return-readout" aria-live="polite">{rows.at(-1)!.date} · {summary.multiple.toFixed(2)}×</p><p class="small muted"><Text value={ui.scale}/></p>
  <p class="boundary-note"><Text value={ui.scope}/></p><a class="record-ref" href={`${base}methods/#SRC-NAV`}>SRC-NAV</a></div>
@@ -44,13 +44,18 @@ let currentEnd=rows.length-1;
 const logs=rows.map(r=>Math.log10(r.nav/rows[0].nav)),low=Math.min(-.05,Math.min(...logs)-.08),high=Math.max(...logs)+.12;
 let points=makePoints();
 function makePoints(){return rows.map((row,i)=>({x:70+(Date.parse(row.date)-first)/(last-first)*880,y:270-(logs[i]-low)/(high-low)*240,label:`${row.date} · ${local(ui.nav)} ${format(row.nav/rows[0].nav,{maximumFractionDigits:2})}×`}));}
-function bind(){bindLineGrowth(svg,svg.querySelector('path')!,points.slice(0,currentEnd+1),70,points[currentEnd].x-70,{clip:reveal,cursor:svg.querySelector<SVGLineElement>('#return-cursor')!,readout:document.querySelector<HTMLElement>('#home-return-readout')!,onIndex:i=>{index=i;}});}
+const band=document.querySelector('#period-band')!;
+function bind(start=0){bindLineGrowth(svg,svg.querySelector('path')!,points.slice(start,currentEnd+1),70,points[currentEnd].x-70,{clip:reveal,cursor:svg.querySelector<SVGLineElement>('#return-cursor')!,readout:document.querySelector<HTMLElement>('#home-return-readout')!,onIndex:i=>{index=start+i;}});}
 function show(){const row=rows[index];document.querySelector('#home-return-readout')!.textContent=`${row.date} · ${local(ui.nav)} ${format(row.nav/rows[0].nav,{maximumFractionDigits:2})}×`;const x=70+(Date.parse(row.date)-first)/(last-first)*880;const cursor=document.querySelector('#return-cursor')!;cursor.setAttribute('x1',String(x));cursor.setAttribute('x2',String(x));document.querySelector('#return-chart-title')!.textContent=local(ui.nav);document.querySelector('#return-chart-desc')!.textContent=local(ui.scale);}
 svg.addEventListener('pointermove',event=>{if(event.pointerType==='touch')return;const rect=svg.getBoundingClientRect();const time=first+Math.max(0,Math.min(1,((event.clientX-rect.left)/rect.width*1000-70)/880))*(last-first);index=rows.reduce((best,row,i)=>Math.abs(Date.parse(row.date)-time)<Math.abs(Date.parse(rows[best].date)-time)?i:best,0);show();});
 svg.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();index=Math.max(0,Math.min(rows.length-1,index+(event.key==='ArrowRight'?1:-1)));show();}});
-document.addEventListener('research:story-step',event=>{const detail=(event as CustomEvent).detail;if(detail.chapter!=='returns')return;settleChart(svg);index=detail.value==='all'?rows.length-1:rows.findLastIndex(row=>row.date<=`${detail.value}-12-31`);index=Math.max(0,index);currentEnd=index;reveal.setAttribute('width',String(points[currentEnd].x-70));show();bind();replayChart(svg);});
-document.addEventListener('research:story-mode',event=>{if(!(event as CustomEvent).detail.follow){const manualIndex=index;settleChart(svg);currentEnd=rows.length-1;reveal.setAttribute('width','880');bind();index=manualIndex;show();}});
-document.addEventListener('research:story-static',()=>{settleChart(svg);currentEnd=index=rows.length-1;reveal.setAttribute('width','880');bind();show();});
+document.addEventListener('research:story-step',event=>{const detail=(event as CustomEvent).detail;if(detail.chapter!=='returns')return;settleChart(svg);index=detail.value==='all'?rows.length-1:rows.findLastIndex(row=>row.date<=`${detail.value}-12-31`);index=Math.max(0,index);currentEnd=index;
+ const from=detail.value==='2015'?0:rows.findIndex(r=>r.date>=(detail.value==='2020'?'2016':'2021'));
+ band.setAttribute('x',String(points[from].x));
+ band.setAttribute('width',String(points[index].x-points[from].x));
+ reveal.setAttribute('width',String(points[currentEnd].x-70));show();bind(Math.max(0,from-1));replayChart(svg);});
+document.addEventListener('research:story-mode',event=>{if(!(event as CustomEvent).detail.follow){band.setAttribute('width','0');const manualIndex=index;settleChart(svg);currentEnd=rows.length-1;reveal.setAttribute('width','880');bind();index=manualIndex;show();}});
+document.addEventListener('research:story-static',()=>{band.setAttribute('width','0');settleChart(svg);currentEnd=index=rows.length-1;reveal.setAttribute('width','880');bind();show();});
 document.addEventListener('research:locale',()=>{const selected=index;settleChart(svg);points=makePoints();bind();index=selected;show();});bind();show();
 </script>
 <style>svg{display:block;width:100%;color:var(--muted)}svg text{fill:currentColor;font:14px system-ui}#home-return-readout{min-height:1.6em;font-variant-numeric:tabular-nums}</style>
