@@ -1,4 +1,6 @@
+export type Study='A1'|'A2'|'A3'|'A4'|'A5';
 export interface WaveOptions {
+ study?: Study;
  up: string; down: string;
  preserveTitleMarkup?: boolean;
  background: string; deep: string; mid: string; crest: string; accent: string; blend: 'additive' | 'alpha';

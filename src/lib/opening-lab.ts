@@ -4,6 +4,7 @@ import {settings,readSettings,orbit} from './opening-model';
 import {drawTide,type Ripple} from './tide';
 import {linkedHistory} from './linked-history';
 import evidence from '../data/evidence.json';
+import type {Study} from '../vendor/enrichr/particle-wave.js';
 
 export function startLab(){
  const root=document.querySelector<HTMLElement>('#opening-lab')!;
@@ -33,10 +34,14 @@ export function startLab(){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const url=new URL(location.href);
  const modes=[...root.querySelectorAll<HTMLButtonElement>('[data-mode-choice]')];
- let mode=url.searchParams.get('v')?.toUpperCase()??'B';
+ const variants=[...root.querySelectorAll<HTMLButtonElement>('[data-wave]')];
+ const requestedMode=url.searchParams.get('v')?.toUpperCase()??'B';
+ let variant=(variants.find(b=>b.dataset.wave===requestedMode)?.dataset.wave??'A1') as Study;
+ let mode=requestedMode===variant?'A':requestedMode;
+ let setStudy:ReturnType<typeof initializeTerrain>;
  if(!modes.some(b=>b.dataset.modeChoice===mode))mode='B';
  let tuning=readSettings(url.searchParams);
- let paused=false,initialized=false,frame=0,previous=0,time=0,phase=0,visible=true;
+ let paused=false,frame=0,previous=0,time=0,phase=0,visible=true;
  let pulses:Ripple[]=[];
  const {points,trough}=linkedHistory(evidence.microcap.series[0].rows);
  const first=Number(points[0].date.slice(0,4)),last=Number(points.at(-1)!.date.slice(0,4));
@@ -45,7 +50,7 @@ export function startLab(){
  const isTide=()=>mode==='B'||mode==='C';
  const animated=()=>!paused&&!reduced.matches;
  function save(){
-  url.searchParams.set('v',mode);
+  url.searchParams.set('v',mode==='A'?variant:mode);
   if(mode==='D')url.searchParams.set('date',points[slider.valueAsNumber].date);
   else url.searchParams.delete('date');
   for(const {key,initial} of settings){
@@ -182,11 +187,23 @@ export function startLab(){
   baseline.hidden=mode!=='A';stage.hidden=!isTide();galaxy.hidden=mode!=='D';
   tune.disabled=!isTide();if(tune.disabled)togglePanel(false);
   observer.disconnect();visible=true;pulses=[];
-  if(mode==='A'&&!initialized){initializeTerrain();initialized=true;}
+  get('#wave-options').hidden=mode!=='A';
+  tune.hidden=mode==='A';
+  if(mode==='A'){
+   root.dataset.waveStudy=variant;
+   for(const b of variants)b.setAttribute('aria-pressed',String(b.dataset.wave===variant));
+   if(setStudy)setStudy(variant);
+   else setStudy=initializeTerrain(variant);
+  }
   if(mode!=='A')observer.observe(mode==='D'?sky:wave);
   if(mode==='D')selectDate(slider.valueAsNumber);
   syncMotion();
  }
+ variants.forEach(button=>button.addEventListener('click',()=>{
+  variant=button.dataset.wave as Study;
+  switchMode('A');save();
+  if(baseline.getBoundingClientRect().bottom<tools.offsetHeight)window.scrollTo({top:0,behavior:'instant'});
+ }));
  modes.forEach(button=>button.addEventListener('click',()=>{
   switchMode(button.dataset.modeChoice!);save();window.scrollTo({top:0,behavior:'instant'});
  }));

@@ -66,3 +66,37 @@ html[data-lang=zh] .tide-copy em{font-style:normal}
 #opening-lab[data-mode=C] #overview{isolation:isolate}
 #opening-lab{overflow-x:clip}
 #orbit-play{font:inherit;font-size:.82rem;background:none;color:var(--accent);border:1px solid var(--line);padding:.5rem .7rem;margin-left:.4rem;cursor:pointer}
+
+/* Hold the camera, canvas and scroll position steady when comparing A variants. */
+#opening-lab[data-mode=A]{--picks:44px}
+#opening-lab[data-mode=A] .lab-tools{justify-content:space-between}
+#opening-lab[data-mode=A] .lab-tools::after{content:"";width:5rem}
+#wave-options{
+ position:sticky;top:var(--rail);z-index:10;height:var(--picks);
+ display:flex;align-items:stretch;justify-content:center;gap:clamp(.35rem,1vw,1.1rem);
+ background:var(--paper);border-bottom:1px solid var(--line)
+}
+#wave-options button{
+ padding:0 clamp(.5rem,1.5vw,1.6rem);border:0;background:none;
+ font:inherit;font-size:.82rem;color:var(--muted);cursor:pointer
+}
+#wave-options i{font:italic 1rem var(--serif);margin-right:.25rem}
+#wave-options button:hover{color:var(--accent)}
+#wave-options button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -2px currentColor}
+#opening-lab[data-mode=A] #wave-options:not([hidden]) ~ #particle-wave-root .hero{height:calc(var(--screen) - var(--picks));min-height:280px}
+#opening-lab[data-mode=A] #overview{scroll-margin-top:calc(var(--rail) + var(--picks) - 2rem)}
+#opening-lab:not([data-mode=A]) #wave-fallback{display:none}
+#wave-fallback{display:block;text-align:center;background:var(--panel);padding:.6rem}
+#opening-lab:is([data-wave-study=A4],[data-wave-study=A5]) .ef-pwave__sec--next{top:74%}
+#opening-lab:is([data-wave-study=A4],[data-wave-study=A5]) .ef-pwave__next{font:400 clamp(1.6rem,4vw,4rem)/1.2 var(--serif)}
+@media(max-width:760px){
+ #opening-lab[data-mode=A] .lab-tools::after{display:none}
+ #wave-options{gap:0}
+ #wave-options button{padding:0;flex:1;font-size:.7rem}
+ #wave-options i{display:block;font-size:.85rem;margin:0}
+}
+/* Composite the clipped WebGL surface as a layer, including under software rendering. */
+#opening-lab #particle-terrain{mask-image:linear-gradient(black calc(100% - 1px),transparent)}
+#opening-lab:is([data-wave-study=A4],[data-wave-study=A5]) #particle-terrain{
+ mask-image:linear-gradient(black 74%,transparent)
+}

@@ -27,6 +27,10 @@ export function mount(root, o) {
   var gl = null, prog = null, vb = null, u = {}, ok = false, count = 0, pr = 1;
   var time = 0, progress = 0, current = 0, vel = 0, lastLabel = "";
   var hover = 0, hoverTarget = 0;
+  // Only the comparison page opts into the extra shader code.
+  var lab = !!o.study, age = 3, idle = 3, pulse = [9999,9999], pendingPulse = false;
+  function ripples() { return opts.study === "A3" || opts.study === "A5"; }
+  function descent() { return opts.study === "A4" || opts.study === "A5"; }
   var mouse = { x: 0, y: 0, sx: 0, sy: 0 }, hit = [9999, 0, 9999];
   var SEC_Z = [0, 60], SPAN_X = 260, DIVE_MAX = 200, SPAN_Z = 80 + 400 + DIVE_MAX;
   var FOV = 62 * Math.PI / 180, NEAR = 0.1, FAR = 400, TANH = Math.tan(FOV / 2);
@@ -41,6 +45,7 @@ export function mount(root, o) {
 
   // the original pen's terrain shaders; reversed smoothsteps are written out so every GPU gives the same result
   var VS = [
+    lab ? "uniform vec3 uStudy;uniform vec3 uPulse;" : "",
     "attribute vec2 aXZ;attribute float aRnd;attribute float aSeed;",
     "uniform float uHover;uniform vec2 uPointer;uniform float uAspect;uniform float uTime;uniform vec3 uMouse;uniform float uPx;uniform mat4 uView;uniform mat4 uProj;",
     "varying float vH;varying float vR;varying float vFade;varying float vColumn;varying float vDotRatio;varying float vBarRatio;varying float vDirection;",
@@ -57,14 +62,23 @@ export function mount(root, o) {
     "p.y=terra(p.xz)-10.0+valley*22.0;",
     "p.y+=sin(uTime*1.4+aSeed)*0.35*aRnd;",
     "float d=distance(p.xz,uMouse.xz);float push=ss(26.0,0.0,d);",
+    // Damped radial displacement on the particle plane, locked to the initial hit.
+    lab ? "if(uStudy.y>0.5){push*=uHover;float w=length(p.xz-uPulse.xy)-uPulse.z*32.0;" +
+          "p.y+=2.5*cos(w*0.54)*exp(-w*w*0.006-1.7*uPulse.z)*(1.0-smoothstep(1.6,2.0,uPulse.z));}" : "",
     "p.y+=push*7.0;p.x+=push*sign(p.x-uMouse.x+0.001)*2.5;",
     "vH=p.y;vR=aRnd;vec4 mv=uView*vec4(p,1.0);",
     "vFade=ss(-6.0,-30.0,mv.z);",
     "gl_Position=uProj*mv;",
     "float size=min((1.1+aRnd*2.2+push*2.0)*uPx*(140.0/-mv.z)*1.3,6.0*uPx);",
+    // Aerial perspective: retain the valley silhouette while separating the near crest.
+    lab ? "float farField=smoothstep(68.0,290.0,-mv.z);" +
+          "size*=mix(1.0,1.18-0.40*farField,uStudy.x);" +
+          "vFade*=mix(1.0,1.12-0.70*farField,uStudy.x)*(1.0-0.94*uStudy.z);" +
+          "vH+=uStudy.x*(2.5-6.0*farField);" : "",
     // A sparse screen-space patch morphs existing point sprites, with no extra draw call.
     "vec2 delta=(gl_Position.xy/gl_Position.w-uPointer)*vec2(uAspect,1.0);",
     "vColumn=uHover*ss(0.35,0.0,length(delta))*step(0.86,aRnd);",
+    lab ? "if(uStudy.y>0.5)vColumn=uHover*ss(0.40,0.0,length(delta))*smoothstep(0.76,0.90,aRnd);" : "",
     "float lift=vColumn*min(18.0*uPx,size*6.0);gl_PointSize=size+lift;vDotRatio=min(size*0.32,1.0*uPx)/gl_PointSize;vBarRatio=min(3.0*uPx,gl_PointSize*0.24)/gl_PointSize;vDirection=step(0.0,p.y+10.0-valley*22.0);",
     // fully faded points add nothing; move them off screen so they cost no fill
     "if(vFade<=0.0)gl_Position=vec4(2.0,2.0,2.0,1.0);}"
@@ -112,6 +126,10 @@ export function mount(root, o) {
     gl.enableVertexAttribArray(a2); gl.vertexAttribPointer(a2, 1, gl.FLOAT, false, 16, 8);
     gl.enableVertexAttribArray(a3); gl.vertexAttribPointer(a3, 1, gl.FLOAT, false, 16, 12);
     ["uHover", "uPointer", "uAspect", "uTime", "uMouse", "uPx", "uView", "uProj", "uDeep", "uMid", "uCrest", "uUp", "uDown"].forEach(function (k) { u[k] = gl.getUniformLocation(prog, k); });
+    if (lab) {
+      u.uStudy = gl.getUniformLocation(prog, "uStudy");
+      u.uPulse = gl.getUniformLocation(prog, "uPulse");
+    }
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND); gl.blendEquation(gl.FUNC_ADD); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); // three.js AdditiveBlending
     return true;
@@ -140,6 +158,7 @@ export function mount(root, o) {
     // the pointer ray (unsmoothed pointer, as in the original) meets the ground plane y = -6
     var dc = [mouse.x * TANH * aspect, -mouse.y * TANH, -1];
     var dw = [R[0][0] * dc[0] + R[0][1] * dc[1] + R[0][2] * dc[2], R[1][0] * dc[0] + R[1][1] * dc[1] + R[1][2] * dc[2], R[2][0] * dc[0] + R[2][1] * dc[1] + R[2][2] * dc[2]];
+    if (ripples()) hit[0] = hit[2] = 9999;
     if (dw[1] !== 0) {
       var k = (-6 - pos[1]) / dw[1];
       if (k >= 0) { hit[0] = pos[0] + dw[0] * k; hit[1] = -6; hit[2] = pos[2] + dw[2] * k; }
@@ -151,6 +170,15 @@ export function mount(root, o) {
     camera(time, canvas.width / canvas.height);
     var bg = rgb(opts.background, "0c1e18");
     gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (lab) {
+      if (pendingPulse) {
+        pulse[0] = hit[0]; pulse[1] = hit[2]; pendingPulse = false;
+      }
+      var fog = opts.study === "A2" || opts.study === "A5";
+      gl.uniform3f(u.uStudy, fog ? 1 : 0, ripples() ? 1 : 0,
+        descent() ? smooth(current / opts.dive, .36, .98) : 0);
+      gl.uniform3f(u.uPulse, pulse[0], pulse[1], age);
+    }
     gl.uniform1f(u.uHover, hover);
     gl.uniform2f(u.uPointer, mouse.x, -mouse.y);
     gl.uniform1f(u.uAspect, canvas.width / canvas.height);
@@ -170,12 +198,18 @@ export function mount(root, o) {
 
   // the text sections: each sits at a depth along the valley and is scaled, moved, faded and blurred by its distance
   function sections() {
-    var blur = Math.min(Math.abs(vel) * 2.2, 14);
+    var blur = descent() ? Math.min(Math.abs(vel), 4) : Math.min(Math.abs(vel) * 2.2, 14);
     for (var i = 0; i < secs.length; i++) {
       var el = secs[i], dz = SEC_Z[i] - current;
       if (dz < -22 || dz > 90) { el.style.opacity = 0; continue; }
       var scale = 36 / (36 + Math.max(dz, -20));
       var op = dz >= 0 ? 1 - smooth(dz, 8, 70) : 1 - smooth(-dz, 2, 20);
+      if (descent() && i === 1) {
+        // Show the next question while it is still in the viewport.
+        var p = current / opts.dive;
+        op = smooth(p, .18, .34) * (1 - smooth(p, .55, .76));
+        scale = .88 + .12 * smooth(p, .18, .44);
+      }
       var b = blur * (0.4 + Math.min(Math.abs(dz) / 40, 1));
       el.style.opacity = op;
       el.style.filter = b > 0.01 ? "blur(" + b.toFixed(2) + "px)" : "none";
@@ -198,27 +232,46 @@ export function mount(root, o) {
     var k = dt * 60;
     time += dt * opts.speed;
     var prev = current, target = progress * opts.dive;
-    current += (target - current) * (1 - Math.pow(0.94, k));
+    if (descent()) target = opts.dive * smooth(progress, 0, .87);
+    current += (target - current) * (1 - Math.pow(descent() ? .88 : .94, k));
     vel = k > 0 ? (current - prev) / k : 0;
-    var e = 1 - Math.pow(0.95, k);
-    mouse.sx += (mouse.x - mouse.sx) * e; mouse.sy += (mouse.y - mouse.sy) * e;
+    if (ripples()) {
+      age = Math.min(3, age + dt);
+      idle = Math.min(3, idle + dt);
+      hoverTarget = 1 - smooth(idle, .28, 1.35);
+
+    }
+    var e = 1 - Math.pow(ripples() ? .925 : .95, k);
+    // Return the camera to centre without dragging the fading candle patch.
+    var follow = ripples() ? hoverTarget : 1;
+    mouse.sx += (mouse.x * follow - mouse.sx) * e;
+    mouse.sy += (mouse.y * follow - mouse.sy) * e;
     hover += (hoverTarget - hover) * (1 - Math.pow(0.88, k));
     sections();
     draw();
   }
-  function still() { hover = hoverTarget = 0; time = 4; current = 0; vel = 0; mouse.sx = mouse.sy = mouse.x = mouse.y = 0; sections(); draw(); }
+  function still() { age = idle = 3; pendingPulse = false; hover = hoverTarget = 0; time = 4; current = 0; vel = 0; mouse.sx = mouse.sy = mouse.x = mouse.y = 0; sections(); draw(); }
 
   function onScroll() {
     var r = wrap.getBoundingClientRect();
     progress = r.height > 0 ? Math.max(0, Math.min(1, -r.top / r.height)) : 0;
   }
   function onMove(e) {
-    if (paused || reduce || e.pointerType === "touch") return;
+    if (paused || reduce || (e.pointerType === "touch" && e.type !== "pointerdown")) return;
+    if (ripples()) {
+      if (age > .33 || e.type === "pointerdown") {
+        pendingPulse = true; age = 0;
+      }
+      idle = 0;
+    }
     hoverTarget = 1;
     var r = wrap.getBoundingClientRect();
     if (!r.width || !r.height) return;
     mouse.x = (e.clientX - r.left) / r.width * 2 - 1;
     mouse.y = (e.clientY - r.top) / r.height * 2 - 1;
+  }
+  function onTap(e) {
+    if (ripples() && !e.target.closest("button,a")) onMove(e);
   }
   function onLeave() { hoverTarget = 0; }
   function syncLoop() {
@@ -230,6 +283,11 @@ export function mount(root, o) {
   function setMotion(stopped, reduced) { paused = stopped; reduce = reduced; if (reduce) still(); syncLoop(); }
 
   function update(partial) {
+    if (partial && partial.study && partial.study !== opts.study) {
+      age = idle = 3; pendingPulse = false; hover = hoverTarget = 0;
+      mouse.x = mouse.y = mouse.sx = mouse.sy = 0;
+      hit[0] = hit[2] = 9999;
+    }
     opts = Object.assign({}, DEF, opts, partial || {});
     opts.dive = Math.max(0, Math.min(DIVE_MAX, num(opts.dive, DEF.dive)));
     opts.speed = Math.max(0, num(opts.speed, DEF.speed));
@@ -253,6 +311,7 @@ export function mount(root, o) {
   {
     window.addEventListener("scroll", onScroll, { passive: true });
     wrap.addEventListener("pointermove", onMove);
+    if (lab) wrap.addEventListener("pointerdown", onTap);
     wrap.addEventListener("pointerleave", onLeave);
     onScroll();
     if ("IntersectionObserver" in window) { io = new IntersectionObserver(function (e) { visible = e[0].isIntersecting; syncLoop(); }); io.observe(wrap); }
@@ -267,6 +326,7 @@ export function mount(root, o) {
       destroyed = true; cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       wrap.removeEventListener("pointermove", onMove);
+      if (lab) wrap.removeEventListener("pointerdown", onTap);
       wrap.removeEventListener("pointerleave", onLeave);
       canvas.removeEventListener("webglcontextlost", onLost);
       canvas.removeEventListener("webglcontextrestored", onRestored);
