@@ -12,3 +12,20 @@ import ui from '../data/ui.json';
   <div class="ef-pwave__hud"><span class="ef-pwave__tl" aria-hidden="true"><Text k="waveDive"/></span><span class="ef-pwave__tr" aria-hidden="true">A · US · HK · JP</span><a class="ef-pwave__bl cover-enter" href="#overview"><Text k="enterResearch"/> ↓</a><button id="motion-toggle" hidden class="ef-pwave__br motion-toggle" type="button" aria-pressed="false"><Text k="pauseMotion"/></button><span class="ef-pwave__bar" aria-hidden="true"><i class="ef-pwave__fill"></i></span><span class="ef-pwave__hint" aria-hidden="true">▼ <Text k="waveScroll"/> ▼</span></div>
 </section>
 </div>
+<style>
+#particle-wave-root[data-wave-study=A5] .ef-pwave__cap{
+ width:fit-content;
+ font-size:.75rem;
+ letter-spacing:.1em;
+ color:var(--ef-pw-ink);
+ background:radial-gradient(ellipse closest-side,var(--ef-pw-bg) 62%,transparent) center/135% 180% no-repeat;
+ text-shadow:0 0 3px var(--ef-pw-bg),0 0 3px var(--ef-pw-bg);
+}
+#particle-wave-root:is([data-wave-study=A4],[data-wave-study=A5]) .ef-pwave__sec--next{top:74%}
+#particle-wave-root:is([data-wave-study=A4],[data-wave-study=A5]) .ef-pwave__next{font:400 clamp(1.6rem,4vw,4rem)/1.2 var(--serif)}
+/* Composite the clipped WebGL surface as a layer, including under software rendering. */
+#particle-wave-root #particle-terrain{mask-image:linear-gradient(black calc(100% - 1px),transparent)}
+#particle-wave-root:is([data-wave-study=A4],[data-wave-study=A5]) #particle-terrain{
+ mask-image:linear-gradient(black 74%,transparent)
+}
+</style>

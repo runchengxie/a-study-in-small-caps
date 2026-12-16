@@ -87,16 +87,9 @@ html[data-lang=zh] .tide-copy em{font-style:normal}
 #opening-lab[data-mode=A] #overview{scroll-margin-top:calc(var(--rail) + var(--picks) - 2rem)}
 #opening-lab:not([data-mode=A]) #wave-fallback{display:none}
 #wave-fallback{display:block;text-align:center;background:var(--panel);padding:.6rem}
-#opening-lab:is([data-wave-study=A4],[data-wave-study=A5]) .ef-pwave__sec--next{top:74%}
-#opening-lab:is([data-wave-study=A4],[data-wave-study=A5]) .ef-pwave__next{font:400 clamp(1.6rem,4vw,4rem)/1.2 var(--serif)}
 @media(max-width:760px){
  #opening-lab[data-mode=A] .lab-tools::after{display:none}
  #wave-options{gap:0}
  #wave-options button{padding:0;flex:1;font-size:.7rem}
  #wave-options i{display:block;font-size:.85rem;margin:0}
-}
-/* Composite the clipped WebGL surface as a layer, including under software rendering. */
-#opening-lab #particle-terrain{mask-image:linear-gradient(black calc(100% - 1px),transparent)}
-#opening-lab:is([data-wave-study=A4],[data-wave-study=A5]) #particle-terrain{
- mask-image:linear-gradient(black 74%,transparent)
 }

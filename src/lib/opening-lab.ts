@@ -190,7 +190,6 @@ export function startLab(){
   get('#wave-options').hidden=mode!=='A';
   tune.hidden=mode==='A';
   if(mode==='A'){
-   root.dataset.waveStudy=variant;
    for(const b of variants)b.setAttribute('aria-pressed',String(b.dataset.wave===variant));
    if(setStudy)setStudy(variant);
    else setStudy=initializeTerrain(variant);

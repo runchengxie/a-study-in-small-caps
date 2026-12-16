@@ -14,6 +14,8 @@ test.describe('software WebGL pointer and context checks',()=>{
    return Array.from(gl.getUniform(program,gl.getUniformLocation(program,key)));
   },name);
   const hover=()=>canvas.evaluate(c=>{const gl=c.getContext('webgl'),p=gl.getParameter(gl.CURRENT_PROGRAM);return gl.getUniform(p,gl.getUniformLocation(p,'uHover'));});
+  expect(await uniform('uStudy')).toEqual([1,1,0]);
+  await expect(page.locator('#wave-options')).toHaveCount(0);
   expect(await hover()).toBe(0);
   await page.mouse.move(950,600);
   await expect.poll(hover).toBeGreaterThan(.8);
@@ -21,6 +23,9 @@ test.describe('software WebGL pointer and context checks',()=>{
   await expect.poll(hover).toBeLessThan(.01);
   await page.locator('.ef-pwave').dispatchEvent('pointermove',{pointerType:'touch',clientX:950,clientY:600});
   await page.waitForTimeout(150); expect(await hover()).toBeLessThan(.01);
+  await page.locator('.ef-pwave').dispatchEvent('pointerdown',{pointerType:'touch',clientX:950,clientY:600});
+  await expect.poll(hover).toBeGreaterThan(.3);
+  await expect.poll(hover).toBeLessThan(.02);
   const englishUp=await uniform('uUp'), englishDown=await uniform('uDown');
   await page.locator('#locale-toggle').click();
   await expect.poll(()=>uniform('uUp')).toEqual(englishDown);
@@ -37,7 +42,8 @@ test.describe('software WebGL pointer and context checks',()=>{
   await expect.poll(()=>uniform('uMouse')).not.toEqual(before);
   const camera=await uniform('uView');
   await expect.poll(()=>uniform('uView')).not.toEqual(camera);
-  await page.evaluate(()=>scrollTo(0,350));
+  await page.evaluate(()=>scrollTo(0,innerHeight*.48));
+  await expect.poll(async()=>(await uniform('uStudy'))[2]).toBeGreaterThan(0);
   await expect.poll(()=>section.evaluate(n=>Number(n.style.opacity))).toBeLessThan(.8);
   await page.evaluate(()=>scrollTo(0,0));
   await expect.poll(()=>section.evaluate(n=>Number(n.style.opacity))).toBeGreaterThan(.99);
