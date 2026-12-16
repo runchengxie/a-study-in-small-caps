@@ -3,6 +3,7 @@ import Text from './Text.astro';
 import ui from '../data/ui.json';
 import evidence from '../data/evidence.json';
 import {linkedHistory} from '../lib/linked-history';
+const {researchHref='#research'}=Astro.props;
 const {points,trough,x,navY,lossY}=linkedHistory(evidence.microcap.series[0].rows);
 const start=points[0],end=points.at(-1)!,low=points[trough];
 const path=(y:(i:number)=>number)=>'M'+points.map((_,i)=>x(i).toFixed(2)+','+y(i).toFixed(2)).join(' ');
@@ -11,7 +12,7 @@ const path=(y:(i:number)=>number)=>'M'+points.map((_,i)=>x(i).toFixed(2)+','+y(i
  <div>
   <h2 id="history-question"><span class="lang-en">{ui.historyQuestion.en}</span><span class="lang-zh" lang="zh-CN">{ui.historyQuestion.zh.split(/(?<=，)/).map(part=><span class="phrase">{part}</span>)}</span></h2>
   <p><Text k="historyScope"/></p>
-  <a class="text-link" href="#research"><Text k="historyContinue"/> ↓</a>
+  <a class="text-link" href={researchHref}><Text k="historyContinue"/> ↓</a>
  </div>
  <figure id="history" aria-labelledby="history-question">
   <div class="values"><time>{low.date}</time><span><Text k="historyNav"/> <b id="history-nav">{low.multiple.toFixed(2)}×</b></span><span><Text k="historyLoss"/> <b id="history-loss">{(100*low.loss).toFixed(2)}%</b></span></div>
