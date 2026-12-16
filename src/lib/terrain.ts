@@ -1,7 +1,7 @@
 /** Typed publication adapter for the directly adopted Enrichr element. */
 import { mount, type Study, type WaveOptions } from '../vendor/enrichr/particle-wave.js';
 import { text } from './i18n';
-export function initializeTerrain(study?:Study) {
+export function initializeTerrain(study:Study) {
  const root = document.querySelector<HTMLElement>('#particle-wave-root');
  const canvas = root?.querySelector<HTMLCanvasElement>('canvas');
  const hero = root?.querySelector<HTMLElement>('.ef-pwave');
@@ -22,11 +22,13 @@ export function initializeTerrain(study?:Study) {
  const options = (): WaveOptions => ({
   study,...palette(),...candlePalette(),preserveTitleMarkup:true,
   title1:text('coverLine1'),title2:text('coverLine2'),
-  caption:text(!media.matches&&(study==='A3'||study==='A5')?'waveTouch':'coverNote'),
+  caption:text(!paused&&!media.matches&&canvas.style.display!=='none'&&(study==='A3'||study==='A5')?'waveTouch':'coverNote'),
   next:text(study==='A4'||study==='A5'?'waveRecovery':'exploreResearch'),
   labels:[text('waveDive'),text('waveGoing'),text('waveAlmost'),text('waveWelcome')]
  });
+ root.dataset.waveStudy=study;
  const effect = mount(root, options());
+ if(canvas.style.display==='none') effect.update(options());
  const controls = (): void => {
   const fallback=document.querySelector<HTMLElement>('#wave-fallback');
   if(fallback)fallback.hidden=canvas.style.display!=='none';
@@ -37,15 +39,14 @@ export function initializeTerrain(study?:Study) {
  };
  const motion = (): void => { effect.setMotion(paused,media.matches); effect.update(options()); controls(); };
  const toggle = (): void => { paused = !paused; motion(); };
- const language = (): void => {effect.update(options()); controls();};
- const lost = (): void => {controls();};
+ const refresh = (): void => {effect.update(options()); controls();};
  const themeObserver = new MutationObserver(() => effect.update(options()));
  themeObserver.observe(document.documentElement, {attributes:true,attributeFilter:['data-theme','data-chart-colours']});
  button.addEventListener('click',toggle);
  media.addEventListener('change',motion);
- document.addEventListener('research:locale',language);
- canvas.addEventListener('webglcontextlost',lost);
- canvas.addEventListener('webglcontextrestored',lost);
+ document.addEventListener('research:locale',refresh);
+ canvas.addEventListener('webglcontextlost',refresh);
+ canvas.addEventListener('webglcontextrestored',refresh);
  controls();
  window.addEventListener('pagehide', (event: PageTransitionEvent) => {
   if (event.persisted) return;
@@ -53,9 +54,9 @@ export function initializeTerrain(study?:Study) {
   effect.destroy();
   button.removeEventListener('click',toggle);
   media.removeEventListener('change',motion);
-  document.removeEventListener('research:locale',language);
-  canvas.removeEventListener('webglcontextlost',lost);
-  canvas.removeEventListener('webglcontextrestored',lost);
+  document.removeEventListener('research:locale',refresh);
+  canvas.removeEventListener('webglcontextlost',refresh);
+  canvas.removeEventListener('webglcontextrestored',refresh);
  });
- return (next:Study)=>{study=next;effect.update(options());};
+ return (next:Study)=>{study=next;root.dataset.waveStudy=study;effect.update(options());};
 }

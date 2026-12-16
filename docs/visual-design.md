@@ -32,7 +32,7 @@ The homepage investigation directory and the investigations index use rule-separ
 
 ## Opening comparison
 
-The separate [motion lab](https://runchengxie.github.io/a-study-in-small-caps/motion-lab/) defaults to B. A shares the live cover. B and C project a decorative particle grid and use the same settings. C adds scroll-driven camera movement as the independently drawn historical chart enters. Pause or reduced motion removes the sticky sequence. The lab never writes a homepage preference.
+The separate [motion lab](https://runchengxie.github.io/a-study-in-small-caps/motion-lab/) defaults to B. A1 preserves the original wave. The homepage uses A5, with depth shading, tap ripples and a scroll transition to the recovery chart. B and C project a decorative particle grid and use the same settings. C adds scroll-driven camera movement as the independently drawn historical chart enters. Pause or reduced motion removes the sticky sequence. The lab never writes a homepage preference.
 
 D shows one point per published observation in the reconstructed portfolio, with no synthetic trading days. The spiral makes one turn per UTC calendar year. Angular position is elapsed fraction of the year, starting at twelve o'clock. Radius increases with time. Dot size encodes depth below the running high. Highlighting identifies the selected year. Playback advances one observation per 100 ms and pauses on interaction. No security-level positions or trade execution are implied.
 
