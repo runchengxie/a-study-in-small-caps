@@ -8,6 +8,16 @@ for(const viewport of [{width:1366,height:768},{width:390,height:844}]){
    const secondary=page.locator('[data-aria="sectionNavigation"]');
    const labels=lang==='en'?{home:'Home',research:'Research',evidence:'Charts',topics:'Investigations',literature:'Literature & background',methods:'Methods & data'}:{home:'首页',research:'研究',evidence:'图表',topics:'专题研究',literature:'文献与背景',methods:'方法与数据'};
    await expect(primary.getByRole('link')).toHaveCount(3);
+   const title=page.locator(viewport.width>=768?'.nameplate':'.brand-title');
+   await expect(title).toBeVisible();
+   const nameplate=await title.boundingBox();
+   const controls=await page.locator('.header-controls').boundingBox();
+   expect(nameplate.x+nameplate.width).toBeLessThanOrEqual(controls.x);
+   if(viewport.width>=768) {
+    expect(Math.abs(nameplate.x+nameplate.width/2-viewport.width/2)).toBeLessThan(2);
+    expect(await title.innerText()).toMatch(/Small\s+Caps/);
+   }
+   await expect(page.locator('#particle-terrain')).toBeVisible();
    await expect(primary).toHaveCSS('font-size','13px');await expect(page.locator('.site-header')).toHaveCSS('height','108px');
    const research=primary.getByRole('link',{name:labels.research,exact:true});
    await research.click();
