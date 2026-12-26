@@ -1,0 +1,82 @@
+/* Use a newspaper nameplate for the publication. Keep compact, localized
+   controls on phones and leave the motion studies' own header in place. */
+.publication-scope, .nameplate { display: none; }
+
+body:not(:has(#opening-lab)) .site-header nav {
+  border-block: 2px solid var(--ink);
+  border-bottom-width: 1px;
+  justify-content: center;
+  gap: clamp(1.25rem, 5.8vw, 5.75rem);
+  padding-block: 0;
+  line-height: 42px;
+}
+.site-header nav a[data-active="true"] {
+  position: relative;
+}
+.site-header nav a[data-active="true"]::after {
+  position: absolute;
+  content: "";
+  inset: auto 0 0;
+  height: 2px;
+  background-color: currentColor;
+}
+.site-header .brand { letter-spacing: -.04em; }
+
+@media (min-width: 48rem) {
+  body:not(:has(#opening-lab)) .site-header { padding-top: 0; }
+  body:not(:has(#opening-lab)) .masthead {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+    align-items: center;
+    gap: 1rem;
+    padding: 0;
+    min-height: 63px;
+  }
+  .publication-scope {
+    display: flex;
+    flex-direction: column;
+    color: var(--muted);
+    font-size: .75rem;
+    line-height: 1.55;
+  }
+  .publication-scope strong {
+    color: var(--ink);
+    font-size: .86rem;
+  }
+  .header-controls { justify-self: end; }
+  .masthead .nameplate {
+    display: block;
+    font: 700 clamp(2.5rem, 4vw, 3rem)/1 var(--serif);
+    color: var(--ink);
+    white-space: nowrap;
+    letter-spacing: -.055em;
+  }
+  .nameplate em { font-weight: 400; }
+  .masthead .brand-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body:has(#opening-lab) .publication-scope { display: none; }
+  @media(max-width: 60rem) {
+    .publication-scope > span { display: none; }
+  }
+}
+@media (max-width: 47.999rem) {
+  .cover-page .brand { font-size: clamp(1.125rem, 4.5vw, 1.5rem); }
+  .cover-page:not(:has(#opening-lab)) .masthead { height: 45px; align-items: center; }
+  .cover-page .brand-title:lang(en) { font-size: clamp(.92rem, 3.7vw, 1.4rem); }
+}
+
+/* At small widths use the short English name so the switch stays on one line. */
+@media (max-width: 23rem) {
+  html[lang="en"] .cover-page .brand-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  html[lang="en"] .cover-page .nameplate {
+    display: block;
+    font-size: 1.16rem;
+    white-space: nowrap;
+  }
+  .cover-page #locale-toggle { white-space: nowrap; }
+}

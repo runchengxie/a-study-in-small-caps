@@ -88,10 +88,15 @@ const path=(y:(i:number)=>number)=>'M'+points.map((_,i)=>x(i).toFixed(2)+','+y(i
 /* Cancel the shared two-rem scroll padding so the cover controls leave the viewport. */
 #overview{scroll-margin-top:-2rem}
 .history-cover{width:min(1200px,calc(100% - 2 * var(--cover-gutter)));margin:auto;padding-block:clamp(3rem,9svh,7rem);display:grid;align-items:center;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:5vw;border-bottom:1px solid var(--line)}
-h2{margin:0;font:400 clamp(2rem,3.6vw,3.6rem)/1.22 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+h2{margin:0;font:700 clamp(2rem,3.6vw,3.6rem)/1.22 var(--serif);letter-spacing:-.025em;text-wrap:balance}
 .phrase{display:inline-block}
 b{color:var(--accent)}
 figure{margin:0;min-width:0;font-variant-numeric:tabular-nums}
+@media(min-width:960px){
+  .history-cover{border-bottom:2px solid var(--ink)}
+  .history-cover figure{position:relative}
+  .history-cover figure::before{position:absolute;content:"";inset:0 auto 0 -2.5vw;border-left:1px solid var(--line)}
+}
 p{font-size:clamp(.8rem,1.1vw,1rem);line-height:1.65;color:var(--muted);max-width:42ch}
 #episode-note{max-width:none;min-height:3.4em;margin:.55rem 0 0}
 svg{display:block;width:100%;height:clamp(110px,29svh,340px);touch-action:pan-y pinch-zoom;cursor:crosshair}
