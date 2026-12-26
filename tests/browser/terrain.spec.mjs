@@ -87,9 +87,12 @@ test('cover occupies the first screen and switches the publication identity', as
   expect(sizes.glyph/sizes.line).toBeCloseTo(.82,2);
   await page.locator('#theme-select').selectOption('dark');
   await expect(page.locator('.cover-micro')).toHaveText('微');
+  await expect(page.locator('#cover-title')).toHaveCSS('font-family', /Noto Serif CJK SC/);
+  await expect(page.locator('#cover-title .ef-pwave__line--accent')).toHaveCSS('font-style','normal');
   await page.locator('#locale-toggle').click();
   await expect(page.locator('.ef-pwave__t1')).toHaveText(/a study in/);
   await expect(page.locator('.cover-micro')).toBeHidden();
+  await expect(page.locator('#cover-title .ef-pwave__line--accent')).toHaveCSS('font-style','italic');
   await page.locator('#locale-toggle').click();
   await page.setViewportSize({width:390,height:844});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
@@ -128,13 +131,15 @@ test.describe('software WebGL theme checks',()=>{
    return {background:Array.from(gl.getParameter(gl.COLOR_CLEAR_VALUE)),blend:gl.getParameter(gl.BLEND_DST_RGB),same:!window.savedWaveGL||window.savedWaveGL===gl};
   });
   await expect.poll(async()=> (await state()).blend).toBe(771); // ONE_MINUS_SRC_ALPHA
-  await expect(page.locator('.ef-pwave__t1')).toHaveCSS('color','rgb(57, 45, 38)');
+  await expect(page.locator('.ef-pwave__t1')).toHaveCSS('color','rgb(32, 31, 28)');
   await page.locator('#motion-toggle').click();
   await canvas.evaluate(c=>{window.savedWaveGL=c.getContext('webgl');window.waveDraws=0;const draw=WebGLRenderingContext.prototype.drawArrays;WebGLRenderingContext.prototype.drawArrays=function(...args){window.waveDraws++;return draw.apply(this,args);};});
   await page.locator('#theme-select').selectOption('dark');
   await expect.poll(async()=> (await state()).blend).toBe(1); // ONE
   expect((await state()).same).toBe(true);
-  await expect(page.locator('.ef-pwave__t1')).toHaveCSS('color','rgb(243, 234, 222)');
+  expect((await state()).background[0]).toBeCloseTo(28/255,4);
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content','#1c1c1a');
+  await expect(page.locator('.ef-pwave__t1')).toHaveCSS('color','rgb(242, 239, 231)');
   const draws=await page.evaluate(()=>window.waveDraws);
   expect(draws).toBeGreaterThan(0);await page.waitForTimeout(150);
   expect(await page.evaluate(()=>window.waveDraws)).toBe(draws);
@@ -143,9 +148,9 @@ test.describe('software WebGL theme checks',()=>{
   await page.emulateMedia({colorScheme:'dark'});
   await expect.poll(async()=> (await state()).blend).toBe(1);
   await page.emulateMedia({colorScheme:'light',reducedMotion:'reduce'});
-  await expect.poll(async()=> (await state()).background[0]).toBeCloseTo(245/255,4);
+  await expect.poll(async()=> (await state()).background[0]).toBeCloseTo(250/255,4);
   await canvas.evaluate(c=>{window.waveContextExtension=c.getContext('webgl').getExtension('WEBGL_lose_context');window.waveContextExtension.loseContext();});
-  await expect(canvas).toBeHidden();await expect(page.locator('.ef-pwave')).toHaveCSS('background-color','rgb(245, 242, 234)');
+  await expect(canvas).toBeHidden();await expect(page.locator('.ef-pwave')).toHaveCSS('background-color','rgb(250, 249, 245)');
   await page.evaluate(()=>window.waveContextExtension.restoreContext());await expect(canvas).toBeVisible();
   await expect.poll(async()=> (await state()).blend).toBe(771);
  });

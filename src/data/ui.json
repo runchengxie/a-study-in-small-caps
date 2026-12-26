@@ -1825,6 +1825,10 @@
     "en": "The reviewed summary and default endpoint remain available without JavaScript. Download all rows for the complete record.",
     "zh": "关闭JavaScript后仍可阅读汇总和默认端点；完整记录可下载。"
   },
+  "bookSchematic": {
+    "en": "Bid levels 1–10 · schematic",
+    "zh": "买一至买十 · 示意图"
+  },
   "bookFeature": {
     "en": "In the order book",
     "zh": "盘口观察"

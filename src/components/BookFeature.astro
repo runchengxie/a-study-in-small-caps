@@ -1,4 +1,5 @@
 ---
+import BidLevels from './BidLevels.astro';
 import BookDownloads from './BookDownloads.astro';
 import {sellComparison} from '../lib/book-figures';
 import Text from './Text.astro';
@@ -12,6 +13,7 @@ const pct=(n:number)=>new Intl.NumberFormat('en',{style:'percent',minimumFractio
 ---
 <section class="book-feature" aria-labelledby="book-question" id="book-feature">
   <div>
+    <BidLevels/>
     <div class="eyebrow">{chapter.id} · <Text k="bookFeature"/> · <Text k={chapter.stage==='methods'?'methodsStage':chapter.stage}/></div>
     <h2 id="book-question"><Text k="bookQuestion"/></h2>
     <p><Text k="bookLimit"/></p>
