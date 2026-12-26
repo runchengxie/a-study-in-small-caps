@@ -13,3 +13,26 @@ test('atlas distinguishes synthetic demo, searches bilingual provenance and fits
  await page.locator('#atlas-search').fill('no-such-source-zzzz');await expect(page.locator('.atlas-record:visible')).toHaveCount(0);await page.locator('#atlas-search').fill('');await expect(page.locator('.atlas-record:visible')).toHaveCount(45);
  await page.setViewportSize({width:390,height:844});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();
 });
+
+test('unknown locale falls back to English and switching languages preserves filters', async ({page}) => {
+ await page.addInitScript(() => localStorage.setItem('smallcaps-locale', 'unknown'));
+ await page.goto('atlas/');
+ await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+ const panel = page.locator('#atlas-panel');
+ await panel.selectOption('exclusion');
+ await page.locator('#atlas-metric').selectOption('annualized_turnover');
+ const candidate = page.locator('[data-dimension="candidate"]');
+ await candidate.selectOption('small_cap');
+ await page.locator('details:has(#atlas-body) > summary').click();
+ const rows = page.locator('#atlas-body tr');
+ await expect(rows.first()).toBeVisible();
+ const values = page.locator('#atlas-body tr td:last-child');
+ const before = await values.allTextContents();
+ await page.locator('#locale-toggle').click();
+ await expect(page.locator('html')).toHaveAttribute('lang', 'zh-CN');
+ await expect(panel).toHaveValue('exclusion');
+ await expect(page.locator('#atlas-metric')).toHaveValue('annualized_turnover');
+ await expect(candidate).toHaveValue('small_cap');
+ await expect(rows.first()).toBeVisible();
+ await expect(values).toHaveText(before);
+});

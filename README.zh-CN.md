@@ -2,11 +2,9 @@
 
 [English](README.md) · [打开研究网站](https://runchengxie.github.io/a-study-in-small-caps/)
 
-小股票为什么有时涨得很快，下跌时又可能很难卖出？这个项目研究不同市场的小微盘投资，从能够核实的证据开始。
+[2024 年 A 股微盘股回撤](https://runchengxie.github.io/a-study-in-small-caps/investigations/2024-microcap-drawdown/)有多深？如果当时想卖，能按图上的价格成交吗？[退出流动性与换手率](https://runchengxie.github.io/a-study-in-small-caps/investigations/exit-liquidity-and-turnover/)讨论了卖出时的限制。单凭历史价格无法确认一笔订单能否成交。
 
-你可以阅读专题调查，操作图表，也可以对照论文看结论适用于什么条件。网站还保留早期研究和结论修改记录。初次访问可以先看首页概览，或者阅读 2024 年小微盘回撤调查。
-
-研究仍在继续，每章都会说明样本和局限。图表里的历史收益不保证投资者当时能按那些价格成交。
+网站还收录了其他市场的小微盘研究。每章说明样本范围和局限，读者可以对照论文，查看结论后来有哪些修改。
 
 ## 在自己的电脑上打开
 
