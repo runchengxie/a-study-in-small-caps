@@ -2,11 +2,9 @@
 
 [简体中文](README.zh-CN.md) · [Open the website](https://runchengxie.github.io/a-study-in-small-caps/)
 
-Why do small stocks sometimes rise sharply, and why can they be so hard to sell when prices fall? This project investigates small-cap investing across markets, starting with the evidence we can check.
+How deep was the [2024 A-share microcap drawdown](https://runchengxie.github.io/a-study-in-small-caps/investigations/2024-microcap-drawdown/)? Could you have sold at the prices on the chart? The [study of exit liquidity and turnover](https://runchengxie.github.io/a-study-in-small-caps/investigations/exit-liquidity-and-turnover/) explores the constraints on selling. Historical prices alone cannot establish a fill.
 
-You can read the investigations, explore interactive charts, and compare findings with published papers. The site also keeps earlier research and records when a conclusion changes. Start with the overview, or open the investigation into the 2024 small-cap drawdown.
-
-The research is ongoing. Each chapter explains its sample and limitations. Historical returns shown in a chart do not guarantee that an investor could have traded at those prices.
+The site also covers small stocks in other markets. Each chapter describes its sample and limitations. You can compare findings with published papers and see when conclusions changed.
 
 ## Run it on your computer
 
