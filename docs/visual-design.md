@@ -1,6 +1,10 @@
 # Visual design
 
-The publication uses warm paper and brown ink in light mode, and coffee surfaces with cream text in dark mode. Copper marks the same date on the log NAV and linear drawdown plots. Shading spans the previous high to the selected date. Duration uses calendar days and the first return to or above the high. An open episode has no recovery date.
+[简体中文](visual-design.zh-CN.md)
+
+The publication borrows the off-white paper, charcoal background and restrained red accents of [Filing Atlas](https://runchengxie.com/quant-alternative-data/). The title pairs a serif first line with italics on the second line in English. Chinese uses upright serif type on both lines. Copper marks the same date on the log NAV and linear drawdown plots. Shading spans the previous high to the selected date. Duration uses calendar days and the first return to or above the high. An open episode has no recovery date.
+
+The book illustration uses ten equally sized slips, one for each visible bid level. It shows neither order sizes nor fill probabilities. The adjacent bars use the published aggregate coverage rates.
 
 ## Site review
 
@@ -26,13 +30,13 @@ Browser checks cover locale defaults, manual override, restoration after navigat
 
 ## Reading layout shared with the personal site
 
-Investigation articles use a centred 45rem reading column, approximately 17px serif body text and sans-serif section headings. The title aligns with that column. The section navigation sits outside the column on wide screens and becomes an inline index on smaller screens. Interactive evidence remains full width.
+Investigation articles use a centred 45rem reading column, approximately 17px serif body text and bold serif section headings. The title aligns with that column. The section navigation sits outside the column on wide screens and becomes an inline index on smaller screens. Interactive evidence remains full width.
 
 The homepage investigation directory and the investigations index use rule-separated article rows. Each row preserves the stable investigation ID, evidence stage, current conclusion, date and chapter link. These replace boxed chapter cards while keeping key findings and evidence limitations visually distinct. This borrows reading conventions from the personal publication without introducing a runtime dependency.
 
 ## Opening comparison
 
-The separate [motion lab](https://runchengxie.github.io/a-study-in-small-caps/motion-lab/) defaults to B. A1 preserves the original wave. The homepage uses A5, with depth shading, tap ripples and a scroll transition to the recovery chart. B and C project a decorative particle grid and use the same settings. C adds scroll-driven camera movement as the independently drawn historical chart enters. Pause or reduced motion removes the sticky sequence. The lab never writes a homepage preference.
+The separate [motion lab](https://runchengxie.com/a-study-in-small-caps/motion-lab/) defaults to B. A1 preserves the original wave. The homepage uses A5, with depth shading, tap ripples and a scroll transition to the recovery chart. B and C project a decorative particle grid and use the same settings. C adds scroll-driven camera movement as the independently drawn historical chart enters. Pause or reduced motion removes the sticky sequence. The lab never writes a homepage preference.
 
 D shows one point per published observation in the reconstructed portfolio, with no synthetic trading days. The spiral makes one turn per UTC calendar year. Angular position is elapsed fraction of the year, starting at twelve o'clock. Radius increases with time. Dot size encodes depth below the running high. Highlighting identifies the selected year. Playback advances one observation per 100 ms and pauses on interaction. No security-level positions or trade execution are implied.
 

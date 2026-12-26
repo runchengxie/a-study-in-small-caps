@@ -20,7 +20,7 @@ test('homepage keeps static artwork when WebGL is unavailable',async({page})=>{
  await page.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl'?null:original.call(this,type,...args);};});
  await page.goto('./');await expect(page.locator('#particle-terrain')).toBeHidden();
  await expect(page.locator('#history svg')).toBeVisible();
- await expect(page.locator('.ef-pwave')).toHaveCSS('background-color','rgb(245, 242, 234)');
+ await expect(page.locator('.ef-pwave')).toHaveCSS('background-color','rgb(250, 249, 245)');
  await expect(page.locator('#motion-toggle')).toBeHidden();
  await expect(page.locator('h1')).toBeVisible();
 });

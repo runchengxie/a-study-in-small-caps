@@ -1,0 +1,47 @@
+---
+import Text from './Text.astro';
+// One equal slip for each displayed price level. No size or price is encoded.
+const levels = Array.from({length: 10}, (_, i) => 9 - i);
+---
+<div class="bid-levels">
+  <svg viewBox="0 0 346 128" width="346" height="128" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">
+    <defs>
+      <pattern id="bid-hatching" width="3.3" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <path d="M0 0V4" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <g stroke-width=".65" opacity=".55">
+      <path d="M13 35 193 5M17 32l5 5M184 3l5 5M16 44V100m-5-51h10m-10 45h10"/>
+      <path d="M24 44V28M189 24V2M98 120l195-32M123 16l143 45" stroke-dasharray="4 3"/>
+    </g>
+    {levels.map(i => (
+      <g class="bid-slip" transform={`translate(${25+6*i} ${44+7*i})`} stroke-width=".9">
+        <path d="M0 0l157-26 56 14v3L56 17 0 3Z" fill="var(--panel)"/>
+        <path d="M0 0l56 14 157-26M56 14v3"/>
+        <path d="M0 0l56 14v3L0 3Z" fill="url(#bid-hatching)" stroke-width=".55"/>
+        <path d="M193-6l14-2.4" stroke-width=".6"/>
+      </g>
+    ))}
+    <g transform="matrix(1 -.165 1 .25 25 44)" stroke-width=".95">
+      <rect x="8" y="5" width="141" height="46"/>
+      <path d="M8 16h141M8 27h141M8 38h141M30 5v46m45-46v46m30-46v46" stroke-width=".7"/>
+      <path d="M12 10h13m9 0h24m21 0h16m15 0h28" stroke-width="2"/>
+      <path d="M36 21h30m-30 11h23m-23 12h32m46-23h28m-28 11h22m-22 12h26"/>
+      <rect x="9" y="17" width="20" height="33" fill="url(#bid-hatching)" stroke="none"/>
+    </g>
+    <g stroke-width=".8">
+      <path d="M241 32h69m-14 63h14M305 28v71m-3-70 6 6m-6 57 6 6"/>
+      <path d="M319 40v47m-4-6 4 6 4-6"/>
+    </g>
+  </svg>
+  <span><Text k="bookSchematic"/></span>
+</div>
+<style>
+  .bid-levels { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem .95rem; margin:0 0 1rem; color:var(--muted); font-size:.75rem; }
+  .bid-levels svg { color:var(--ink); width:clamp(11rem,17vw,15rem); height:auto; max-width:100%; }
+  @media(max-width:600px) {
+    .bid-levels { margin-bottom:.75rem; gap:.25rem .6rem; }
+    .bid-levels svg { width:min(47%,10rem); }
+    .bid-levels>span { flex:1; }
+  }
+</style>

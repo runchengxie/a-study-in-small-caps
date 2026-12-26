@@ -10,8 +10,8 @@ export function initializeTerrain(study:Study) {
  const media = matchMedia('(prefers-reduced-motion: reduce)');
  let paused = false;
  const palette = () => document.documentElement.dataset.theme === 'dark'
-  ? {background:'#211b18',deep:'#492b22',mid:'#995c38',crest:'#edc88a',accent:'#edc88a',blend:'additive' as const}
-  : {background:'#f5f2ea',deep:'#c9bba6',mid:'#a77a59',crest:'#805135',accent:'#955c39',blend:'alpha' as const};
+  ? {background:'#1c1c1a',deep:'#462c25',mid:'#955241',crest:'#ff9a7f',accent:'#ff9a7f',blend:'additive' as const}
+  : {background:'#faf9f5',deep:'#d1c8b9',mid:'#b37868',crest:'#924333',accent:'#992f1d',blend:'alpha' as const};
  const candlePalette = () => {
   const html = document.documentElement;
   const redUp = html.dataset.chartColours === 'red-up' || (html.dataset.chartColours !== 'green-up' && html.dataset.lang === 'zh');

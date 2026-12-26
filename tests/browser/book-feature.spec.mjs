@@ -4,6 +4,8 @@ test('cover compares displayed bids with the source study', async ({page})=>{
   for(const path of ['./','investigations/']){
     await page.goto(path);
     const feature=page.locator('#book-feature');
+    await expect(feature.locator('.bid-slip')).toHaveCount(10);
+    await expect(feature.locator('.bid-levels')).toContainText('Bid levels 1–10');
     await expect(feature.locator('strong')).toHaveText(['67.68%','10.28%']);
     await expect(feature.locator('a.text-link')).toHaveAttribute('href',/investigations\/exit-liquidity-and-turnover\/$/);
     expect(await feature.evaluate(e=>e.scrollWidth<=e.clientWidth)).toBe(true);
@@ -14,6 +16,8 @@ test('use a referring language only until the reader sets a preference',async({p
   const url='investigations/?lang=zh-CN#book-feature';
   await page.goto(url);
   await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');
+  await expect(page.locator('.bid-levels .lang-zh')).toBeVisible();
+  await expect(page.locator('.bid-levels .lang-zh')).toHaveText('买一至买十 · 示意图');
   await page.locator('#locale-toggle').click();
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('lang','en');

@@ -15,7 +15,7 @@ export function initializeTheme(): void {
  const apply = () => {
   const theme = resolvedTheme(preference, media.matches);
   document.documentElement.dataset.theme = theme;
-  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#211b18' : '#f5f2ea');
+  document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#1c1c1a' : '#faf9f5');
  };
  selector.addEventListener('change', () => {
   if (!isTheme(selector.value)) return;
