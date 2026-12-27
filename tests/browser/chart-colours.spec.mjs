@@ -41,3 +41,20 @@ test('invalid or unavailable storage preserves language defaults',async({page})=
  await fresh.goto('/a-study-in-small-caps/');await expect(fresh.locator('[data-chart-colours-select]')).toHaveValue('language');
  await fresh.locator('#locale-toggle').click();expect(await swatch(fresh,'positive')).toBe('rgb(166, 80, 60)');await fresh.close();
 });
+
+test('signed hatches survive a redraw and leave date ranges untextured',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('evidence/');
+ const fill=selector=>page.locator(selector).first().evaluate(node=>getComputedStyle(node).fill);
+ const loss='#holding-chart rect[fill="var(--loss)"]';
+ const gain='#holding-chart rect[fill="var(--gain)"]';
+ expect(await fill(loss)).toContain('#negative-ink');
+ expect(await fill(gain)).toContain('#positive-ink');
+ expect(await fill('#risk-chart rect[fill="var(--plot-neutral)"]')).toContain('#neutral-ink');
+ await page.locator('#holding-period').fill('3');
+ await page.locator('#theme-select').selectOption('dark');
+ expect(await fill(gain)).toContain('#positive-ink');
+ await page.goto('./');
+ expect(await fill('[data-home-cost-chart] rect[fill="var(--accent)"]')).toContain('#highlight-ink');
+ expect(await fill('#period-band')).not.toContain('url(');
+});

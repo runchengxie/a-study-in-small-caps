@@ -43,7 +43,7 @@ export const GET: APIRoute = ({props}) => {
       const y = 610+i*205;
       body += line(label(i),y,40)+line(percent.format(r.coverage),y,76,accent,true)+
         `<rect x="80" y="${y+35}" height="45" width="920" fill="#e3d9c9"/>
-         <rect x="80" y="${y+35}" height="45" width="${920*r.coverage}" fill="${red}"/>`;
+         <rect x="80" y="${y+35}" height="45" width="${920*r.coverage}" fill="url(#coverage-ink)"/>`;
     });
     body += line(t('bookCaution'),1000,32);
   } else {
@@ -56,6 +56,9 @@ export const GET: APIRoute = ({props}) => {
   return new Response(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350" lang="${locale}" font-family="Arial, sans-serif">
     <title>${escape(t('bookQuestion')+' · '+t(figurePages[page-1]))}</title>
     <metadata>SRC-EXECUTION-COSTS sha256:${source.sha256}</metadata>
+    ${page===2?`<defs><pattern id="coverage-ink" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)">
+      <rect width="10" height="10" fill="${red}"/><path d="M2 0V10" stroke="${paper}" stroke-width="3"/>
+    </pattern></defs>`:''}
     <rect width="1080" height="1350" fill="${dark?red:paper}"/>
     ${line(t('brand')+'   /   '+t('bookFeature'),92,32)}${line('0'+page+'   /   03',92,32,foreground,true)}${rule(128)}
     ${body}${line(sample,1105,33)}${line(dates,1160,31)}${rule(1204)}

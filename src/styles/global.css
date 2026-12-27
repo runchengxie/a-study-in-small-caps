@@ -85,14 +85,26 @@ svg[data-chart-motion] :is(path,rect,circle,polyline):hover:not(defs *) { filter
  ::view-transition-old(root),::view-transition-new(root){animation-duration:160ms}
 }
 
-/* Static and interactive comparison bars share the same ink. Heatmaps encode opacity. */
-main svg rect[fill="var(--plot-series)"]:not([fill-opacity]) {
-  fill: url(#comparison-ink) var(--plot-series);
-  print-color-adjust: exact;
+/* Leave heat cells, date bands and clip rectangles untextured. */
+main svg rect[fill="var(--plot-series)"] { --bar-ink:url(#comparison-ink) var(--plot-series) }
+main svg rect[fill="var(--plot-positive)"], #holding-chart rect[fill="var(--gain)"] { --bar-ink:url(#positive-ink) var(--plot-positive) }
+main svg rect[fill="var(--plot-negative)"], #holding-chart rect[fill="var(--loss)"] { --bar-ink:url(#negative-ink) var(--plot-negative) }
+main svg rect[fill="var(--plot-neutral)"] { --bar-ink:url(#neutral-ink) var(--plot-neutral) }
+main :is([data-home-cost-chart],[data-style-chart],[data-interaction-legs]) rect[fill="var(--accent)"] { --bar-ink:url(#highlight-ink) var(--accent) }
+#holding-chart rect[fill="currentColor"] { --bar-ink:url(#baseline-ink) currentColor }
+main svg rect[fill^="var(--plot-"]:not([fill-opacity]),
+main :is([data-home-cost-chart],[data-style-chart],[data-interaction-legs]) rect[fill="var(--accent)"],
+#holding-chart rect[tabindex] {
+  fill:var(--bar-ink);print-color-adjust:exact;
 }
+.chart-key-positive,.chart-key-negative,.chart-key-neutral {
+  background-image:repeating-linear-gradient(var(--slant,45deg),transparent 0 3px,var(--paper) 3px 4px);
+}
+.chart-key-negative { --slant:-45deg }
 main :is(figure, table, svg text) { font-variant-numeric: tabular-nums; }
 @media (forced-colors: active) {
-  main svg rect[fill="var(--plot-series)"]:not([fill-opacity]) { fill: CanvasText; }
+  main svg rect[fill^="var(--plot-"]:not([fill-opacity]),
+  main :is([data-home-cost-chart],[data-style-chart],[data-interaction-legs]) rect[fill="var(--accent)"],#holding-chart rect[tabindex]{fill:CanvasText}
 }
 
 .edition-tools {
