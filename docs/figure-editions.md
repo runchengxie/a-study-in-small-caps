@@ -2,7 +2,7 @@
 
 [简体中文](figure-editions.zh-CN.md)
 
-Open [the investigation index](https://runchengxie.github.io/a-study-in-small-caps/investigations/#book-feature), then expand **Save the three figures**. Choose a language using the site control. Each 1080 × 1350 PNG is rendered locally from a standalone SVG. The SVG links work without scripts. No upload or posting occurs.
+Open [the investigation index](https://runchengxie.com/a-study-in-small-caps/investigations/#book-feature), then expand **Save the three figures**. Choose a language using the site control. Each 1080 × 1350 PNG is rendered locally from a standalone SVG. The SVG links work without scripts. No upload or posting occurs.
 
 ## Preparing another edition
 

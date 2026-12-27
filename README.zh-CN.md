@@ -1,8 +1,8 @@
 # 小微盘研究
 
-[English](README.md) · [打开研究网站](https://runchengxie.github.io/a-study-in-small-caps/)
+[English](README.md) · [打开研究网站](https://runchengxie.com/a-study-in-small-caps/)
 
-[2024 年 A 股微盘股回撤](https://runchengxie.github.io/a-study-in-small-caps/investigations/2024-microcap-drawdown/)有多深？如果当时想卖，能按图上的价格成交吗？[退出流动性与换手率](https://runchengxie.github.io/a-study-in-small-caps/investigations/exit-liquidity-and-turnover/)讨论了卖出时的限制。单凭历史价格无法确认一笔订单能否成交。
+[2024 年 A 股微盘股回撤](https://runchengxie.com/a-study-in-small-caps/investigations/2024-microcap-drawdown/)有多深？如果当时想卖，能按图上的价格成交吗？[退出流动性与换手率](https://runchengxie.com/a-study-in-small-caps/investigations/exit-liquidity-and-turnover/)讨论了卖出时的限制。单凭历史价格无法确认一笔订单能否成交。
 
 网站还收录了其他市场的小微盘研究。每章说明样本范围和局限，读者可以对照论文，查看结论后来有哪些修改。
 
