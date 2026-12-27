@@ -10,7 +10,7 @@ The fixed report downloads, 42 retained historical record excerpts and all files
 
 ## Research priorities
 
-The current [research plan](https://runchengxie.github.io/a-study-in-small-caps/investigations/next-research-tests/#current-priorities) now puts the continuous ledger first. Existing 822 entry-day paper accounts establish a bounded accounting check. Carrying holdings across dates requires exits, corporate actions and settlement records before comparing net strategy returns.
+The current [research plan](https://runchengxie.com/a-study-in-small-caps/investigations/next-research-tests/#current-priorities) now puts the continuous ledger first. Existing 822 entry-day paper accounts establish a bounded accounting check. Carrying holdings across dates requires exits, corporate actions and settlement records before comparing net strategy returns.
 
 A matched long-only low-turnover comparison follows that ledger. Keep eligible securities, dates, account size and construction rules aligned; retain failed trades and cash. The existing breadth grid can support a small registered comparison such as equal-weight K50 and K150, with the forecast held fixed. These remain proposed tests, not newly frozen specifications or completed research.
 

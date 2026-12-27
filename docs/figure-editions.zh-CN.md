@@ -2,7 +2,7 @@
 
 [English](figure-editions.md)
 
-打开[专题研究](https://runchengxie.github.io/a-study-in-small-caps/investigations/?lang=zh-CN#book-feature)，展开「保存三页图文」。用网站语言开关选择中英文。浏览器会将独立矢量图转换为 1080 × 1350 像素的 PNG。关闭脚本后仍能打开矢量图。下载过程在本机完成，不会上传或发布。
+打开[专题研究](https://runchengxie.com/a-study-in-small-caps/investigations/?lang=zh-CN#book-feature)，展开「保存三页图文」。用网站语言开关选择中英文。浏览器会将独立矢量图转换为 1080 × 1350 像素的 PNG。关闭脚本后仍能打开矢量图。下载过程在本机完成，不会上传或发布。
 
 ## 编排下一期图文
 

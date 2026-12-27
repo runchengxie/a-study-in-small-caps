@@ -1,8 +1,8 @@
 # A Study in Small Caps
 
-[简体中文](README.zh-CN.md) · [Open the website](https://runchengxie.github.io/a-study-in-small-caps/)
+[简体中文](README.zh-CN.md) · [Open the website](https://runchengxie.com/a-study-in-small-caps/)
 
-How deep was the [2024 A-share microcap drawdown](https://runchengxie.github.io/a-study-in-small-caps/investigations/2024-microcap-drawdown/)? Could you have sold at the prices on the chart? The [study of exit liquidity and turnover](https://runchengxie.github.io/a-study-in-small-caps/investigations/exit-liquidity-and-turnover/) explores the constraints on selling. Historical prices alone cannot establish a fill.
+How deep was the [2024 A-share microcap drawdown](https://runchengxie.com/a-study-in-small-caps/investigations/2024-microcap-drawdown/)? Could you have sold at the prices on the chart? The [study of exit liquidity and turnover](https://runchengxie.com/a-study-in-small-caps/investigations/exit-liquidity-and-turnover/) explores the constraints on selling. Historical prices alone cannot establish a fill.
 
 The site also covers small stocks in other markets. Each chapter describes its sample and limitations. You can compare findings with published papers and see when conclusions changed.
 

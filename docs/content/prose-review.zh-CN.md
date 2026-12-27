@@ -10,7 +10,7 @@
 
 ## 后续研究顺序
 
-[下一轮研究页](https://runchengxie.github.io/a-study-in-small-caps/investigations/next-research-tests/#current-priorities)已补入当前优先顺序。先核对连续股数与现金账本。已有822个独立入场日账户提供了有限范围的记账检查，跨日持仓还需补齐退出、公司行动和结算。
+[下一轮研究页](https://runchengxie.com/a-study-in-small-caps/investigations/next-research-tests/#current-priorities)已补入当前优先顺序。先核对连续股数与现金账本。已有822个独立入场日账户提供了有限范围的记账检查，跨日持仓还需补齐退出、公司行动和结算。
 
 账本完成后，再比较配对的低换手多头账户。各组使用相同合格股票和日期，固定资金与组合规则，保留未成交仓位及现金。持股数量研究可先从现有网格选少量配置，例如等权K50与K150，预测信号保持不变。这些仍是待登记的检验建议，本轮没有新增冻结协议。
 
