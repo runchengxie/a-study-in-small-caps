@@ -21,8 +21,8 @@
       },
       "reviewedOn": "",
       "limits": {
-        "en": "Exploratory execution measurement or modeled replay. BMLL security-level observations are not migrated; public source records retain permission and calibration limits.",
-        "zh": "探索性执行度量或模型重放。本站不迁移 BMLL 证券级观测。原公开记录保留许可与校准边界。"
+        "en": "Exploratory execution measurement or modeled replay. Security-level order book observations are not migrated; public source records retain permission and calibration limits.",
+        "zh": "探索性执行度量或模型重放。本站不迁移外部订单簿的证券级观测。原公开记录保留许可与校准边界。"
       },
       "conclusion": {
         "en": "More days and size groups expand description, while permission and selection limits remain.",
@@ -50,8 +50,8 @@
       },
       "reviewedOn": "",
       "limits": {
-        "en": "Exploratory execution measurement or modeled replay. BMLL security-level observations are not migrated; public source records retain permission and calibration limits.",
-        "zh": "探索性执行度量或模型重放。本站不迁移 BMLL 证券级观测。原公开记录保留许可与校准边界。"
+        "en": "Exploratory execution measurement or modeled replay. Security-level order book observations are not migrated; public source records retain permission and calibration limits.",
+        "zh": "探索性执行度量或模型重放。本站不迁移外部订单簿的证券级观测。原公开记录保留许可与校准边界。"
       },
       "conclusion": {
         "en": "Input selection, event clocks and path scope need separate fitness checks before calibration.",
@@ -79,8 +79,8 @@
       },
       "reviewedOn": "",
       "limits": {
-        "en": "Exploratory execution measurement or modeled replay. BMLL security-level observations are not migrated; public source records retain permission and calibration limits.",
-        "zh": "探索性执行度量或模型重放。本站不迁移 BMLL 证券级观测。原公开记录保留许可与校准边界。"
+        "en": "Exploratory execution measurement or modeled replay. Security-level order book observations are not migrated; public source records retain permission and calibration limits.",
+        "zh": "探索性执行度量或模型重放。本站不迁移外部订单簿的证券级观测。原公开记录保留许可与校准边界。"
       },
       "conclusion": {
         "en": "A pilot measures selected observations; it does not establish population-wide trading costs.",
@@ -108,8 +108,8 @@
       },
       "reviewedOn": "",
       "limits": {
-        "en": "Exploratory execution measurement or modeled replay. BMLL security-level observations are not migrated; public source records retain permission and calibration limits.",
-        "zh": "探索性执行度量或模型重放。本站不迁移 BMLL 证券级观测。原公开记录保留许可与校准边界。"
+        "en": "Exploratory execution measurement or modeled replay. Security-level order book observations are not migrated; public source records retain permission and calibration limits.",
+        "zh": "探索性执行度量或模型重放。本站不迁移外部订单簿的证券级观测。原公开记录保留许可与校准边界。"
       },
       "conclusion": {
         "en": "Observed diagnostics and simulated execution remain separate evidence layers.",
@@ -137,8 +137,8 @@
       },
       "reviewedOn": "",
       "limits": {
-        "en": "Exploratory execution measurement or modeled replay. BMLL security-level observations are not migrated; public source records retain permission and calibration limits.",
-        "zh": "探索性执行度量或模型重放。本站不迁移 BMLL 证券级观测。原公开记录保留许可与校准边界。"
+        "en": "Exploratory execution measurement or modeled replay. Security-level order book observations are not migrated; public source records retain permission and calibration limits.",
+        "zh": "探索性执行度量或模型重放。本站不迁移外部订单簿的证券级观测。原公开记录保留许可与校准边界。"
       },
       "conclusion": {
         "en": "Capital and stress overlays are conditional simulations, not a validated strategy account.",

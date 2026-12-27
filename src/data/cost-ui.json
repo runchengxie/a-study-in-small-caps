@@ -4,8 +4,8 @@
     "zh": "需要多少收益才能覆盖这项成本？"
   },
   "scope": {
-    "en": "Illustrative arithmetic scenario. Controls use hypothetical inputs, not BMLL observations or measured portfolio costs.",
-    "zh": "算术情景演示。滑块使用假设输入，未引用 BMLL 观测或实测组合成本。"
+    "en": "Illustrative arithmetic scenario. Controls use hypothetical inputs, not order book observations or measured portfolio costs.",
+    "zh": "算术情景演示。滑块使用假设输入，未引用订单簿观测或实测组合成本。"
   },
   "spread": {
     "en": "Full quoted spread (basis points)",
