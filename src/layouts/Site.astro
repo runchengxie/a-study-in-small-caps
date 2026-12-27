@@ -28,10 +28,19 @@ const current=(path:string)=>Astro.url.pathname.replace(/\/$/,'')===`${base}${pa
 <body data-base={base} class:list={[{'cover-page':cover}]}><a class="skip" href="#main"><span class="lang-en">Skip to content</span><span class="lang-zh">跳到正文</span></a>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none">
   <defs>
-    <pattern id="comparison-ink" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)">
-      <rect width="5" height="5" fill="var(--plot-series)" opacity=".2"/>
-      <path d="M1 0 V5" stroke="var(--plot-series)" stroke-width="1.65"/>
-    </pattern>
+    {[
+      ['comparison','var(--plot-series)',45],
+      ['positive','var(--plot-positive)',45],
+      ['negative','var(--plot-negative)',-45],
+      ['neutral','var(--plot-neutral)',45],
+      ['highlight','var(--accent)',45],
+      ['baseline','var(--ink)',45],
+    ].map(([kind,ink,angle])=>(
+      <pattern id={kind+'-ink'} patternUnits="userSpaceOnUse" width="5" height="5" patternTransform={`rotate(${angle})`}>
+        <rect width="5" height="5" fill={String(ink)} opacity={kind==='highlight'?'.55':'.2'}/>
+        <path d="M1 0 V5" stroke={String(ink)} stroke-width={kind==='highlight'?'2.3':'1.65'}/>
+      </pattern>
+    ))}
   </defs>
 </svg>
 <header class="site-header">
