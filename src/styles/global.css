@@ -5,7 +5,7 @@
 :root[data-theme=dark]{--paper:#1c1c1a;--ink:#f2efe7;--muted:#bdbab2;--line:#4a4a43;--accent:#ff9a7f;--panel:#262625;--body-copy:#d6d4cb;--note:#2c2c29;--finding:#352923;--boundary:#282824;color-scheme:dark}
 .hero-intro,.claim-card p,.chapter-card p,.page-intro>p:not(.eyebrow),.lead{color:var(--body-copy)}.reading-note{background:var(--note)}.finding{background:var(--finding)}.boundary-note{background:var(--boundary);color:var(--muted)}.svg-label{fill:var(--muted)}.svg-value{fill:var(--ink)}
 .header-controls{display:flex;align-items:center;gap:10px}.theme-control select{font-size:12px;padding:8px 24px 8px 9px;background:transparent;border-radius:3px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-:root{--plot-red:#a6503c;--plot-green:#315f50;--plot-positive:var(--plot-green);--plot-negative:var(--plot-red);--plot-series:#796247}:root[data-theme=dark]{--plot-red:#eea08b;--plot-green:#88b59b;--plot-series:#c4aa83}
+:root{--plot-red:#a6503c;--plot-green:#315f50;--plot-positive:var(--plot-green);--plot-negative:var(--plot-red);--plot-series:#386072}:root[data-theme=dark]{--plot-red:#eea08b;--plot-green:#88b59b;--plot-series:#91baca}
 :root[data-chart-colours=red-up],:root[data-lang=zh]:not([data-chart-colours=red-up]):not([data-chart-colours=green-up]){--plot-positive:var(--plot-red);--plot-negative:var(--plot-green)}
 
 /* Publication shell around the author's unchanged element styles. */
@@ -83,4 +83,14 @@ svg[data-chart-motion] :is(path,rect,circle,polyline):hover:not(defs *) { filter
  @view-transition{navigation:auto}
  ::view-transition-group(*){animation-duration:240ms}
  ::view-transition-old(root),::view-transition-new(root){animation-duration:160ms}
+}
+
+/* Static and interactive comparison bars share the same ink. Heatmaps encode opacity. */
+main svg rect[fill="var(--plot-series)"]:not([fill-opacity]) {
+  fill: url(#comparison-ink) var(--plot-series);
+  print-color-adjust: exact;
+}
+main :is(figure, table, svg text) { font-variant-numeric: tabular-nums; }
+@media (forced-colors: active) {
+  main svg rect[fill="var(--plot-series)"]:not([fill-opacity]) { fill: CanvasText; }
 }
