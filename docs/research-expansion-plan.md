@@ -6,7 +6,7 @@ This task extends the existing publication with a research atlas, reviewed sourc
 
 - Preserve source revisions, byte hashes, sample dates and original evidence stages.
 - Separate historical illustrations, diagnostic recomputations and independent replication.
-- Do not publish raw vendor or security-level BMLL pilot data.
+- Do not publish raw vendor or security-level order book pilot data.
 - Record full-text editions and page references; publish original reading notes rather than source PDFs.
 - Label illustrative graphics as illustrations rather than market measurements.
 - Use China A-shares and Hong Kong, China equities consistently in display copy; preserve machine codes.

@@ -465,8 +465,8 @@
               "zh": "参与率预算假定投资者使用市场成交的一部分，不能证明可接受价格上存在对手方，也不能证明排队订单成交。价差、展示深度、排队位置、订单规则和结算都会加上约束。静态深度成本与美股NBBO价差也是不同指标。"
             },
             {
-              "en": "The full-text readings of Amihud and Novy-Marx–Velikov now distinguish a return/volume proxy, fitted effective spreads and holding buffers. Their US results do not supply local cost constants. The quality-control paper remains an author-summary lead. No BMLL security-level observations are published.",
-              "zh": "本次全文阅读区分了Amihud的收益成交额代理、Novy-Marx与Velikov的有效价差估计及持有缓冲。美股结果不能提供本地成本常数。质量控制论文仍停留在作者摘要层面。本站不发布BMLL逐证券观测。"
+              "en": "The full-text readings of Amihud and Novy-Marx–Velikov now distinguish a return/volume proxy, fitted effective spreads and holding buffers. Their US results do not supply local cost constants. The quality-control paper remains an author-summary lead. No security-level order book observations are published.",
+              "zh": "本次全文阅读区分了Amihud的收益成交额代理、Novy-Marx与Velikov的有效价差估计及持有缓冲。美股结果不能提供本地成本常数。质量控制论文仍停留在作者摘要层面。本站不发布外部订单簿逐证券观测。"
             }
           ]
         },
@@ -4055,8 +4055,8 @@
     {
       "id": "SRC-BMLL-COVERAGE",
       "title": {
-        "en": "Historical BMLL cohort coverage audit",
-        "zh": "BMLL 历史候选覆盖审计"
+        "en": "Historical order book coverage audit",
+        "zh": "历史候选逐笔数据覆盖审计"
       },
       "url": "https://github.com/runchengxie/quant-market-research/blob/47c7faf8712235a7dc11687569a9c7da5abf3ae5/docs/research/bmll-coverage-audit.md",
       "reviewedOn": "2026-11-27",
@@ -4473,8 +4473,8 @@
     {
       "id": "SRC-TUSHARE-DAILY-BASIC",
       "title": {
-        "en": "Tushare daily_basic field definitions",
-        "zh": "Tushare daily_basic字段定义"
+        "en": "Daily market indicators (daily_basic) field definitions",
+        "zh": "每日指标 daily_basic 字段定义"
       },
       "url": "https://tushare.pro/document/2?doc_id=32",
       "reviewedOn": "2026-11-30",

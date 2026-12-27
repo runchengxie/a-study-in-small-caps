@@ -363,8 +363,8 @@
     "zh": "只发布经审核的汇总"
   },
   "method4": {
-    "en": "Research computation stays with its data and execution owners. This static site contains no credentials, raw vendor records or private strategy signals. The BMLL pilot remains an exploratory input, not public security-level data.",
-    "zh": "研究计算留在数据和执行能力所属项目中。本站不包含凭据、供应商原始记录或私有策略信号。BMLL 试验仍是探索输入，不公开其证券级数据。"
+    "en": "Research computation stays with its data and execution owners. This static site contains no credentials, raw vendor records or private strategy signals. The order book pilot remains an exploratory input, not public security-level data.",
+    "zh": "研究计算留在数据和执行能力所属项目中。本站不包含凭据、供应商原始记录或私有策略信号。订单簿试验仍是探索输入，不公开其证券级数据。"
   },
   "sourceRegister": {
     "en": "Source register",
@@ -671,8 +671,8 @@
     "zh": "符合条件的汇总行"
   },
   "atlasRegisterNote": {
-    "en": "Source hashes identify the original published files, not a new empirical replication. Execution-cost sources stay in their original repository; no BMLL security-level data is republished. Technical field names below preserve original contracts.",
-    "zh": "来源哈希标识原公开文件，不代表新的实证复现。执行成本来源保留在原仓库，本站不重新发布 BMLL 证券级数据。下方技术字段名沿用原数据契约。"
+    "en": "Source hashes identify the original published files, not a new empirical replication. Execution-cost sources stay in their original repository; no security-level order book data is republished. Technical field names below preserve original contracts.",
+    "zh": "来源哈希标识原公开文件，不代表新的实证复现。执行成本来源保留在原仓库，本站不重新发布外部订单簿的证券级数据。下方技术字段名沿用原数据契约。"
   },
   "readingNotes": {
     "en": "Full-text reading notes",

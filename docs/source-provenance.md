@@ -14,7 +14,7 @@ Four previously public aggregate JSON files are vendored byte for byte under `pu
 
 Liquidity measures median lagged ADV20 mean in USD, not spread or executable capacity. Historical values pool security-days. The 2026 common window excludes the US and ends in April. Japanese historical share coverage is incomplete and exploratory; mainland coverage is Shanghai/Shenzhen. Common dates do not certify equal universes or point-in-time eligibility. The source snapshots keep additional market-specific dates and audit receipts available for inspection.
 
-The MC-C01–MC-C06 identities retain historical downside, low-turnover association, capacity, support-policy diagnosis, provider-query evidence and unrecovered runtime as separate claims. Mapping source stages into the smaller site vocabulary does not upgrade evidence: provider-query evidence maps to diagnostic; unrecovered runtime maps to unestablished. Four literature entries are now full-text reviewed at the exact identified edition; six are abstract or author-summary readings. None is replicated. Full-text method comparisons for the three readings are marked not comparable to current aggregate evidence, not empirical support or conflict. No paper full text, raw vendor records, holdings or BMLL per-security observations are included.
+The MC-C01–MC-C06 identities retain historical downside, low-turnover association, capacity, support-policy diagnosis, provider-query evidence and unrecovered runtime as separate claims. Mapping source stages into the smaller site vocabulary does not upgrade evidence: provider-query evidence maps to diagnostic; unrecovered runtime maps to unestablished. Four literature entries are now full-text reviewed at the exact identified edition; six are abstract or author-summary readings. None is replicated. Full-text method comparisons for the three readings are marked not comparable to current aggregate evidence, not empirical support or conflict. No paper full text, raw vendor records, holdings or per-security order book observations are included.
 
 ## 来源说明
 
@@ -26,7 +26,7 @@ The MC-C01–MC-C06 identities retain historical downside, low-turnover associat
 
 流动性投影按请求起止日期配对绝对与相对分组，保留共同日期、所含市场、原中位数、观测数及分组股票数。历史分组的股票数不能相加当作总股票池，因为同一股票可能跨期进入不同分组。成交额、价差与可执行容量分别解释。日股、A股及2026年共同区间的限制在正文和图表保留。
 
-六个旧结论编号继续区分风险、关联、容量、诊断、查询与运行身份。四篇文献已全文阅读，六篇为摘要或作者概要阶段，均未复现。三篇全文的方法对照记为当前汇总无法比较，不记为实证支持或冲突。不发布论文全文、供应商原始记录、持仓或BMLL逐证券数据。
+六个旧结论编号继续区分风险、关联、容量、诊断、查询与运行身份。四篇文献已全文阅读，六篇为摘要或作者概要阶段，均未复现。三篇全文的方法对照记为当前汇总无法比较，不记为实证支持或冲突。不发布论文全文、供应商原始记录、持仓或外部订单簿逐证券数据。
 
 
 ## Research expansion, 2026-11-27
@@ -59,7 +59,7 @@ Exit scenarios pool stock–formation observations, with repeated monthly stock 
 
 ## Crash literature expansion
 
-The November 27 coverage/literature expansion adds five records (LIT-006 through LIT-010), a privately retained Haitong PDF identity and a research-agenda chapter. The BMLL audit checks fixed-cohort availability; no new vendor observations are republished. The historical initial-edition counts above describe that earlier release.
+The November 27 coverage/literature expansion adds five records (LIT-006 through LIT-010), a privately retained Haitong PDF identity and a research-agenda chapter. The order book audit checks fixed-cohort availability; no new vendor observations are republished. The historical initial-edition counts above describe that earlier release.
 
 ## Signal strength and portfolio breadth, 2026-11-28
 
