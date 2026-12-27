@@ -3,4 +3,32 @@ import EvidenceStatus from '../components/EvidenceStatus.astro';
 import PathExplorer from '../components/PathExplorer.astro';
 import NavDiagnostics from '../components/NavDiagnostics.astro';import Site from '../layouts/Site.astro';import Text from '../components/Text.astro';import EvidenceExplorer from '../components/EvidenceExplorer.astro';
 ---
-<Site title="Evidence explorer" active="evidence"><header class="page-intro"><p class="eyebrow"><Text k="closer"/></p><h1><Text k="evidence"/></h1><p><Text k="explorerIntro"/></p></header><EvidenceStatus/><PathExplorer/><EvidenceExplorer/><NavDiagnostics/></Site>
+<Site title="Evidence explorer" active="evidence"><header class="page-intro"><p class="eyebrow"><Text k="closer"/></p><h1><Text k="evidence"/></h1><p><Text k="explorerIntro"/></p></header><div class="edition-tools">
+  <strong><Text k="editionCharts"/></strong>
+  <a href="#risk-chart">01 · <Text k="editionRisk"/></a>
+  <a href="#nav-chart">02 · <Text k="nav"/></a>
+  <a href="#liquidity-chart">03 · <Text k="editionLiquidity"/></a>
+  <a href="#diagnostic-chart">04 · <Text k="editionDiagnosis"/></a>
+  <button type="button" hidden data-print-edition><Text k="editionPrint"/></button>
+</div>
+<EvidenceStatus/><PathExplorer/><EvidenceExplorer/><NavDiagnostics/></Site>
+<script>
+    const expanded = new Set<HTMLDetailsElement>();
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll<HTMLDetailsElement>('details.source-disclosure').forEach(note => {
+        if (!note.open && note.getClientRects().length) {
+          expanded.add(note);
+          note.open = true;
+        }
+      });
+    });
+    window.addEventListener('afterprint', () => {
+      expanded.forEach(note => { note.open = false; });
+      expanded.clear();
+    });
+    const print = document.querySelector<HTMLButtonElement>('[data-print-edition]');
+    if (print) {
+      print.hidden = false;
+      print.onclick = () => window.print();
+    }
+</script>

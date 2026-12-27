@@ -1,4 +1,9 @@
 {
+  "editionPrint": {"en":"Print / Save PDF","zh":"打印或保存 PDF"},
+  "editionCharts": {"en":"Figures","zh":"图表"},
+  "editionRisk": {"en":"Drawdown","zh":"回撤"},
+  "editionLiquidity": {"en":"Liquidity","zh":"流动性"},
+  "editionDiagnosis": {"en":"Diagnostics","zh":"净值诊断"},
   "labPlay": {"en":"Play dates","zh":"逐日播放"},
   "labStop": {"en":"Pause","zh":"暂停"},
   "waveCompare": {"en":"Wave variants","zh":"波浪对比"},
